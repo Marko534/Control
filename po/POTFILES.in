@@ -1,0 +1,6 @@
+# List of source files containing translatable strings.
+# Please keep this file sorted alphabetically.
+data/me.markoilioski.Control.desktop.in
+data/me.markoilioski.Control.metainfo.xml.in
+data/me.markoilioski.Control.gschema.xml
+src/window.ui

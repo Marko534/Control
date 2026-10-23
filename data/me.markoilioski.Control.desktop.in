@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Control
+Exec=control
+Icon=me.markoilioski.Control
+Terminal=false
+Type=Application
+Categories=Utility;
+Keywords=GTK;
+StartupNotify=true
+DBusActivatable=true
