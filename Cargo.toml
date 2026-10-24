@@ -6,6 +6,7 @@ edition = "2024"
 [dependencies]
 gettext-rs = { version = "0.8.0", features = ["gettext-system"] }
 gtk = { version = "0.11.5", package = "gtk4", features = ["gnome_50"] }
+gilrs = "0.11.2"
 
 [dependencies.adw]
 package = "libadwaita"

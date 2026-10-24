@@ -21,6 +21,7 @@
 mod application;
 mod config;
 mod window;
+mod input;
 
 use self::application::ControlApplication;
 use self::window::ControlWindow;

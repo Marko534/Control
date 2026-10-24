@@ -18,13 +18,13 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-use gettextrs::gettext;
 use adw::prelude::*;
 use adw::subclass::prelude::*;
+use gettextrs::gettext;
 use gtk::{gio, glib};
 
-use crate::config::VERSION;
 use crate::ControlWindow;
+use crate::config::VERSION;
 
 mod imp {
     use super::*;
@@ -58,6 +58,7 @@ mod imp {
             // Get the current window or create one if necessary
             let window = application.active_window().unwrap_or_else(|| {
                 let window = ControlWindow::new(&*application);
+                crate::input::start();
                 window.upcast()
             });
 
@@ -111,3 +112,4 @@ impl ControlApplication {
         about.present(Some(&window));
     }
 }
+
