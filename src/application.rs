@@ -58,7 +58,6 @@ mod imp {
             // Get the current window or create one if necessary
             let window = application.active_window().unwrap_or_else(|| {
                 let window = ControlWindow::new(&*application);
-                crate::input::start();
                 window.upcast()
             });
 

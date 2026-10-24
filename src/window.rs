@@ -48,7 +48,14 @@ mod imp {
         }
     }
 
-    impl ObjectImpl for ControlWindow {}
+    impl ObjectImpl for ControlWindow {
+        fn constructed(&self) {
+            self.parent_constructed();
+
+            let label = self.label.clone();
+            crate::input::start(move |msg| label.set_label(&msg));
+        }
+    }
     impl WidgetImpl for ControlWindow {}
     impl WindowImpl for ControlWindow {}
     impl ApplicationWindowImpl for ControlWindow {}
