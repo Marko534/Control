@@ -1,2 +1,6 @@
 target
+.flatpak-builder
+.vscode
+_build
+.flatpak
 Cargo.lock
