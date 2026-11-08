@@ -20,17 +20,17 @@
 
 mod application;
 mod config;
-mod window;
 mod input;
 mod output;
+mod window;
 
 use self::application::ControlApplication;
 use self::window::ControlWindow;
 
 use config::{GETTEXT_PACKAGE, LOCALEDIR, PKGDATADIR};
 use gettextrs::{bind_textdomain_codeset, bindtextdomain, textdomain};
-use gtk::{gio, glib};
 use gtk::prelude::*;
+use gtk::{gio, glib};
 
 fn main() -> glib::ExitCode {
     // Set up gettext translations
@@ -55,3 +55,4 @@ fn main() -> glib::ExitCode {
     // terminal.
     app.run()
 }
+

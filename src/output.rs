@@ -3,20 +3,39 @@ use std::io;
 use evdev_rs::enums::{EV_KEY, EV_REL, EV_SYN, EventCode};
 use evdev_rs::{DeviceWrapper, InputEvent, TimeVal, UInputDevice, UninitDevice};
 
-pub struct VirtualInput {
+/// Shared helpers: write one event, and flush with SYN_REPORT.
+fn emit(dev: &UInputDevice, code: EventCode, value: i32) -> io::Result<()> {
+    dev.write_event(&InputEvent::new(&TimeVal::new(0, 0), &code, value))
+}
+
+fn sync(dev: &UInputDevice) -> io::Result<()> {
+    emit(dev, EventCode::EV_SYN(EV_SYN::SYN_REPORT), 0)
+}
+
+fn tap(dev: &UInputDevice, key: EV_KEY) -> io::Result<()> {
+    emit(dev, EventCode::EV_KEY(key), 1)?; // press
+    sync(dev)?;
+    emit(dev, EventCode::EV_KEY(key), 0)?; // release
+    sync(dev)
+}
+
+// ---------------------------------------------------------------- mouse
+
+pub struct VirtualMouse {
     dev: UInputDevice,
 }
 
-impl VirtualInput {
+impl VirtualMouse {
     pub fn new() -> io::Result<Self> {
         let u = UninitDevice::new().ok_or_else(|| io::Error::other("UninitDevice::new failed"))?;
-        u.set_name("Control virtual input");
+        u.set_name("Control virtual mouse");
 
-        // Buttons/keys. A mouse button is needed so the system treats this as a pointer
+        // Buttons: a mouse button is needed so the system treats this as a pointer
         u.enable(EventCode::EV_KEY(EV_KEY::BTN_LEFT))?;
         u.enable(EventCode::EV_KEY(EV_KEY::BTN_RIGHT))?;
+        u.enable(EventCode::EV_KEY(EV_KEY::BTN_MIDDLE))?;
 
-        // Relative axes: mouse movement
+        // Relative axes: movement
         u.enable(EventCode::EV_REL(EV_REL::REL_X))?;
         u.enable(EventCode::EV_REL(EV_REL::REL_Y))?;
 
@@ -25,31 +44,64 @@ impl VirtualInput {
         })
     }
 
-    fn emit(&self, code: EventCode, value: i32) -> io::Result<()> {
-        self.dev
-            .write_event(&InputEvent::new(&TimeVal::new(0, 0), &code, value))
-    }
-
-    fn sync(&self) -> io::Result<()> {
-        self.emit(EventCode::EV_SYN(EV_SYN::SYN_REPORT), 0)
-    }
-
     /// Positive dx = right, positive dy = down
-    pub fn move_mouse(&self, dx: i32, dy: i32) -> io::Result<()> {
+    pub fn move_by(&self, dx: i32, dy: i32) -> io::Result<()> {
         if dx != 0 {
-            self.emit(EventCode::EV_REL(EV_REL::REL_X), dx)?;
+            emit(&self.dev, EventCode::EV_REL(EV_REL::REL_X), dx)?;
         }
         if dy != 0 {
-            self.emit(EventCode::EV_REL(EV_REL::REL_Y), dy)?;
+            emit(&self.dev, EventCode::EV_REL(EV_REL::REL_Y), dy)?;
         }
-        self.sync()
+        sync(&self.dev)
     }
 
-    pub fn key_tap(&self, key: EV_KEY) -> io::Result<()> {
-        self.emit(EventCode::EV_KEY(key), 1)?; // press
-        self.sync()?;
-        self.emit(EventCode::EV_KEY(key), 0)?; // release
-        self.sync()
+    pub fn click(&self, button: EV_KEY) -> io::Result<()> {
+        tap(&self.dev, button)
+    }
+}
+
+// ------------------------------------------------------------- keyboard
+
+pub struct VirtualKeyboard {
+    dev: UInputDevice,
+}
+
+impl VirtualKeyboard {
+    pub fn new() -> io::Result<Self> {
+        let u = UninitDevice::new().ok_or_else(|| io::Error::other("UninitDevice::new failed"))?;
+        u.set_name("Control virtual keyboard");
+
+        // Enable only the keys you need. Add more as you map buttons to them.
+        for key in [
+            EV_KEY::KEY_A,
+            EV_KEY::KEY_ENTER,
+            EV_KEY::KEY_ESC,
+            EV_KEY::KEY_SPACE,
+            EV_KEY::KEY_UP,
+            EV_KEY::KEY_DOWN,
+            EV_KEY::KEY_LEFT,
+            EV_KEY::KEY_RIGHT,
+        ] {
+            u.enable(EventCode::EV_KEY(key))?;
+        }
+
+        Ok(Self {
+            dev: UInputDevice::create_from_device(&u)?,
+        })
+    }
+
+    pub fn tap(&self, key: EV_KEY) -> io::Result<()> {
+        tap(&self.dev, key)
+    }
+
+    pub fn press(&self, key: EV_KEY) -> io::Result<()> {
+        emit(&self.dev, EventCode::EV_KEY(key), 1)?;
+        sync(&self.dev)
+    }
+
+    pub fn release(&self, key: EV_KEY) -> io::Result<()> {
+        emit(&self.dev, EventCode::EV_KEY(key), 0)?;
+        sync(&self.dev)
     }
 }
 
@@ -58,38 +110,50 @@ mod tests {
     use super::*;
     use std::{thread::sleep, time::Duration};
 
-    // Setup helper to avoid duplication
-    fn setup_virtual_input() -> VirtualInput {
-        let input = VirtualInput::new().expect("can't create uinput device (permissions?)");
+    fn setup_mouse() -> VirtualMouse {
+        let m = VirtualMouse::new().expect("can't create uinput device (permissions?)");
         sleep(Duration::from_millis(500)); // let the desktop notice the new device
-        input
+        m
     }
 
+    fn setup_keyboard() -> VirtualKeyboard {
+        let k = VirtualKeyboard::new().expect("can't create uinput device (permissions?)");
+        sleep(Duration::from_millis(500));
+        k
+    }
+
+    // These touch the real desktop, so they stay ignored by default.
     // Run with: cargo test -- --ignored --nocapture
     #[test]
-    // #[ignore]
+    #[ignore]
     fn mouse_moves_right() {
-        let input = setup_virtual_input();
-
+        let mouse = setup_mouse();
         for _ in 0..5 {
-            input.move_mouse(10, 0).unwrap(); // 10 units to the right
+            mouse.move_by(10, 0).unwrap();
             sleep(Duration::from_millis(10));
         }
     }
 
     #[test]
+    #[ignore]
     fn right_click() {
-        let input = setup_virtual_input();
-        input.key_tap(EV_KEY::BTN_RIGHT).unwrap(); // added .unwrap() for consistency
+        setup_mouse().click(EV_KEY::BTN_RIGHT).unwrap();
     }
 
     #[test]
+    #[ignore]
     fn double_click() {
-        let input = setup_virtual_input();
-
-        input.key_tap(EV_KEY::BTN_LEFT).unwrap();
-        sleep(Duration::from_milcalis(50)); // double-click window
-        input.key_tap(EV_KEY::BTN_LEFT).unwrap();
+        let mouse = setup_mouse();
+        mouse.click(EV_KEY::BTN_LEFT).unwrap();
+        sleep(Duration::from_millis(50)); // double-click window
+        mouse.click(EV_KEY::BTN_LEFT).unwrap();
+    }
+    #[test]
+    #[ignore]
+    fn keyboard_types_super() {
+        let kb = setup_keyboard();
+        kb.tap(EV_KEY::KEY_RIGHTMETA).unwrap();
+        sleep(Duration::from_millis(500));
     }
 }
 
