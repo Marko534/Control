@@ -53,12 +53,12 @@ mod tests {
     // Needs access to /dev/uinput, so it's ignored by default.
     // Run with: cargo test -- --ignored --nocapture
     #[test]
-    #[ignore]
+    // #[ignore]
     fn mouse_moves_right() {
         let input = VirtualInput::new().expect("can't create uinput device (permissions?)");
         sleep(Duration::from_millis(500)); // let the desktop notice the new device
 
-        for _ in 0..50 {
+        for _ in 0..500 {
             input.move_mouse(10, 0).unwrap(); // 10 units to the right
             sleep(Duration::from_millis(10));
         }
