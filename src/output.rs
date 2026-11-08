@@ -3,19 +3,19 @@ use std::io;
 use evdev_rs::enums::{EV_KEY, EV_REL, EV_SYN, EventCode, int_to_ev_key};
 use evdev_rs::{DeviceWrapper, InputEvent, TimeVal, UInputDevice, UninitDevice};
 
-/// Shared helpers: write one event, and flush with SYN_REPORT.
+//Write one event.
 fn emit(dev: &UInputDevice, code: EventCode, value: i32) -> io::Result<()> {
     dev.write_event(&InputEvent::new(&TimeVal::new(0, 0), &code, value))
 }
 
+//Flush pending events with SYN_REPORT.
 fn sync(dev: &UInputDevice) -> io::Result<()> {
     emit(dev, EventCode::EV_SYN(EV_SYN::SYN_REPORT), 0)
 }
 
-fn tap(dev: &UInputDevice, key: EV_KEY) -> io::Result<()> {
-    emit(dev, EventCode::EV_KEY(key), 1)?; // press
-    sync(dev)?;
-    emit(dev, EventCode::EV_KEY(key), 0)?; // release
+// Press (down = true) or release (down = false) a key or button.
+fn set_key(dev: &UInputDevice, key: EV_KEY, down: bool) -> io::Result<()> {
+    emit(dev, EventCode::EV_KEY(key), down as i32)?;
     sync(dev)
 }
 
@@ -53,8 +53,12 @@ impl VirtualMouse {
         sync(&self.dev)
     }
 
-    pub fn click(&self, button: EV_KEY) -> io::Result<()> {
-        tap(&self.dev, button)
+    pub fn press(&self, button: EV_KEY) -> io::Result<()> {
+        set_key(&self.dev, button, true)
+    }
+
+    pub fn release(&self, button: EV_KEY) -> io::Result<()> {
+        set_key(&self.dev, button, false)
     }
 }
 
@@ -67,29 +71,28 @@ impl VirtualKeyboard {
         let u = UninitDevice::new().ok_or_else(|| io::Error::other("UninitDevice::new failed"))?;
         u.set_name("Control virtual keyboard");
 
-        // Enable only the keys you need. Add more as you map buttons to them.
+        // Enable all keys so mappings can be changed at runtime.
+        // Skip the BTN_* range (0x100..0x160) so this isn't seen as a mouse/gamepad.
         for code in 1..=0x2ffu32 {
+            if (0x100..0x160).contains(&code) {
+                continue;
+            }
             if let Some(key) = int_to_ev_key(code) {
                 u.enable(EventCode::EV_KEY(key))?;
             }
         }
+
         Ok(Self {
             dev: UInputDevice::create_from_device(&u)?,
         })
     }
 
-    pub fn tap(&self, key: EV_KEY) -> io::Result<()> {
-        tap(&self.dev, key)
-    }
-
     pub fn press(&self, key: EV_KEY) -> io::Result<()> {
-        emit(&self.dev, EventCode::EV_KEY(key), 1)?;
-        sync(&self.dev)
+        set_key(&self.dev, key, true)
     }
 
     pub fn release(&self, key: EV_KEY) -> io::Result<()> {
-        emit(&self.dev, EventCode::EV_KEY(key), 0)?;
-        sync(&self.dev)
+        set_key(&self.dev, key, false)
     }
 }
 
@@ -110,6 +113,10 @@ mod tests {
         k
     }
 
+    fn hold() {
+        sleep(Duration::from_millis(50));
+    }
+
     // These touch the real desktop, so they stay ignored by default.
     // Run with: cargo test -- --ignored --nocapture
     #[test]
@@ -125,36 +132,49 @@ mod tests {
     #[test]
     #[ignore]
     fn right_click() {
-        setup_mouse().click(EV_KEY::BTN_RIGHT).unwrap();
+        let m = setup_mouse();
+        m.press(EV_KEY::BTN_RIGHT).unwrap();
+        hold();
+        m.release(EV_KEY::BTN_RIGHT).unwrap();
     }
 
     #[test]
     #[ignore]
     fn double_click() {
-        let mouse = setup_mouse();
-        mouse.click(EV_KEY::BTN_LEFT).unwrap();
-        sleep(Duration::from_millis(50)); // double-click window
-        mouse.click(EV_KEY::BTN_LEFT).unwrap();
+        let m = setup_mouse();
+        for _ in 0..2 {
+            m.press(EV_KEY::BTN_LEFT).unwrap();
+            hold();
+            m.release(EV_KEY::BTN_LEFT).unwrap();
+            sleep(Duration::from_millis(50));
+        }
     }
+
     #[test]
     #[ignore]
     fn keyboard_types_super() {
         let kb = setup_keyboard();
-        kb.tap(EV_KEY::KEY_LEFTMETA).unwrap();
+        kb.press(EV_KEY::KEY_LEFTMETA).unwrap();
+        hold();
+        kb.release(EV_KEY::KEY_LEFTMETA).unwrap();
     }
 
     #[test]
     #[ignore]
     fn keyboard_types_play() {
         let kb = setup_keyboard();
-        kb.tap(EV_KEY::KEY_PLAY).unwrap();
+        kb.press(EV_KEY::KEY_PLAY).unwrap();
+        hold();
+        kb.release(EV_KEY::KEY_PLAY).unwrap();
     }
 
     #[test]
     #[ignore]
     fn keyboard_types_mute() {
         let kb = setup_keyboard();
-        kb.tap(EV_KEY::KEY_MUTE).unwrap();
+        kb.press(EV_KEY::KEY_MUTE).unwrap();
+        hold();
+        kb.release(EV_KEY::KEY_MUTE).unwrap();
     }
 
     #[test]
@@ -163,9 +183,9 @@ mod tests {
         let kb = setup_keyboard();
         kb.press(EV_KEY::KEY_LEFTMETA).unwrap();
         kb.press(EV_KEY::KEY_ENTER).unwrap();
-
-        kb.release(EV_KEY::KEY_LEFTMETA).unwrap();
+        hold();
         kb.release(EV_KEY::KEY_ENTER).unwrap();
+        kb.release(EV_KEY::KEY_LEFTMETA).unwrap();
     }
 }
 
