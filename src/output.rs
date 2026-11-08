@@ -1,6 +1,6 @@
 use std::io;
 
-use evdev_rs::enums::{EV_KEY, EV_REL, EV_SYN, EventCode};
+use evdev_rs::enums::{EV_KEY, EV_REL, EV_SYN, EventCode, int_to_ev_key};
 use evdev_rs::{DeviceWrapper, InputEvent, TimeVal, UInputDevice, UninitDevice};
 
 /// Shared helpers: write one event, and flush with SYN_REPORT.
@@ -18,8 +18,6 @@ fn tap(dev: &UInputDevice, key: EV_KEY) -> io::Result<()> {
     emit(dev, EventCode::EV_KEY(key), 0)?; // release
     sync(dev)
 }
-
-// ---------------------------------------------------------------- mouse
 
 pub struct VirtualMouse {
     dev: UInputDevice,
@@ -60,8 +58,6 @@ impl VirtualMouse {
     }
 }
 
-// ------------------------------------------------------------- keyboard
-
 pub struct VirtualKeyboard {
     dev: UInputDevice,
 }
@@ -72,19 +68,11 @@ impl VirtualKeyboard {
         u.set_name("Control virtual keyboard");
 
         // Enable only the keys you need. Add more as you map buttons to them.
-        for key in [
-            EV_KEY::KEY_A,
-            EV_KEY::KEY_ENTER,
-            EV_KEY::KEY_ESC,
-            EV_KEY::KEY_SPACE,
-            EV_KEY::KEY_UP,
-            EV_KEY::KEY_DOWN,
-            EV_KEY::KEY_LEFT,
-            EV_KEY::KEY_RIGHT,
-        ] {
-            u.enable(EventCode::EV_KEY(key))?;
+        for code in 1..=0x2ffu32 {
+            if let Some(key) = int_to_ev_key(code) {
+                u.enable(EventCode::EV_KEY(key))?;
+            }
         }
-
         Ok(Self {
             dev: UInputDevice::create_from_device(&u)?,
         })
@@ -152,8 +140,32 @@ mod tests {
     #[ignore]
     fn keyboard_types_super() {
         let kb = setup_keyboard();
-        kb.tap(EV_KEY::KEY_RIGHTMETA).unwrap();
-        sleep(Duration::from_millis(500));
+        kb.tap(EV_KEY::KEY_LEFTMETA).unwrap();
+    }
+
+    #[test]
+    #[ignore]
+    fn keyboard_types_play() {
+        let kb = setup_keyboard();
+        kb.tap(EV_KEY::KEY_PLAY).unwrap();
+    }
+
+    #[test]
+    #[ignore]
+    fn keyboard_types_mute() {
+        let kb = setup_keyboard();
+        kb.tap(EV_KEY::KEY_MUTE).unwrap();
+    }
+
+    #[test]
+    #[ignore]
+    fn keyboard_types_term() {
+        let kb = setup_keyboard();
+        kb.press(EV_KEY::KEY_LEFTMETA).unwrap();
+        kb.press(EV_KEY::KEY_ENTER).unwrap();
+
+        kb.release(EV_KEY::KEY_LEFTMETA).unwrap();
+        kb.release(EV_KEY::KEY_ENTER).unwrap();
     }
 }
 
