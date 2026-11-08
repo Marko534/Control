@@ -53,7 +53,7 @@ mod imp {
             self.parent_constructed();
 
             let label = self.label.clone();
-            crate::input::start(move |msg| label.set_label(&msg));
+            crate::input::start(move |ev| label.set_label(&format!("{ev:?}")));
         }
     }
     impl WidgetImpl for ControlWindow {}

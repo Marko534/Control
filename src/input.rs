@@ -1,39 +1,62 @@
+/* window.rs
+ *
+ * Copyright 2026 Marko Ilioski
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 use std::time::Duration;
 
 use gilrs::{Event, EventType, Gilrs};
 use gtk::glib;
 
-pub fn start<F: Fn(String) + 'static>(on_event: F) {
+use gilrs::{Axis, Button};
+
+// #[derive(Debug, Clone, Copy)]
+#[derive(Debug)]
+pub enum InputEvent {
+    Button { button: Button, value: f32 }, // 0.0..=1.0
+    Axis { axis: Axis, value: f32 },       // -1.0..=1.0 (sticks)
+}
+
+pub fn start<F: Fn(InputEvent) + 'static>(on_event: F) {
     let mut gilrs = match Gilrs::new() {
         Ok(g) => g,
         Err(e) => {
             eprintln!("Failed to init gilrs: {e}");
-            on_event(format!("gilrs init failed: {e}"));
             return;
         }
     };
 
     for (id, gamepad) in gilrs.gamepads() {
-        let msg = format!("Found gamepad {id}: {}", gamepad.name());
-        println!("{msg}");
-        on_event(msg);
+        println!("Found gamepad {id}: {}", gamepad.name());
     }
 
     glib::timeout_add_local(Duration::from_millis(10), move || {
         // Drain every pending event on each tick
         while let Some(Event { id, event, .. }) = gilrs.next_event() {
-            let msg = match event {
-                EventType::ButtonPressed(btn, _) => format!("{id}: {btn:?} pressed"),
-                EventType::ButtonReleased(btn, _) => format!("{id}: {btn:?} released"),
-                EventType::AxisChanged(axis, value, _) => {
-                    format!("{id}: {axis:?} = {value:.2}")
+            match event {
+                EventType::ButtonChanged(button, value, _) => {
+                    on_event(InputEvent::Button { button, value })
                 }
-                EventType::Connected => format!("{id}: connected"),
-                EventType::Disconnected => format!("{id}: disconnected"),
-                other => format!("{id}: {other:?}"),
-            };
-            println!("{msg}");
-            on_event(msg);
+                EventType::AxisChanged(axis, value, _) => {
+                    on_event(InputEvent::Axis { axis, value })
+                }
+                _ => {}
+            }
         }
         glib::ControlFlow::Continue
     });
