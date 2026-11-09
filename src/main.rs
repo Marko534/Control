@@ -23,6 +23,7 @@ mod config;
 mod input;
 mod output;
 mod window;
+mod settings;
 
 use self::application::ControlApplication;
 use self::window::ControlWindow;
@@ -53,6 +54,12 @@ fn main() -> glib::ExitCode {
     // exits. Upon return, we have our exit code to return to the shell. (This
     // is the code you see when you do `echo $?` after running a command in a
     // terminal.
+    println!("config path: {}", settings::config_path().display());
+    println!(
+        "config starts with: {:?}",
+        settings::load_text().lines().next()
+    );
+
     app.run()
 }
 

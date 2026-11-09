@@ -44,3 +44,5 @@ configure_file(
 )
 
 subdir('icons')
+
+install_subdir('config', install_dir: get_option('datadir') / meson.project_name())
