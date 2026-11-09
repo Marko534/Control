@@ -32,7 +32,7 @@ pub enum InputEvent {
     Axis { axis: Axis, value: f32 },       // -1.0..=1.0 (sticks)
 }
 
-pub fn start<F: Fn(InputEvent) + 'static>(on_event: F) {
+pub fn start<F: FnMut(InputEvent) + 'static>(mut on_event: F) {
     let mut gilrs = match Gilrs::new() {
         Ok(g) => g,
         Err(e) => {

@@ -53,7 +53,18 @@ mod imp {
             self.parent_constructed();
 
             let label = self.label.clone();
-            crate::input::start(move |ev| label.set_label(&format!("{ev:?}")));
+            let mut mapper = match crate::mapper::Mapper::new() {
+                Ok(m) => m,
+                Err(e) => {
+                    label.set_label(&format!("uinput unavailable: {e}"));
+                    return;
+                }
+            };
+
+            crate::input::start(move |ev| {
+                label.set_label(&format!("{ev:?}"));
+                mapper.handle(ev);
+            });
         }
     }
     impl WidgetImpl for ControlWindow {}

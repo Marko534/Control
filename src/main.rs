@@ -24,6 +24,7 @@ mod input;
 mod output;
 mod window;
 mod settings;
+mod mapper;
 
 use self::application::ControlApplication;
 use self::window::ControlWindow;
