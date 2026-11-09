@@ -53,7 +53,7 @@ mod imp {
             self.parent_constructed();
 
             let label = self.label.clone();
-            let mut mapper = match crate::mapper::Mapper::new() {
+            let mut mapper = match crate::mapper::Mapper::new(&crate::settings::load_text()) {
                 Ok(m) => m,
                 Err(e) => {
                     label.set_label(&format!("uinput unavailable: {e}"));

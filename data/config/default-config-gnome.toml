@@ -4,36 +4,36 @@ trigger_threshold = 0.5
 sprint = 2.5
 
 [buttons]
-South = "BTN_LEFT"
-East = "KEY_ESC"
-North = "KEY_LEFTMETA"
-West = "BTN_RIGHT"
-C = ""
-Z = ""
-Select = ""
-Start = ""
-Mode = ""
-LeftThumb = "SPRINT"
-RightThumb = "KEY_PLAYPAUSE"
-DPadUp = "KEY_UP"
-DPadDown = "KEY_DOWN"
-DPadLeft = "KEY_LEFT"
-DPadRight = "KEY_RIGHT"
-Unknown = ""
+South = ["BTN_LEFT"]
+East = ["KEY_ESC"]
+North = ["KEY_LEFTMETA"]
+West = ["BTN_RIGHT"]
+C = []
+Z = []
+Select = []
+Start = []
+Mode = []
+LeftThumb = ["SPRINT"]
+RightThumb = ["KEY_PLAYPAUSE"]
+DPadUp = ["KEY_UP"]
+DPadDown = ["KEY_DOWN"]
+DPadLeft = ["KEY_LEFT"]
+DPadRight = ["KEY_RIGHT"]
+Unknown = []
 
 [triggers]
 LeftTrigger = ["KEY_LEFTMETA", "KEY_PAGEUP"]
-LeftTrigger2 = "BTN_RIGHT"
+LeftTrigger2 = ["BTN_RIGHT"]
 RightTrigger = ["KEY_LEFTMETA", "KEY_PAGEDOWN"]
-RightTrigger2 = "BTN_LEFT"
+RightTrigger2 = ["BTN_LEFT"]
 
 [sticks.left]
-LeftStickX = "REL_X"
-LeftStickY = "REL_Y"
+LeftStickX = ["REL_X"]
+LeftStickY = ["REL_Y"]
 deadzone = 0.15
 speed = 4.0
 
 [sticks.right]
-RightStickX = ["KEY_PREVIOUSSONG", "KEY_NEXTSONG"]
-RightStickY = ["KEY_VOLUMEDOWN", "KEY_UP"] 
+RightStickX = [["KEY_PREVIOUSSONG"], ["KEY_NEXTSONG"]]
+RightStickY = [["KEY_VOLUMEDOWN"], ["KEY_UP"]]
 threshold = 0.5

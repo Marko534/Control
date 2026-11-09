@@ -1,35 +1,100 @@
 use std::{collections::HashMap, io};
 
-use evdev_rs::enums::{EV_KEY, EV_REL};
-
-use gilrs::{Axis, Button};
+use evdev_rs::enums::EV_KEY;
+use gilrs::Button;
+use serde::Deserialize;
 
 use crate::input::InputEvent;
 use crate::output::{VirtualKeyboard, VirtualMouse};
 
 #[derive(Clone, Copy)]
 enum Target {
-    Key(EV_KEY),   // goes to the virtual keyboard
-    Mouse(EV_KEY), // BTN_* goes to the virtual mouse
+    Key(EV_KEY),
+    Mouse(EV_KEY),
+}
+
+#[derive(Deserialize, Default)]
+struct Config {
+    #[serde(default)]
+    buttons: HashMap<String, Vec<String>>,
+    #[serde(default)]
+    triggers: HashMap<String, Vec<String>>,
+    // #[serde(default)]
+    // sticks.left: HashMap<String, Vec<String>>,
+    // #[serde(default)]
+    // sticks.right: HashMap<String, Vec<String>>,
+}
+
+fn parse_button(s: &str) -> Option<Button> {
+    Some(match s {
+        "South" => Button::South,
+        "East" => Button::East,
+        "North" => Button::North,
+        "West" => Button::West,
+        "C" => Button::C,
+        "Z" => Button::Z,
+        "LeftTrigger" => Button::LeftTrigger,
+        "LeftTrigger2" => Button::LeftTrigger2,
+        "RightTrigger" => Button::RightTrigger,
+        "RightTrigger2" => Button::RightTrigger2,
+        "Select" => Button::Select,
+        "Start" => Button::Start,
+        "Mode" => Button::Mode,
+        "LeftThumb" => Button::LeftThumb,
+        "RightThumb" => Button::RightThumb,
+        "DPadUp" => Button::DPadUp,
+        "DPadDown" => Button::DPadDown,
+        "DPadLeft" => Button::DPadLeft,
+        "DPadRight" => Button::DPadRight,
+        "Unknown" => Button::Unknown,
+        _ => return None,
+    })
+}
+
+fn parse_target(s: &str) -> Option<Target> {
+    let key: EV_KEY = s.parse().ok()?;
+    Some(if s.starts_with("BTN_") {
+        Target::Mouse(key)
+    } else {
+        Target::Key(key)
+    })
 }
 
 pub struct Mapper {
     kb: VirtualKeyboard,
     mouse: VirtualMouse,
-    buttons: HashMap<Button, Target>,
-    down: HashMap<Button, bool>, // previous state, so we only act on changes
+    buttons: HashMap<Button, Vec<Target>>,
+    down: HashMap<Button, bool>,
 }
 
 impl Mapper {
-    pub fn new() -> io::Result<Self> {
-        // Hardcoded for now. This table is what the config file will fill later.
-        let buttons = HashMap::from([
-            (Button::South, Target::Mouse(EV_KEY::BTN_LEFT)),
-            (Button::West, Target::Mouse(EV_KEY::BTN_RIGHT)),
-            (Button::East, Target::Key(EV_KEY::KEY_ESC)),
-            (Button::DPadUp, Target::Key(EV_KEY::KEY_UP)),
-            (Button::DPadDown, Target::Key(EV_KEY::KEY_DOWN)),
-        ]);
+    pub fn new(config_text: &str) -> io::Result<Self> {
+        let config: Config = toml::from_str(config_text).unwrap_or_else(|e| {
+            eprintln!("config: parse error: {e}");
+            Config::default()
+        });
+
+        let mut buttons = HashMap::new();
+        for (name, binding) in config.buttons.iter().chain(config.triggers.iter()) {
+            let Some(button) = parse_button(name) else {
+                eprintln!("config: unknown button {name:?}");
+                continue;
+            };
+            let targets: Vec<Target> = binding
+                .iter()
+                .filter(|s| !s.is_empty())
+                .filter_map(|s| {
+                    let t = parse_target(s);
+                    if t.is_none() {
+                        eprintln!("config: {name}: unknown key {s:?}");
+                    }
+                    t
+                })
+                .collect();
+            if !targets.is_empty() {
+                buttons.insert(button, targets);
+            }
+        }
 
         Ok(Self {
             kb: VirtualKeyboard::new()?,
@@ -43,22 +108,30 @@ impl Mapper {
         let InputEvent::Button { button, value } = ev else {
             return;
         };
-        let Some(target) = self.buttons.get(&button).copied() else {
+        let Some(targets) = self.buttons.get(&button) else {
             return;
         };
 
         let now = value > 0.5;
         let was = self.down.insert(button, now).unwrap_or(false);
         if now == was {
-            return; // no change, nothing to send
+            return;
         }
 
-        let _ = match target {
-            Target::Key(k) if now => self.kb.press(k),
-            Target::Key(k) => self.kb.release(k),
-            Target::Mouse(b) if now => self.mouse.press(b),
-            Target::Mouse(b) => self.mouse.release(b),
+        let send = |t: &Target| {
+            let _ = match *t {
+                Target::Key(k) if now => self.kb.press(k),
+                Target::Key(k) => self.kb.release(k),
+                Target::Mouse(b) if now => self.mouse.press(b),
+                Target::Mouse(b) => self.mouse.release(b),
+            };
         };
+
+        if now {
+            targets.iter().for_each(send);
+        } else {
+            targets.iter().rev().for_each(send);
+        }
     }
 }
 
