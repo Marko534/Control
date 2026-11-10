@@ -52,21 +52,21 @@ mod imp {
         fn constructed(&self) {
             self.parent_constructed();
 
-            let label = self.label.clone();
-            let mut mapper = match crate::mapper::Mapper::new(&crate::settings::load_text()) {
-                Ok(m) => m,
-                Err(e) => {
-                    label.set_label(&format!("uinput unavailable: {e}"));
-                    return;
-                }
-            };
+            // let label = self.label.clone();
+            // let mut mapper = match crate::mapper::Mapper::new(&crate::settings::load_text()) {
+            //     Ok(m) => m,
+            //     Err(e) => {
+            //         label.set_label(&format!("uinput unavailable: {e}"));
+            //         return;
+            //     }
+            // };
 
-            crate::input::start(move |ev| {
-                if matches!(ev, crate::input::InputEvent::Button { .. }) {
-                    label.set_label(&format!("{ev:?}"));
-                }
-                mapper.handle(ev);
-            });
+            // crate::input::start(move |ev| {
+            //     if matches!(ev, crate::input::InputEvent::Button { .. }) {
+            //         label.set_label(&format!("{ev:?}"));
+            //     }
+            //     mapper.handle(ev);
+            // });
         }
     }
     impl WidgetImpl for ControlWindow {}

@@ -30,7 +30,9 @@ mod imp {
     use super::*;
 
     #[derive(Debug, Default)]
-    pub struct ControlApplication {}
+    pub struct ControlApplication {
+        hold: std::cell::RefCell<Option<gio::ApplicationHoldGuard>>,
+    }
 
     #[glib::object_subclass]
     impl ObjectSubclass for ControlApplication {
@@ -53,6 +55,19 @@ mod imp {
         // has been launched. Additionally, this callback notifies us when the user
         // tries to launch a "second instance" of the application. When they try
         // to do that, we'll just present any existing window.
+
+        fn startup(&self) {
+            self.parent_startup();
+
+            // keep the app alive when the last window closes
+            // *self.hold.borrow_mut() = Some(self.obj().hold());
+
+            match crate::mapper::Mapper::new(&crate::settings::load_text()) {
+                Ok(mut mapper) => crate::input::start(move |ev| mapper.handle(ev)),
+                Err(e) => eprintln!("uinput unavailable: {e}"),
+            }
+        }
+
         fn activate(&self) {
             let application = self.obj();
             // Get the current window or create one if necessary
