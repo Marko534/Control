@@ -62,7 +62,9 @@ mod imp {
             };
 
             crate::input::start(move |ev| {
-                label.set_label(&format!("{ev:?}"));
+                if matches!(ev, crate::input::InputEvent::Button { .. }) {
+                    label.set_label(&format!("{ev:?}"));
+                }
                 mapper.handle(ev);
             });
         }

@@ -28,8 +28,9 @@ use gilrs::{Axis, Button};
 // #[derive(Debug, Clone, Copy)]
 #[derive(Debug)]
 pub enum InputEvent {
-    Button { button: Button, value: f32 }, // 0.0..=1.0
-    Axis { axis: Axis, value: f32 },       // -1.0..=1.0 (sticks)
+    Button { button: Button, value: f32 },
+    Axis { axis: Axis, value: f32 },
+    Tick,
 }
 
 pub fn start<F: FnMut(InputEvent) + 'static>(mut on_event: F) {
@@ -45,7 +46,7 @@ pub fn start<F: FnMut(InputEvent) + 'static>(mut on_event: F) {
         println!("Found gamepad {id}: {}", gamepad.name());
     }
 
-    glib::timeout_add_local(Duration::from_millis(10), move || {
+    glib::timeout_add_local(Duration::from_millis(4), move || {
         // Drain every pending event on each tick
         while let Some(Event { id, event, .. }) = gilrs.next_event() {
             match event {
@@ -58,6 +59,7 @@ pub fn start<F: FnMut(InputEvent) + 'static>(mut on_event: F) {
                 _ => {}
             }
         }
+        on_event(InputEvent::Tick);
         glib::ControlFlow::Continue
     });
 }
