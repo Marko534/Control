@@ -1,13 +1,12 @@
 [settings]
-repeat_ms = 60
 trigger_threshold = 0.5
 sprint = 2.5
 
 [buttons]
-South = ["BTN_LEFT"]
+South = ["KEY_ENTER"]
 East = ["KEY_ESC"]
 North = ["KEY_LEFTMETA"]
-West = ["BTN_RIGHT"]
+West = ["KEY_LEFTCTRL"]
 C = []
 Z = []
 Select = []
@@ -28,12 +27,16 @@ RightTrigger = ["KEY_LEFTMETA", "KEY_PAGEDOWN"]
 RightTrigger2 = ["BTN_LEFT"]
 
 [sticks.left]
+analog = true
 LeftStickX = ["REL_X"]
 LeftStickY = ["REL_Y"]
-deadzone = 0.15
-speed = 4.0
+deadzone = 0.01
+speed = 900.0
 
 [sticks.right]
+analog = false
+once_x = true
 RightStickX = [["KEY_PREVIOUSSONG"], ["KEY_NEXTSONG"]]
-RightStickY = [["KEY_VOLUMEDOWN"], ["KEY_UP"]]
+once_y = false
+RightStickY = [["KEY_VOLUMEDOWN"], ["KEY_VOLUMEUP"]]
 threshold = 0.5
