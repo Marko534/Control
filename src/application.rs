@@ -27,21 +27,37 @@ use crate::ControlWindow;
 use crate::config::VERSION;
 
 <<<<<<< Updated upstream
+<<<<<<< HEAD
+<<<<<<< Updated upstream
 =======
 use std::cell::RefCell;
 
 >>>>>>> Stashed changes
+=======
+use std::{cell::RefCell, rc::Rc};
+=======
+use std::cell::RefCell;
+>>>>>>> Stashed changes
+
+>>>>>>> 6605128 (Added an enable and disaable button draft)
 mod imp {
     use super::*;
 
-    #[derive(Debug, Default)]
+    #[derive(Default)]
     pub struct ControlApplication {
+<<<<<<< HEAD
 <<<<<<< Updated upstream
         hold: std::cell::RefCell<Option<gio::ApplicationHoldGuard>>,
 =======
         pub hold: RefCell<Option<gio::ApplicationHoldGuard>>,
         pub mapper: RefCell<Option<crate::mapper::Mapper>>,
         pub settings: RefCell<crate::settings::Settings>,
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
+        pub hold: RefCell<Option<gio::ApplicationHoldGuard>>,
+>>>>>>> 6605128 (Added an enable and disaable button draft)
+=======
 >>>>>>> Stashed changes
     }
 
@@ -62,32 +78,35 @@ mod imp {
     }
 
     impl ApplicationImpl for ControlApplication {
-        // We connect to the activate callback to create a window when the application
-        // has been launched. Additionally, this callback notifies us when the user
-        // tries to launch a "second instance" of the application. When they try
-        // to do that, we'll just present any existing window.
-
         fn startup(&self) {
             self.parent_startup();
+            *self.hold.borrow_mut() = Some(self.obj().hold());
 
+<<<<<<< Updated upstream
+<<<<<<< HEAD
 <<<<<<< Updated upstream
             // keep the app alive when the last window closes
  *self.hold.borrow_mut() = Some(self.obj().hold());
+=======
+            let mapper = match crate::mapper::Mapper::new(&crate::settings::load_text()) {
+                Ok(m) => Some(Rc::new(RefCell::new(m))),
+                Err(e) => {
+                    eprintln!("uinput unavailable: {e}");
+                    None
+                }
+            };
+>>>>>>> 6605128 (Added an enable and disaable button draft)
+=======
+            *self.settings.borrow_mut() = crate::settings::load();
+>>>>>>> Stashed changes
 
-    let app = self.obj().clone();
-    let rx = crate::tray::start();
-    glib::spawn_future_local(async move {
-        while let Ok(msg) = rx.recv().await {
-            match msg {
-                crate::tray::TrayMsg::Show => app.activate(),
-crate::tray::TrayMsg::Quit => {
-    app.imp().hold.borrow_mut().take();
-    app.quit();
-}
+            match crate::mapper::Mapper::new(&self.settings.borrow()) {
+                Ok(m) => *self.mapper.borrow_mut() = Some(m),
+                Err(e) => eprintln!("uinput unavailable: {e}"),
             }
-        }
-    });
 
+<<<<<<< Updated upstream
+<<<<<<< HEAD
 
             match crate::mapper::Mapper::new(&crate::settings::load_text()) {
                 Ok(mut mapper) => crate::input::start(move |ev| mapper.handle(ev)),
@@ -95,6 +114,35 @@ crate::tray::TrayMsg::Quit => {
             }
 =======
             *self.settings.borrow_mut() = crate::settings::load();
+=======
+=======
+            let weak = self.obj().downgrade();
+            crate::input::start(move |ev| {
+                if let Some(app) = weak.upgrade() {
+                    app.with_mapper(|m| m.handle(ev));
+                }
+            });
+
+>>>>>>> Stashed changes
+            let app = self.obj().clone();
+            let rx = crate::tray::start();
+            glib::spawn_future_local(async move {
+                while let Ok(msg) = rx.recv().await {
+                    match msg {
+                        crate::tray::TrayMsg::Show => app.activate(),
+                        crate::tray::TrayMsg::Quit => {
+                            app.imp().hold.borrow_mut().take();
+                            app.quit();
+                        }
+                        crate::tray::TrayMsg::Toggle(on) => {
+                            app.with_mapper(|m| m.set_enabled(on));
+                        }
+                    }
+                }
+            });
+        }
+<<<<<<< Updated upstream
+>>>>>>> 6605128 (Added an enable and disaable button draft)
 
             match crate::mapper::Mapper::new(&self.settings.borrow()) {
                 Ok(m) => *self.mapper.borrow_mut() = Some(m),
@@ -126,15 +174,14 @@ crate::tray::TrayMsg::Quit => {
             });
 >>>>>>> Stashed changes
         }
+=======
+>>>>>>> Stashed changes
         fn activate(&self) {
             let application = self.obj();
-            // Get the current window or create one if necessary
             let window = application.active_window().unwrap_or_else(|| {
                 let window = ControlWindow::new(&*application);
                 window.upcast()
             });
-
-            // Ask the window manager/compositor to present the window
             window.present();
         }
     }

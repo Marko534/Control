@@ -1,13 +1,15 @@
 use ksni::blocking::TrayMethods;
-use ksni::{menu::StandardItem, MenuItem, Tray};
+use ksni::{menu::{CheckmarkItem, StandardItem}, MenuItem, Tray};
 
 pub enum TrayMsg {
     Show,
     Quit,
+    Toggle(bool),
 }
 
 struct ControlTray {
     tx: async_channel::Sender<TrayMsg>,
+    enabled: bool,
 }
 
 impl Tray for ControlTray {
@@ -30,6 +32,16 @@ impl Tray for ControlTray {
 
     fn menu(&self) -> Vec<MenuItem<Self>> {
         vec![
+            CheckmarkItem {
+                label: "Controller enabled".into(),
+                checked: self.enabled,
+                activate: Box::new(|t: &mut Self| {
+                    t.enabled = !t.enabled;
+                    let _ = t.tx.send_blocking(TrayMsg::Toggle(t.enabled));
+                }),
+                ..Default::default()
+            }
+            .into(),
             StandardItem {
                 label: "Show".into(),
                 activate: Box::new(|t: &mut Self| {
@@ -52,10 +64,9 @@ impl Tray for ControlTray {
 
 /// Starts the tray on its own thread and returns a receiver for its clicks.
 pub fn start() -> async_channel::Receiver<TrayMsg> {
+
     let (tx, rx) = async_channel::unbounded();
-
-
-    let tray = ControlTray { tx };
+    let tray = ControlTray { tx, enabled: true };
     match tray.spawn() {
         Ok(handle) => std::mem::forget(handle),
         Err(e) => eprintln!("tray: couldn't start: {e}"),
