@@ -72,7 +72,22 @@ mod imp {
 
 <<<<<<< Updated upstream
             // keep the app alive when the last window closes
-            // *self.hold.borrow_mut() = Some(self.obj().hold());
+ *self.hold.borrow_mut() = Some(self.obj().hold());
+
+    let app = self.obj().clone();
+    let rx = crate::tray::start();
+    glib::spawn_future_local(async move {
+        while let Ok(msg) = rx.recv().await {
+            match msg {
+                crate::tray::TrayMsg::Show => app.activate(),
+crate::tray::TrayMsg::Quit => {
+    app.imp().hold.borrow_mut().take();
+    app.quit();
+}
+            }
+        }
+    });
+
 
             match crate::mapper::Mapper::new(&crate::settings::load_text()) {
                 Ok(mut mapper) => crate::input::start(move |ev| mapper.handle(ev)),

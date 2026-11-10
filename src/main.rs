@@ -22,6 +22,7 @@ mod application;
 mod config;
 mod input;
 mod mapper;
+<<<<<<< HEAD
 <<<<<<< Updated upstream
 =======
 mod output;
@@ -29,6 +30,9 @@ mod settings;
 mod tray;
 mod window;
 >>>>>>> Stashed changes
+=======
+mod tray;
+>>>>>>> 89264fc (Added tray for the app)
 
 use self::application::ControlApplication;
 use self::window::ControlWindow;

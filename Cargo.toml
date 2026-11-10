@@ -10,6 +10,8 @@ gilrs = "0.11.2"
 evdev-rs = "0.6.3"
 toml = "1.2.1"
 serde = {version = "1.0.229", features = ["derive"] }
+ksni = { version = "0.3.7", features = ["blocking"] }
+async-channel = "2"
 
 [dependencies.adw]
 package = "libadwaita"
