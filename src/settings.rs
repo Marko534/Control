@@ -1,23 +1,97 @@
-use std::{
-    fs, io, path::{PathBuf},
-};
+use std::{collections::HashMap, fs, io, path::PathBuf};
+
+use serde::{Deserialize, Serialize};
 
 use crate::config::PKGDATADIR;
 
-// Preset used to create config.toml when it's missing
 const DEFAULT_PRESET: &str = "default-config-gnome.toml";
 
-/// Where Meson installs data/config (e.g. /app/share/control/config)
+#[derive(Serialize, Deserialize, Clone)]
+#[serde(untagged)]
+pub enum AxisBinding {
+    Keys(Vec<Vec<String>>),
+    Rel(Vec<String>),
+}
+
+#[derive(Serialize, Deserialize, Clone)]
+#[serde(default)]
+pub struct StickConfig {
+    pub analog: bool,
+    pub deadzone: f32,
+    pub speed: f32,
+    pub threshold: f32,
+    #[serde(rename = "onceX")]
+    pub once_x: bool,
+    #[serde(rename = "onceY")]
+    pub once_y: bool,
+    #[serde(
+        alias = "LeftStickX",
+        alias = "RightStickX",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub x: Option<AxisBinding>,
+    #[serde(
+        alias = "LeftStickY",
+        alias = "RightStickY",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub y: Option<AxisBinding>,
+}
+
+impl Default for StickConfig {
+    fn default() -> Self {
+        Self {
+            analog: false,
+            deadzone: 0.15,
+            speed: 4.0,
+            threshold: 0.5,
+            once_x: false,
+            once_y: false,
+            x: None,
+            y: None,
+        }
+    }
+}
+
+#[derive(Serialize, Deserialize, Default, Clone)]
+#[serde(default)]
+pub struct Sticks {
+    pub left: StickConfig,
+    pub right: StickConfig,
+}
+
+#[derive(Serialize, Deserialize, Clone)]
+#[serde(default)]
+pub struct General {
+    pub repeat_ms: u64,
+    pub trigger_threshold: f32,
+    pub sprint: f32,
+}
+
+impl Default for General {
+    fn default() -> Self {
+        Self {
+            repeat_ms: 60,
+            trigger_threshold: 0.5,
+            sprint: 2.0,
+        }
+    }
+}
+
+#[derive(Serialize, Deserialize, Default, Clone)]
+#[serde(default)]
+pub struct Settings {
+    pub settings: General,
+    pub buttons: HashMap<String, Vec<String>>,
+    pub triggers: HashMap<String, Vec<String>>,
+    pub sticks: Sticks,
+}
 
 pub fn config_dir() -> PathBuf {
     gtk::glib::user_config_dir().join("control")
 }
 
-pub fn config_path() -> PathBuf {
-    config_dir().join("config.toml")
-}
-
-pub fn load_text() -> String {
+fn load_text() -> String {
     let src = PathBuf::from(PKGDATADIR).join("config");
     let dir = config_dir();
 
@@ -49,3 +123,16 @@ pub fn load_text() -> String {
         String::new()
     })
 }
+
+pub fn load() -> Settings {
+    toml::from_str(&load_text()).unwrap_or_else(|e| {
+        eprintln!("config: parse error: {e}");
+        Settings::default()
+    })
+}
+
+pub fn save(settings: &Settings) -> io::Result<()> {
+    let text = toml::to_string_pretty(settings).map_err(io::Error::other)?;
+    fs::write(config_dir().join("config.toml"), text)
+}
+

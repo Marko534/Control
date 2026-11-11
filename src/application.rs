@@ -26,12 +26,23 @@ use gtk::{gio, glib};
 use crate::ControlWindow;
 use crate::config::VERSION;
 
+<<<<<<< Updated upstream
+=======
+use std::cell::RefCell;
+
+>>>>>>> Stashed changes
 mod imp {
     use super::*;
 
     #[derive(Debug, Default)]
     pub struct ControlApplication {
+<<<<<<< Updated upstream
         hold: std::cell::RefCell<Option<gio::ApplicationHoldGuard>>,
+=======
+        pub hold: RefCell<Option<gio::ApplicationHoldGuard>>,
+        pub mapper: RefCell<Option<crate::mapper::Mapper>>,
+        pub settings: RefCell<crate::settings::Settings>,
+>>>>>>> Stashed changes
     }
 
     #[glib::object_subclass]
@@ -59,6 +70,7 @@ mod imp {
         fn startup(&self) {
             self.parent_startup();
 
+<<<<<<< Updated upstream
             // keep the app alive when the last window closes
             // *self.hold.borrow_mut() = Some(self.obj().hold());
 
@@ -66,8 +78,39 @@ mod imp {
                 Ok(mut mapper) => crate::input::start(move |ev| mapper.handle(ev)),
                 Err(e) => eprintln!("uinput unavailable: {e}"),
             }
-        }
+=======
+            *self.settings.borrow_mut() = crate::settings::load();
 
+            match crate::mapper::Mapper::new(&self.settings.borrow()) {
+                Ok(m) => *self.mapper.borrow_mut() = Some(m),
+                Err(e) => eprintln!("uinput unavailable: {e}"),
+            }
+
+            let weak = self.obj().downgrade();
+            crate::input::start(move |ev| {
+                if let Some(app) = weak.upgrade() {
+                    app.with_mapper(|m| m.handle(ev));
+                }
+            });
+
+            let app = self.obj().clone();
+            let rx = crate::tray::start();
+            glib::spawn_future_local(async move {
+                while let Ok(msg) = rx.recv().await {
+                    match msg {
+                        crate::tray::TrayMsg::Show => app.activate(),
+                        crate::tray::TrayMsg::Quit => {
+                            app.imp().hold.borrow_mut().take();
+                            app.quit();
+                        }
+                        crate::tray::TrayMsg::Toggle(on) => {
+                            app.with_mapper(|m| m.set_enabled(on));
+                        }
+                    }
+                }
+            });
+>>>>>>> Stashed changes
+        }
         fn activate(&self) {
             let application = self.obj();
             // Get the current window or create one if necessary
@@ -98,6 +141,18 @@ impl ControlApplication {
             .property("flags", flags)
             .property("resource-base-path", "/me/markoilioski/Control")
             .build()
+    }
+
+    pub fn apply_settings(&self) {
+        let s = self.imp().settings.borrow().clone();
+        if let Err(e) = crate::settings::save(&s) {
+            eprintln!("config: couldn't save: {e}");
+        }
+        self.with_mapper(|m| m.reload(&s));
+    }
+
+    pub fn with_mapper<R>(&self, f: impl FnOnce(&mut crate::mapper::Mapper) -> R) -> Option<R> {
+        self.imp().mapper.borrow_mut().as_mut().map(f)
     }
 
     fn setup_gactions(&self) {

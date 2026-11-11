@@ -1,25 +1,11 @@
-use std::{collections::HashMap, io};
+use std::{collections::HashMap, io, time::Instant};
 
 use evdev_rs::enums::EV_KEY;
 use gilrs::{Axis, Button};
-use serde::Deserialize;
 
 use crate::input::InputEvent;
 use crate::output::{VirtualKeyboard, VirtualMouse};
-
-use std::time::Instant;
-
-#[derive(Deserialize)]
-#[serde(default)]
-struct Settings {
-    sprint: f32,
-}
-
-impl Default for Settings {
-    fn default() -> Self {
-        Self { sprint: 2.0 }
-    }
-}
+use crate::settings::{AxisBinding, Settings, StickConfig};
 
 #[derive(Clone, Copy)]
 enum Target {
@@ -32,62 +18,6 @@ enum Target {
 enum RelAxis {
     X,
     Y,
-}
-
-#[derive(Deserialize)]
-#[serde(untagged)]
-enum AxisBinding {
-    Keys(Vec<Vec<String>>),
-    Rel(Vec<String>),
-}
-
-#[derive(Deserialize)]
-#[serde(default)]
-struct StickConfig {
-    analog: bool,
-    deadzone: f32,
-    speed: f32,
-    threshold: f32,
-    once_x: bool,
-    once_y: bool,
-    #[serde(alias = "LeftStickX", alias = "RightStickX")]
-    x: Option<AxisBinding>,
-    #[serde(alias = "LeftStickY", alias = "RightStickY")]
-    y: Option<AxisBinding>,
-}
-
-impl Default for StickConfig {
-    fn default() -> Self {
-        Self {
-            analog: false,
-            deadzone: 0.15,
-            speed: 4.0,
-            threshold: 0.5,
-            once_x: false,
-            once_y: false,
-            x: None,
-            y: None,
-        }
-    }
-}
-
-#[derive(Deserialize, Default)]
-#[serde(default)]
-struct Sticks {
-    left: StickConfig,
-    right: StickConfig,
-}
-
-#[derive(Deserialize, Default)]
-struct Config {
-    #[serde(default)]
-    settings: Settings,
-    #[serde(default)]
-    buttons: HashMap<String, Vec<String>>,
-    #[serde(default)]
-    triggers: HashMap<String, Vec<String>>,
-    #[serde(default)]
-    sticks: Sticks,
 }
 
 enum AxisAction {
@@ -119,6 +49,12 @@ struct StickRuntime {
     cfg: Stick,
     x: AxisState,
     y: AxisState,
+}
+
+struct Tables {
+    buttons: HashMap<Button, Vec<Target>>,
+    sticks: [StickRuntime; 2],
+    sprint_mult: f32,
 }
 
 fn parse_button(s: &str) -> Option<Button> {
@@ -190,7 +126,7 @@ fn resolve_axis(analog: bool, once: bool, binding: &Option<AxisBinding>) -> Axis
             once,
         },
         _ => {
-            eprintln!("config: stick axis does not match its Analog setting");
+            eprintln!("config: stick axis does not match its analog setting");
             AxisAction::None
         }
     }
@@ -207,6 +143,29 @@ fn resolve_stick(c: &StickConfig) -> StickRuntime {
         },
         x: AxisState::default(),
         y: AxisState::default(),
+    }
+}
+
+fn build(settings: &Settings) -> Tables {
+    let mut buttons = HashMap::new();
+    for (name, binding) in settings.buttons.iter().chain(settings.triggers.iter()) {
+        let Some(button) = parse_button(name) else {
+            eprintln!("config: unknown button {name:?}");
+            continue;
+        };
+        let list = targets(binding);
+        if !list.is_empty() {
+            buttons.insert(button, list);
+        }
+    }
+
+    Tables {
+        buttons,
+        sticks: [
+            resolve_stick(&settings.sticks.left),
+            resolve_stick(&settings.sticks.right),
+        ],
+        sprint_mult: settings.settings.sprint,
     }
 }
 
@@ -239,40 +198,81 @@ pub struct Mapper {
 }
 
 impl Mapper {
-    pub fn new(config_text: &str) -> io::Result<Self> {
-        let config: Config = toml::from_str(config_text).unwrap_or_else(|e| {
-            eprintln!("config: parse error: {e}");
-            Config::default()
-        });
-
-        let mut buttons = HashMap::new();
-        for (name, binding) in config.buttons.iter().chain(config.triggers.iter()) {
-            let Some(button) = parse_button(name) else {
-                eprintln!("config: unknown button {name:?}");
-                continue;
-            };
-            let list = targets(binding);
-            if !list.is_empty() {
-                buttons.insert(button, list);
-            }
-        }
+    pub fn new(settings: &Settings) -> io::Result<Self> {
+        let t = build(settings);
 
         Ok(Self {
             kb: VirtualKeyboard::new()?,
             mouse: VirtualMouse::new()?,
-            buttons,
+            buttons: t.buttons,
             down: HashMap::new(),
-            sticks: [
-                resolve_stick(&config.sticks.left),
-                resolve_stick(&config.sticks.right),
-            ],
+            sticks: t.sticks,
             sprint: false,
-            sprint_mult: config.settings.sprint,
+            sprint_mult: t.sprint_mult,
             last: Instant::now(),
         })
     }
+<<<<<<< Updated upstream
 
     pub fn handle(&mut self, ev: InputEvent) {
+=======
+
+    pub fn reload(&mut self, settings: &Settings) {
+        self.release_all();
+        let t = build(settings);
+        self.buttons = t.buttons;
+        self.sticks = t.sticks;
+        self.sprint_mult = t.sprint_mult;
+        self.last = Instant::now();
+    }
+
+    pub fn set_enabled(&mut self, on: bool) {
+        if on == self.enabled {
+            return;
+        }
+        self.enabled = on;
+        if !on {
+            self.release_all();
+        }
+        for s in &mut self.sticks {
+            s.x.value = 0.0;
+            s.y.value = 0.0;
+            s.x.rem = 0.0;
+            s.y.rem = 0.0;
+        }
+    }
+
+    fn release_all(&mut self) {
+        for (button, list) in &self.buttons {
+            if self.down.get(button).copied().unwrap_or(false) {
+                send(&self.kb, &self.mouse, list, false);
+            }
+        }
+        self.down.clear();
+        self.sprint = false;
+
+        for s in &mut self.sticks {
+            for (action, st) in [(&s.cfg.x, &mut s.x), (&s.cfg.y, &mut s.y)] {
+                if let AxisAction::Keys { neg, pos, once } = action {
+                    if st.dir != 0 && !*once {
+                        send(
+                            &self.kb,
+                            &self.mouse,
+                            if st.dir > 0 { pos } else { neg },
+                            false,
+                        );
+                    }
+                }
+                st.dir = 0;
+            }
+        }
+    }
+
+    pub fn handle(&mut self, ev: InputEvent) {
+        if !self.enabled {
+            return;
+        }
+>>>>>>> Stashed changes
         match ev {
             InputEvent::Button { button, value } => self.handle_button(button, value),
             InputEvent::Axis { axis, value } => match axis {
