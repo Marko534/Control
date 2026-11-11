@@ -214,12 +214,6 @@ impl Mapper {
             enabled: true,
         })
     }
-<<<<<<< Updated upstream
-<<<<<<< HEAD
-<<<<<<< Updated upstream
-
-    pub fn handle(&mut self, ev: InputEvent) {
-=======
 
     pub fn reload(&mut self, settings: &Settings) {
         self.release_all();
@@ -276,85 +270,7 @@ impl Mapper {
         if !self.enabled {
             return;
         }
->>>>>>> Stashed changes
         match ev {
-=======
-    
-    
-    pub fn set_enabled(&mut self, on: bool) {
-    if on == self.enabled {
-        return;
-    }
-    self.enabled = on;
-    if !on {
-=======
-
-    pub fn reload(&mut self, settings: &Settings) {
->>>>>>> Stashed changes
-        self.release_all();
-        let t = build(settings);
-        self.buttons = t.buttons;
-        self.sticks = t.sticks;
-        self.sprint_mult = t.sprint_mult;
-        self.last = Instant::now();
-    }
-
-    pub fn set_enabled(&mut self, on: bool) {
-        if on == self.enabled {
-            return;
-        }
-        self.enabled = on;
-        if !on {
-            self.release_all();
-        }
-        for s in &mut self.sticks {
-            s.x.value = 0.0;
-            s.y.value = 0.0;
-            s.x.rem = 0.0;
-            s.y.rem = 0.0;
-        }
-    }
-
-    fn release_all(&mut self) {
-        for (button, list) in &self.buttons {
-            if self.down.get(button).copied().unwrap_or(false) {
-                send(&self.kb, &self.mouse, list, false);
-            }
-        }
-        self.down.clear();
-        self.sprint = false;
-
-        for s in &mut self.sticks {
-            for (action, st) in [(&s.cfg.x, &mut s.x), (&s.cfg.y, &mut s.y)] {
-                if let AxisAction::Keys { neg, pos, once } = action {
-                    if st.dir != 0 && !*once {
-                        send(
-                            &self.kb,
-                            &self.mouse,
-                            if st.dir > 0 { pos } else { neg },
-                            false,
-                        );
-                    }
-                }
-                st.dir = 0;
-            }
-        }
-    }
-
-    pub fn handle(&mut self, ev: InputEvent) {
-<<<<<<< Updated upstream
-       
-       if !self.enabled {
-    return;
-}
-       match ev {
->>>>>>> 6605128 (Added an enable and disaable button draft)
-=======
-        if !self.enabled {
-            return;
-        }
-        match ev {
->>>>>>> Stashed changes
             InputEvent::Button { button, value } => self.handle_button(button, value),
             InputEvent::Axis { axis, value } => match axis {
                 Axis::LeftStickX => self.sticks[0].x.value = value,
