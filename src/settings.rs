@@ -20,9 +20,7 @@ pub struct StickConfig {
     pub deadzone: f32,
     pub speed: f32,
     pub threshold: f32,
-    #[serde(rename = "onceX")]
     pub once_x: bool,
-    #[serde(rename = "onceY")]
     pub once_y: bool,
     #[serde(
         alias = "LeftStickX",
@@ -66,14 +64,15 @@ pub struct General {
     pub repeat_ms: u64,
     pub trigger_threshold: f32,
     pub sprint: f32,
+    pub disable: Vec<String>,
 }
-
 impl Default for General {
     fn default() -> Self {
         Self {
             repeat_ms: 60,
             trigger_threshold: 0.5,
             sprint: 2.0,
+            disable: Vec::new(),
         }
     }
 }

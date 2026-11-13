@@ -1,6 +1,7 @@
 [settings]
 trigger_threshold = 0.5
 sprint = 2.5
+disable = ["Select", "Start"]
 
 [buttons]
 South = ["KEY_ENTER"]

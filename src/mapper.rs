@@ -1,4 +1,8 @@
-use std::{collections::HashMap, io, time::Instant};
+use std::{
+    collections::{HashMap, HashSet},
+    io,
+    time::Instant,
+};
 
 use evdev_rs::enums::EV_KEY;
 use gilrs::{Axis, Button};
@@ -55,6 +59,7 @@ struct Tables {
     buttons: HashMap<Button, Vec<Target>>,
     sticks: [StickRuntime; 2],
     sprint_mult: f32,
+    combo: Vec<Button>,
 }
 
 fn parse_button(s: &str) -> Option<Button> {
@@ -159,6 +164,19 @@ fn build(settings: &Settings) -> Tables {
         }
     }
 
+    let combo: Vec<Button> = settings
+        .settings
+        .disable
+        .iter()
+        .filter_map(|n| {
+            let b = parse_button(n);
+            if b.is_none() {
+                eprintln!("config: unknown button {n:?} in disable");
+            }
+            b
+        })
+        .collect();
+
     Tables {
         buttons,
         sticks: [
@@ -166,6 +184,7 @@ fn build(settings: &Settings) -> Tables {
             resolve_stick(&settings.sticks.right),
         ],
         sprint_mult: settings.settings.sprint,
+        combo: combo,
     }
 }
 
@@ -196,6 +215,9 @@ pub struct Mapper {
     sprint_mult: f32,
     last: Instant,
     enabled: bool,
+    combo: Vec<Button>,
+    combo_held: HashSet<Button>,
+    combo_active: bool,
 }
 
 impl Mapper {
@@ -212,6 +234,9 @@ impl Mapper {
             sprint_mult: t.sprint_mult,
             last: Instant::now(),
             enabled: true,
+            combo: t.combo,
+            combo_held: HashSet::new(),
+            combo_active: false,
         })
     }
 
@@ -222,8 +247,49 @@ impl Mapper {
         self.sticks = t.sticks;
         self.sprint_mult = t.sprint_mult;
         self.last = Instant::now();
+        self.combo = t.combo;
+        self.combo_held.clear();
+        self.combo_active = false;
+    }
+    fn track_combo(&mut self, button: Button, value: f32) -> bool {
+        if !self.combo.contains(&button) {
+            return false;
+        }
+        if value > 0.5 {
+            self.combo_held.insert(button);
+        } else {
+            self.combo_held.remove(&button);
+        }
+        let all = !self.combo.is_empty() && self.combo.iter().all(|b| self.combo_held.contains(b));
+        let fire = all && !self.combo_active;
+        self.combo_active = all;
+        fire
     }
 
+    pub fn handle(&mut self, ev: InputEvent) -> Option<bool> {
+        if let InputEvent::Button { button, value } = ev {
+            if self.track_combo(button, value) {
+                let on = !self.enabled;
+                self.set_enabled(on);
+                return Some(on);
+            }
+        }
+        if !self.enabled {
+            return None;
+        }
+        match ev {
+            InputEvent::Button { button, value } => self.handle_button(button, value),
+            InputEvent::Axis { axis, value } => match axis {
+                Axis::LeftStickX => self.sticks[0].x.value = value,
+                Axis::LeftStickY => self.sticks[0].y.value = value,
+                Axis::RightStickX => self.sticks[1].x.value = value,
+                Axis::RightStickY => self.sticks[1].y.value = value,
+                _ => {}
+            },
+            InputEvent::Tick => self.tick(),
+        }
+        None
+    }
     pub fn set_enabled(&mut self, on: bool) {
         if on == self.enabled {
             return;
@@ -263,23 +329,6 @@ impl Mapper {
                 }
                 st.dir = 0;
             }
-        }
-    }
-
-    pub fn handle(&mut self, ev: InputEvent) {
-        if !self.enabled {
-            return;
-        }
-        match ev {
-            InputEvent::Button { button, value } => self.handle_button(button, value),
-            InputEvent::Axis { axis, value } => match axis {
-                Axis::LeftStickX => self.sticks[0].x.value = value,
-                Axis::LeftStickY => self.sticks[0].y.value = value,
-                Axis::RightStickX => self.sticks[1].x.value = value,
-                Axis::RightStickY => self.sticks[1].y.value = value,
-                _ => {}
-            },
-            InputEvent::Tick => self.tick(),
         }
     }
 

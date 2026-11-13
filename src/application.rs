@@ -66,11 +66,13 @@ mod imp {
             }
 
             let weak = self.obj().downgrade();
-            crate::input::start(move |ev| {
-                if let Some(app) = weak.upgrade() {
-                    app.with_mapper(|m| m.handle(ev));
-                }
-            });
+crate::input::start(move |ev| {
+    if let Some(app) = weak.upgrade() {
+        if let Some(Some(on)) = app.with_mapper(|m| m.handle(ev)) {
+            crate::tray::set_checked(on);
+        }
+    }
+});
 
             let app = self.obj().clone();
             let rx = crate::tray::start();

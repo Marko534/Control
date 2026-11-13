@@ -1,5 +1,19 @@
 use ksni::blocking::TrayMethods;
-use ksni::{menu::{CheckmarkItem, StandardItem}, MenuItem, Tray};
+use ksni::{
+    MenuItem, Tray,
+    menu::{CheckmarkItem, StandardItem},
+};
+
+use ksni::blocking::Handle;
+use std::sync::OnceLock;
+
+static HANDLE: OnceLock<Handle<ControlTray>> = OnceLock::new();
+
+pub fn set_checked(on: bool) {
+    if let Some(h) = HANDLE.get() {
+        h.update(|t| t.enabled = on);
+    }
+}
 
 pub enum TrayMsg {
     Show,
@@ -64,12 +78,14 @@ impl Tray for ControlTray {
 
 /// Starts the tray on its own thread and returns a receiver for its clicks.
 pub fn start() -> async_channel::Receiver<TrayMsg> {
-
     let (tx, rx) = async_channel::unbounded();
     let tray = ControlTray { tx, enabled: true };
     match tray.spawn() {
-        Ok(handle) => std::mem::forget(handle),
+        Ok(handle) => {
+            let _ = HANDLE.set(handle);
+        }
         Err(e) => eprintln!("tray: couldn't start: {e}"),
     }
     rx
 }
+
