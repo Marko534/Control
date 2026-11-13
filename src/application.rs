@@ -66,13 +66,14 @@ mod imp {
             }
 
             let weak = self.obj().downgrade();
-crate::input::start(move |ev| {
-    if let Some(app) = weak.upgrade() {
-        if let Some(Some(on)) = app.with_mapper(|m| m.handle(ev)) {
-            crate::tray::set_checked(on);
-        }
-    }
-});
+            crate::input::start(move |ev| {
+                if let Some(app) = weak.upgrade() {
+                    if let Some(Some(on)) = app.with_mapper(|m| m.handle(ev)) {
+                        crate::tray::set_checked(on);
+                        app.show_toast(on);
+                    }
+                }
+            });
 
             let app = self.obj().clone();
             let rx = crate::tray::start();
@@ -86,6 +87,7 @@ crate::input::start(move |ev| {
                         }
                         crate::tray::TrayMsg::Toggle(on) => {
                             app.with_mapper(|m| m.set_enabled(on));
+                            app.show_toast(on);
                         }
                     }
                 }
@@ -119,6 +121,25 @@ impl ControlApplication {
             .property("flags", flags)
             .property("resource-base-path", "/me/markoilioski/Control")
             .build()
+    }
+
+    pub fn show_toast(&self, on: bool) {
+        let text = if on {
+            "Controller enabled"
+        } else {
+            "Controller disabled"
+        };
+        let n = gio::Notification::new(text);
+        n.set_icon(&gio::ThemedIcon::new("input-gaming-symbolic"));
+        n.set_priority(gio::NotificationPriority::Normal);
+
+        // a fixed id means a new toast replaces the old one instead of stacking
+        self.send_notification(Some("controller-state"), &n);
+
+        let app = self.clone();
+        glib::timeout_add_seconds_local_once(2, move || {
+            app.withdraw_notification("controller-state");
+        });
     }
 
     pub fn apply_settings(&self) {
@@ -159,3 +180,4 @@ impl ControlApplication {
         about.present(Some(&window));
     }
 }
+
