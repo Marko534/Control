@@ -1,0 +1,270 @@
+cc	a-button-symbolic.svg	/^<svg xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:dc="http:\/\/purl.org\/dc\/elements\/1.1/;"	n	uri:http://creativecommons.org/ns#
+dc	a-button-symbolic.svg	/^<svg xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:dc="http:\/\/purl.org\/dc\/elements\/1.1/;"	n	uri:http://purl.org/dc/elements/1.1/
+gpa	a-button-symbolic.svg	/^<svg xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:dc="http:\/\/purl.org\/dc\/elements\/1.1/;"	n	uri:https://www.gtk.org/grappa
+rdf	a-button-symbolic.svg	/^<svg xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:dc="http:\/\/purl.org\/dc\/elements\/1.1/;"	n	uri:http://www.w3.org/1999/02/22-rdf-syntax-ns#
+ns008602dc0101	a-button-symbolic.svg	/^<svg xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:dc="http:\/\/purl.org\/dc\/elements\/1.1/;"	n	uri:http://www.w3.org/2000/svg
+O	a-button-symbolic.svg	/^<svg xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:dc="http:\/\/purl.org\/dc\/elements\/1.1/;"	i
+A	a-button-symbolic.svg	/^  <\/circle><path id="A" class="transparent-fill foreground-stroke" fill="none" stroke="rgb(0,0,/;"	i
+ns29f2fd140101	analog-stick-down-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://www.w3.org/2000/svg
+cc	analog-stick-down-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://creativecommons.org/ns#
+dc	analog-stick-down-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://purl.org/dc/elements/1.1/
+gpa	analog-stick-down-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:https://www.gtk.org/grappa
+rdf	analog-stick-down-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://www.w3.org/1999/02/22-rdf-syntax-ns#
+svg1	analog-stick-down-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	i
+O	analog-stick-down-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	i
+path6	analog-stick-down-symbolic.svg	/^    <\/path><path id="path6" fill="rgb(0,0,0)" gpa:fill="foreground" fill-opacity="1" fill-rule=/;"	i
+analog	analog-stick-down-symbolic.svg	/^    <\/path><path id="analog" opacity="0.25" fill="none" stroke="rgb(0,0,0)" gpa:stroke="foregro/;"	i
+nsd271a2470101	analog-stick-left-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://www.w3.org/2000/svg
+cc	analog-stick-left-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://creativecommons.org/ns#
+dc	analog-stick-left-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://purl.org/dc/elements/1.1/
+gpa	analog-stick-left-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:https://www.gtk.org/grappa
+rdf	analog-stick-left-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://www.w3.org/1999/02/22-rdf-syntax-ns#
+svg1	analog-stick-left-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	i
+O	analog-stick-left-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	i
+path6	analog-stick-left-symbolic.svg	/^    <\/path><path id="path6" fill="rgb(0,0,0)" gpa:fill="foreground" fill-opacity="1" fill-rule=/;"	i
+analog	analog-stick-left-symbolic.svg	/^    <\/path><path id="analog" opacity="0.25" fill="none" stroke="rgb(0,0,0)" gpa:stroke="foregro/;"	i
+ns3a54cc1a0101	analog-stick-right-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://www.w3.org/2000/svg
+cc	analog-stick-right-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://creativecommons.org/ns#
+dc	analog-stick-right-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://purl.org/dc/elements/1.1/
+gpa	analog-stick-right-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:https://www.gtk.org/grappa
+rdf	analog-stick-right-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://www.w3.org/1999/02/22-rdf-syntax-ns#
+svg1	analog-stick-right-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	i
+O	analog-stick-right-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	i
+path6	analog-stick-right-symbolic.svg	/^    <\/path><path id="path6" fill="rgb(0,0,0)" gpa:fill="foreground" fill-opacity="1" fill-rule=/;"	i
+analog	analog-stick-right-symbolic.svg	/^    <\/path><path id="analog" opacity="0.25" fill="none" stroke="rgb(0,0,0)" gpa:stroke="foregro/;"	i
+ns008228210101	analog-stick-up-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://www.w3.org/2000/svg
+cc	analog-stick-up-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://creativecommons.org/ns#
+dc	analog-stick-up-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://purl.org/dc/elements/1.1/
+gpa	analog-stick-up-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:https://www.gtk.org/grappa
+rdf	analog-stick-up-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://www.w3.org/1999/02/22-rdf-syntax-ns#
+svg1	analog-stick-up-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	i
+O	analog-stick-up-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	i
+path6	analog-stick-up-symbolic.svg	/^    <\/path><path id="path6" fill="rgb(0,0,0)" gpa:fill="foreground" fill-opacity="1" fill-rule=/;"	i
+analog	analog-stick-up-symbolic.svg	/^    <\/path><path id="analog" opacity="0.25" fill="none" stroke="rgb(0,0,0)" gpa:stroke="foregro/;"	i
+cc	b-button-symbolic.svg	/^<svg xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:dc="http:\/\/purl.org\/dc\/elements\/1.1/;"	n	uri:http://creativecommons.org/ns#
+dc	b-button-symbolic.svg	/^<svg xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:dc="http:\/\/purl.org\/dc\/elements\/1.1/;"	n	uri:http://purl.org/dc/elements/1.1/
+gpa	b-button-symbolic.svg	/^<svg xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:dc="http:\/\/purl.org\/dc\/elements\/1.1/;"	n	uri:https://www.gtk.org/grappa
+rdf	b-button-symbolic.svg	/^<svg xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:dc="http:\/\/purl.org\/dc\/elements\/1.1/;"	n	uri:http://www.w3.org/1999/02/22-rdf-syntax-ns#
+ns5192fd5d0101	b-button-symbolic.svg	/^<svg xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:dc="http:\/\/purl.org\/dc\/elements\/1.1/;"	n	uri:http://www.w3.org/2000/svg
+O	b-button-symbolic.svg	/^<svg xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:dc="http:\/\/purl.org\/dc\/elements\/1.1/;"	i
+B	b-button-symbolic.svg	/^  <\/circle><path id="B" class="transparent-fill foreground-stroke" fill="none" stroke="rgb(0,0,/;"	i
+cc	□-button-symbolic.svg	/^<svg xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:dc="http:\/\/purl.org\/dc\/elements\/1.1/;"	n	uri:http://creativecommons.org/ns#
+dc	□-button-symbolic.svg	/^<svg xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:dc="http:\/\/purl.org\/dc\/elements\/1.1/;"	n	uri:http://purl.org/dc/elements/1.1/
+gpa	□-button-symbolic.svg	/^<svg xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:dc="http:\/\/purl.org\/dc\/elements\/1.1/;"	n	uri:https://www.gtk.org/grappa
+rdf	□-button-symbolic.svg	/^<svg xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:dc="http:\/\/purl.org\/dc\/elements\/1.1/;"	n	uri:http://www.w3.org/1999/02/22-rdf-syntax-ns#
+ns05e1a1140101	□-button-symbolic.svg	/^<svg xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:dc="http:\/\/purl.org\/dc\/elements\/1.1/;"	n	uri:http://www.w3.org/2000/svg
+O	□-button-symbolic.svg	/^<svg xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:dc="http:\/\/purl.org\/dc\/elements\/1.1/;"	i
+□	□-button-symbolic.svg	/^  <\/circle><path id="&#x25A1;" class="transparent-fill foreground-stroke" opacity="1" fill="non/;"	i
+cc	△-button-symbolic.svg	/^<svg xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:dc="http:\/\/purl.org\/dc\/elements\/1.1/;"	n	uri:http://creativecommons.org/ns#
+dc	△-button-symbolic.svg	/^<svg xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:dc="http:\/\/purl.org\/dc\/elements\/1.1/;"	n	uri:http://purl.org/dc/elements/1.1/
+gpa	△-button-symbolic.svg	/^<svg xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:dc="http:\/\/purl.org\/dc\/elements\/1.1/;"	n	uri:https://www.gtk.org/grappa
+rdf	△-button-symbolic.svg	/^<svg xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:dc="http:\/\/purl.org\/dc\/elements\/1.1/;"	n	uri:http://www.w3.org/1999/02/22-rdf-syntax-ns#
+nsb8cb3e260101	△-button-symbolic.svg	/^<svg xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:dc="http:\/\/purl.org\/dc\/elements\/1.1/;"	n	uri:http://www.w3.org/2000/svg
+O	△-button-symbolic.svg	/^<svg xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:dc="http:\/\/purl.org\/dc\/elements\/1.1/;"	i
+□	△-button-symbolic.svg	/^  <\/circle><path id="&#x25A1;" class="transparent-fill foreground-stroke" fill="none" stroke="r/;"	i
+cc	○-button-symbolic.svg	/^<svg xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:dc="http:\/\/purl.org\/dc\/elements\/1.1/;"	n	uri:http://creativecommons.org/ns#
+dc	○-button-symbolic.svg	/^<svg xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:dc="http:\/\/purl.org\/dc\/elements\/1.1/;"	n	uri:http://purl.org/dc/elements/1.1/
+gpa	○-button-symbolic.svg	/^<svg xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:dc="http:\/\/purl.org\/dc\/elements\/1.1/;"	n	uri:https://www.gtk.org/grappa
+rdf	○-button-symbolic.svg	/^<svg xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:dc="http:\/\/purl.org\/dc\/elements\/1.1/;"	n	uri:http://www.w3.org/1999/02/22-rdf-syntax-ns#
+ns8170649f0101	○-button-symbolic.svg	/^<svg xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:dc="http:\/\/purl.org\/dc\/elements\/1.1/;"	n	uri:http://www.w3.org/2000/svg
+O	○-button-symbolic.svg	/^<svg xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:dc="http:\/\/purl.org\/dc\/elements\/1.1/;"	i
+○	○-button-symbolic.svg	/^  <\/circle><circle id="&#x25CB;" class="transparent-fill foreground-stroke" fill="none" stroke=/;"	i
+cc	⨯-button-symbolic.svg	/^<svg xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:dc="http:\/\/purl.org\/dc\/elements\/1.1/;"	n	uri:http://creativecommons.org/ns#
+dc	⨯-button-symbolic.svg	/^<svg xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:dc="http:\/\/purl.org\/dc\/elements\/1.1/;"	n	uri:http://purl.org/dc/elements/1.1/
+gpa	⨯-button-symbolic.svg	/^<svg xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:dc="http:\/\/purl.org\/dc\/elements\/1.1/;"	n	uri:https://www.gtk.org/grappa
+rdf	⨯-button-symbolic.svg	/^<svg xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:dc="http:\/\/purl.org\/dc\/elements\/1.1/;"	n	uri:http://www.w3.org/1999/02/22-rdf-syntax-ns#
+ns84b493740101	⨯-button-symbolic.svg	/^<svg xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:dc="http:\/\/purl.org\/dc\/elements\/1.1/;"	n	uri:http://www.w3.org/2000/svg
+O	⨯-button-symbolic.svg	/^<svg xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:dc="http:\/\/purl.org\/dc\/elements\/1.1/;"	i
+⨯	⨯-button-symbolic.svg	/^  <\/circle><path id="&#x2A2F;" class="transparent-fill foreground-stroke" fill="none" stroke="r/;"	i
+ns0e2f4b700101	dpad-down-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://www.w3.org/2000/svg
+cc	dpad-down-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://creativecommons.org/ns#
+dc	dpad-down-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://purl.org/dc/elements/1.1/
+gpa	dpad-down-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:https://www.gtk.org/grappa
+rdf	dpad-down-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://www.w3.org/1999/02/22-rdf-syntax-ns#
+svg1	dpad-down-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	i
+dpad	dpad-down-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	i
+path6	dpad-down-symbolic.svg	/^    <\/path><path id="path6" fill="rgb(0,0,0)" gpa:fill="foreground" fill-opacity="1" fill-rule=/;"	i
+nsb6adf0a30101	dpad-left-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://www.w3.org/2000/svg
+cc	dpad-left-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://creativecommons.org/ns#
+dc	dpad-left-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://purl.org/dc/elements/1.1/
+gpa	dpad-left-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:https://www.gtk.org/grappa
+rdf	dpad-left-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://www.w3.org/1999/02/22-rdf-syntax-ns#
+svg1	dpad-left-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	i
+dpad	dpad-left-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	i
+path6	dpad-left-symbolic.svg	/^    <\/path><path id="path6" fill="rgb(0,0,0)" gpa:fill="foreground" fill-opacity="1" fill-rule=/;"	i
+nsa61ae5f60101	dpad-right-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://www.w3.org/2000/svg
+cc	dpad-right-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://creativecommons.org/ns#
+dc	dpad-right-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://purl.org/dc/elements/1.1/
+gpa	dpad-right-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:https://www.gtk.org/grappa
+rdf	dpad-right-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://www.w3.org/1999/02/22-rdf-syntax-ns#
+svg1	dpad-right-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	i
+dpad	dpad-right-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	i
+path6	dpad-right-symbolic.svg	/^    <\/path><path id="path6" fill="rgb(0,0,0)" gpa:fill="foreground" fill-opacity="1" fill-rule=/;"	i
+ns395f2f7d0101	dpad-up-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://www.w3.org/2000/svg
+cc	dpad-up-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://creativecommons.org/ns#
+dc	dpad-up-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://purl.org/dc/elements/1.1/
+gpa	dpad-up-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:https://www.gtk.org/grappa
+ns1	dpad-up-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd
+ns2	dpad-up-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://www.inkscape.org/namespaces/inkscape
+rdf	dpad-up-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://www.w3.org/1999/02/22-rdf-syntax-ns#
+svg1	dpad-up-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	i
+defs1	dpad-up-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	i
+namedview1	dpad-up-symbolic.svg	/^    <\/defs><ns1:namedview id="namedview1" pagecolor="#ffffff" bordercolor="#000000" borderopaci/;"	i
+grid1	dpad-up-symbolic.svg	/^    <\/defs><ns1:namedview id="namedview1" pagecolor="#ffffff" bordercolor="#000000" borderopaci/;"	i
+metadata1	dpad-up-symbolic.svg	/^      <\/ns2:grid><\/ns1:namedview><metadata id="metadata1"><rdf:RDF><cc:Work><cc:license rdf:re/;"	i
+dpad	dpad-up-symbolic.svg	/^      <\/ns2:grid><\/ns1:namedview><metadata id="metadata1"><rdf:RDF><cc:Work><cc:license rdf:re/;"	i
+path6	dpad-up-symbolic.svg	/^    <\/path><path id="path6" fill="#000000" gpa:fill="foreground" fill-opacity="1" fill-rule="no/;"	i
+nsc11eaab50101	gamepad-rumble-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://www.w3.org/2000/svg
+cc	gamepad-rumble-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://creativecommons.org/ns#
+dc	gamepad-rumble-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://purl.org/dc/elements/1.1/
+gpa	gamepad-rumble-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:https://www.gtk.org/grappa
+rdf	gamepad-rumble-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://www.w3.org/1999/02/22-rdf-syntax-ns#
+defs1	gamepad-rumble-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	i
+gamepad	gamepad-rumble-symbolic.svg	/^    <\/defs><path id="gamepad" fill="none" fill-rule="nonzero" stroke="url(&quot;#gpa:foreground/;"	i
+rumble	gamepad-rumble-symbolic.svg	/^    <\/path><path id="rumble" fill="none" fill-rule="nonzero" stroke="url(&quot;#gpa:foreground&/;"	i
+ns39e89fbf0101	games-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://www.w3.org/2000/svg
+cc	games-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://creativecommons.org/ns#
+dc	games-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://purl.org/dc/elements/1.1/
+gpa	games-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:https://www.gtk.org/grappa
+rdf	games-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://www.w3.org/1999/02/22-rdf-syntax-ns#
+path1	games-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	i
+path5	games-symbolic.svg	/^    <\/path><path d="M 12.0246801 6 L 12.0493603 6 M 10 4 L 10.0246801 4 M 4 6 L 8 6 M 6 4 L 6 8/;"	i
+nsa4253f620101	joystick-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://www.w3.org/2000/svg
+cc	joystick-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://creativecommons.org/ns#
+dc	joystick-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://purl.org/dc/elements/1.1/
+gpa	joystick-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:https://www.gtk.org/grappa
+rdf	joystick-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://www.w3.org/1999/02/22-rdf-syntax-ns#
+defs1	joystick-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	i
+joystick	joystick-symbolic.svg	/^    <\/defs><path id="joystick" fill="none" stroke="url(&quot;#gpa:foreground&quot;) rgb(0,0,0)"/;"	i
+ns624a6a280101	left-stick-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://www.w3.org/2000/svg
+cc	left-stick-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://creativecommons.org/ns#
+dc	left-stick-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://purl.org/dc/elements/1.1/
+gpa	left-stick-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:https://www.gtk.org/grappa
+rdf	left-stick-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://www.w3.org/1999/02/22-rdf-syntax-ns#
+defs1	left-stick-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	i
+O	left-stick-symbolic.svg	/^    <\/defs><circle id="O" fill="none" stroke="url(&quot;#gpa:foreground&quot;) rgb(0,0,0)" stro/;"	i
+L	left-stick-symbolic.svg	/^    <\/circle><path id="L" fill="none" stroke="url(&quot;#gpa:foreground&quot;) rgb(0,0,0)" stro/;"	i
+nsce90c50e0101	l-stick-down-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://www.w3.org/2000/svg
+cc	l-stick-down-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://creativecommons.org/ns#
+dc	l-stick-down-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://purl.org/dc/elements/1.1/
+gpa	l-stick-down-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:https://www.gtk.org/grappa
+rdf	l-stick-down-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://www.w3.org/1999/02/22-rdf-syntax-ns#
+defs1	l-stick-down-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	i
+O	l-stick-down-symbolic.svg	/^    <\/defs><path id="O" fill="none" stroke="url(&quot;#gpa:foreground&quot;) rgb(0,0,0)" stroke/;"	i
+path6	l-stick-down-symbolic.svg	/^    <\/path><path id="path6" fill="url(&quot;#gpa:foreground&quot;) rgb(0,0,0)" fill-opacity="1"/;"	i
+L	l-stick-down-symbolic.svg	/^    <\/path><path id="L" fill="none" stroke="url(&quot;#gpa:foreground&quot;) rgb(0,0,0)" stroke/;"	i
+ns770f6a410101	l-stick-left-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://www.w3.org/2000/svg
+cc	l-stick-left-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://creativecommons.org/ns#
+dc	l-stick-left-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://purl.org/dc/elements/1.1/
+gpa	l-stick-left-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:https://www.gtk.org/grappa
+rdf	l-stick-left-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://www.w3.org/1999/02/22-rdf-syntax-ns#
+defs1	l-stick-left-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	i
+O	l-stick-left-symbolic.svg	/^    <\/defs><path id="O" fill="none" stroke="url(&quot;#gpa:foreground&quot;) rgb(0,0,0)" stroke/;"	i
+path6	l-stick-left-symbolic.svg	/^    <\/path><path id="path6" fill="url(&quot;#gpa:foreground&quot;) rgb(0,0,0)" fill-opacity="1"/;"	i
+L	l-stick-left-symbolic.svg	/^    <\/path><path id="L" fill="none" stroke="url(&quot;#gpa:foreground&quot;) rgb(0,0,0)" stroke/;"	i
+ns72ab93540101	l-stick-right-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://www.w3.org/2000/svg
+cc	l-stick-right-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://creativecommons.org/ns#
+dc	l-stick-right-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://purl.org/dc/elements/1.1/
+gpa	l-stick-right-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:https://www.gtk.org/grappa
+rdf	l-stick-right-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://www.w3.org/1999/02/22-rdf-syntax-ns#
+defs1	l-stick-right-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	i
+O	l-stick-right-symbolic.svg	/^    <\/defs><path id="O" fill="none" stroke="url(&quot;#gpa:foreground&quot;) rgb(0,0,0)" stroke/;"	i
+path6	l-stick-right-symbolic.svg	/^    <\/path><path id="path6" fill="url(&quot;#gpa:foreground&quot;) rgb(0,0,0)" fill-opacity="1"/;"	i
+L	l-stick-right-symbolic.svg	/^    <\/path><path id="L" fill="none" stroke="url(&quot;#gpa:foreground&quot;) rgb(0,0,0)" stroke/;"	i
+ns9939a99b0101	l-stick-up-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://www.w3.org/2000/svg
+cc	l-stick-up-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://creativecommons.org/ns#
+dc	l-stick-up-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://purl.org/dc/elements/1.1/
+gpa	l-stick-up-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:https://www.gtk.org/grappa
+rdf	l-stick-up-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://www.w3.org/1999/02/22-rdf-syntax-ns#
+defs1	l-stick-up-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	i
+O	l-stick-up-symbolic.svg	/^    <\/defs><path id="O" fill="none" stroke="url(&quot;#gpa:foreground&quot;) rgb(0,0,0)" stroke/;"	i
+path6	l-stick-up-symbolic.svg	/^    <\/path><path id="path6" fill="url(&quot;#gpa:foreground&quot;) rgb(0,0,0)" fill-opacity="1"/;"	i
+L	l-stick-up-symbolic.svg	/^    <\/path><path id="L" fill="none" stroke="url(&quot;#gpa:foreground&quot;) rgb(0,0,0)" stroke/;"	i
+nsdf0bf4fb0101	right-stick-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://www.w3.org/2000/svg
+cc	right-stick-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://creativecommons.org/ns#
+dc	right-stick-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://purl.org/dc/elements/1.1/
+gpa	right-stick-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:https://www.gtk.org/grappa
+rdf	right-stick-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://www.w3.org/1999/02/22-rdf-syntax-ns#
+defs1	right-stick-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	i
+O	right-stick-symbolic.svg	/^    <\/defs><circle id="O" fill="none" stroke="url(&quot;#gpa:foreground&quot;) rgb(0,0,0)" stro/;"	i
+R	right-stick-symbolic.svg	/^    <\/circle><path id="R" fill="none" stroke="url(&quot;#gpa:foreground&quot;) rgb(0,0,0)" stro/;"	i
+nsd722b7140101	r-stick-down-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://www.w3.org/2000/svg
+cc	r-stick-down-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://creativecommons.org/ns#
+dc	r-stick-down-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://purl.org/dc/elements/1.1/
+gpa	r-stick-down-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:https://www.gtk.org/grappa
+rdf	r-stick-down-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://www.w3.org/1999/02/22-rdf-syntax-ns#
+defs1	r-stick-down-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	i
+O	r-stick-down-symbolic.svg	/^    <\/defs><path id="O" fill="none" stroke="url(&quot;#gpa:foreground&quot;) rgb(0,0,0)" stroke/;"	i
+R	r-stick-down-symbolic.svg	/^    <\/path><path id="R" fill="none" stroke="url(&quot;#gpa:foreground&quot;) rgb(0,0,0)" stroke/;"	i
+path6	r-stick-down-symbolic.svg	/^    <\/path><path id="path6" fill="url(&quot;#gpa:foreground&quot;) rgb(0,0,0)" fill-opacity="1"/;"	i
+ns7fa15c470101	r-stick-left-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://www.w3.org/2000/svg
+cc	r-stick-left-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://creativecommons.org/ns#
+dc	r-stick-left-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://purl.org/dc/elements/1.1/
+gpa	r-stick-left-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:https://www.gtk.org/grappa
+rdf	r-stick-left-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://www.w3.org/1999/02/22-rdf-syntax-ns#
+defs1	r-stick-left-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	i
+O	r-stick-left-symbolic.svg	/^    <\/defs><path id="O" fill="none" stroke="url(&quot;#gpa:foreground&quot;) rgb(0,0,0)" stroke/;"	i
+R	r-stick-left-symbolic.svg	/^    <\/path><path id="R" fill="none" stroke="url(&quot;#gpa:foreground&quot;) rgb(0,0,0)" stroke/;"	i
+path6	r-stick-left-symbolic.svg	/^    <\/path><path id="path6" fill="url(&quot;#gpa:foreground&quot;) rgb(0,0,0)" fill-opacity="1"/;"	i
+ns8d7bc61a0101	r-stick-right-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://www.w3.org/2000/svg
+cc	r-stick-right-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://creativecommons.org/ns#
+dc	r-stick-right-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://purl.org/dc/elements/1.1/
+gpa	r-stick-right-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:https://www.gtk.org/grappa
+rdf	r-stick-right-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://www.w3.org/1999/02/22-rdf-syntax-ns#
+defs1	r-stick-right-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	i
+O	r-stick-right-symbolic.svg	/^    <\/defs><path id="O" fill="none" stroke="url(&quot;#gpa:foreground&quot;) rgb(0,0,0)" stroke/;"	i
+R	r-stick-right-symbolic.svg	/^    <\/path><path id="R" fill="none" stroke="url(&quot;#gpa:foreground&quot;) rgb(0,0,0)" stroke/;"	i
+path6	r-stick-right-symbolic.svg	/^    <\/path><path id="path6" fill="url(&quot;#gpa:foreground&quot;) rgb(0,0,0)" fill-opacity="1"/;"	i
+ns4a7b62210101	r-stick-up-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://www.w3.org/2000/svg
+cc	r-stick-up-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://creativecommons.org/ns#
+dc	r-stick-up-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://purl.org/dc/elements/1.1/
+gpa	r-stick-up-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:https://www.gtk.org/grappa
+rdf	r-stick-up-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://www.w3.org/1999/02/22-rdf-syntax-ns#
+defs1	r-stick-up-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	i
+O	r-stick-up-symbolic.svg	/^    <\/defs><path id="O" fill="none" stroke="url(&quot;#gpa:foreground&quot;) rgb(0,0,0)" stroke/;"	i
+R	r-stick-up-symbolic.svg	/^    <\/path><path id="R" fill="none" stroke="url(&quot;#gpa:foreground&quot;) rgb(0,0,0)" stroke/;"	i
+path6	r-stick-up-symbolic.svg	/^    <\/path><path id="path6" fill="url(&quot;#gpa:foreground&quot;) rgb(0,0,0)" fill-opacity="1"/;"	i
+cc	x-button-symbolic.svg	/^<svg xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:dc="http:\/\/purl.org\/dc\/elements\/1.1/;"	n	uri:http://creativecommons.org/ns#
+dc	x-button-symbolic.svg	/^<svg xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:dc="http:\/\/purl.org\/dc\/elements\/1.1/;"	n	uri:http://purl.org/dc/elements/1.1/
+gpa	x-button-symbolic.svg	/^<svg xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:dc="http:\/\/purl.org\/dc\/elements\/1.1/;"	n	uri:https://www.gtk.org/grappa
+rdf	x-button-symbolic.svg	/^<svg xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:dc="http:\/\/purl.org\/dc\/elements\/1.1/;"	n	uri:http://www.w3.org/1999/02/22-rdf-syntax-ns#
+ns48b084730101	x-button-symbolic.svg	/^<svg xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:dc="http:\/\/purl.org\/dc\/elements\/1.1/;"	n	uri:http://www.w3.org/2000/svg
+O	x-button-symbolic.svg	/^<svg xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:dc="http:\/\/purl.org\/dc\/elements\/1.1/;"	i
+X	x-button-symbolic.svg	/^  <\/circle><path id="X" class="transparent-fill foreground-stroke" fill="none" stroke="rgb(0,0,/;"	i
+cc	y-button-symbolic.svg	/^<svg xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:dc="http:\/\/purl.org\/dc\/elements\/1.1/;"	n	uri:http://creativecommons.org/ns#
+dc	y-button-symbolic.svg	/^<svg xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:dc="http:\/\/purl.org\/dc\/elements\/1.1/;"	n	uri:http://purl.org/dc/elements/1.1/
+gpa	y-button-symbolic.svg	/^<svg xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:dc="http:\/\/purl.org\/dc\/elements\/1.1/;"	n	uri:https://www.gtk.org/grappa
+rdf	y-button-symbolic.svg	/^<svg xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:dc="http:\/\/purl.org\/dc\/elements\/1.1/;"	n	uri:http://www.w3.org/1999/02/22-rdf-syntax-ns#
+ns99bd7ef40101	y-button-symbolic.svg	/^<svg xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:dc="http:\/\/purl.org\/dc\/elements\/1.1/;"	n	uri:http://www.w3.org/2000/svg
+O	y-button-symbolic.svg	/^<svg xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:dc="http:\/\/purl.org\/dc\/elements\/1.1/;"	i
+Y	y-button-symbolic.svg	/^  <\/circle><path id="Y" class="transparent-fill foreground-stroke" fill="none" stroke="rgb(0,0,/;"	i
+nsa58f67460101	open-menu-symbolic.svg	/^<svg width="16px" height="16px" viewBox="0 0 16 16" xmlns="http:\/\/www.w3.org\/2000\/svg"><g fi/;"	n	uri:http://www.w3.org/2000/svg
+ns77f0ce9c0101	windows-symbolic old.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://www.w3.org/2000/svg
+cc	windows-symbolic old.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://creativecommons.org/ns#
+dc	windows-symbolic old.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://purl.org/dc/elements/1.1/
+gpa	windows-symbolic old.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:https://www.gtk.org/grappa
+rdf	windows-symbolic old.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://www.w3.org/1999/02/22-rdf-syntax-ns#
+border	windows-symbolic old.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	i
+rect1	windows-symbolic old.svg	/^    <\/rect><path d="M 10 6 L 13 6 C 14.1079998 6, 15 6.8920002, 15 8 L 15 13 C 15 14.1079998, 1/;"	i
+path2	windows-symbolic old.svg	/^    <\/path><path d="M 1 5 L 10 5" id="path2" stroke-width="1" stroke-linecap="butt" stroke-line/;"	i
+nsda51e8c30101	atom-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://www.w3.org/2000/svg
+cc	atom-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://creativecommons.org/ns#
+dc	atom-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://purl.org/dc/elements/1.1/
+gpa	atom-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:https://www.gtk.org/grappa
+rdf	atom-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	n	uri:http://www.w3.org/1999/02/22-rdf-syntax-ns#
+defs1	atom-symbolic.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" xmlns:cc="http:\/\/creativecommons.org\/ns#" xmlns:d/;"	i
+atom	atom-symbolic.svg	/^    <\/defs><path id="atom" fill="none" stroke="url(&quot;#gpa:foreground&quot;) rgb(0,0,0)" str/;"	i
+inkscape	+-button-symbolic.svg	/^   xmlns:gpa="https:\/\/www.gtk.org\/grappa">$/;"	n	uri:http://www.inkscape.org/namespaces/inkscape
+sodipodi	+-button-symbolic.svg	/^   xmlns:gpa="https:\/\/www.gtk.org\/grappa">$/;"	n	uri:http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd
+nse7c92ba60101	+-button-symbolic.svg	/^   xmlns:gpa="https:\/\/www.gtk.org\/grappa">$/;"	n	uri:http://www.w3.org/2000/svg
+svg	+-button-symbolic.svg	/^   xmlns:gpa="https:\/\/www.gtk.org\/grappa">$/;"	n	uri:http://www.w3.org/2000/svg
+rdf	+-button-symbolic.svg	/^   xmlns:gpa="https:\/\/www.gtk.org\/grappa">$/;"	n	uri:http://www.w3.org/1999/02/22-rdf-syntax-ns#
+cc	+-button-symbolic.svg	/^   xmlns:gpa="https:\/\/www.gtk.org\/grappa">$/;"	n	uri:http://creativecommons.org/ns#
+dc	+-button-symbolic.svg	/^   xmlns:gpa="https:\/\/www.gtk.org\/grappa">$/;"	n	uri:http://purl.org/dc/elements/1.1/
+gpa	+-button-symbolic.svg	/^   xmlns:gpa="https:\/\/www.gtk.org\/grappa">$/;"	n	uri:https://www.gtk.org/grappa
+svg1	+-button-symbolic.svg	/^   xmlns:gpa="https:\/\/www.gtk.org\/grappa">$/;"	i
+defs1	+-button-symbolic.svg	/^     id="defs1" \/>$/;"	i
+namedview1	+-button-symbolic.svg	/^     inkscape:current-layer="svg1" \/>$/;"	i
+metadata1	+-button-symbolic.svg	/^     id="metadata1">$/;"	i
+O	+-button-symbolic.svg	/^     gpa:stroke-maxwidth="150%" \/>$/;"	i
+⨯	+-button-symbolic.svg	/^     gpa:stroke-maxwidth="200%" \/>$/;"	i
