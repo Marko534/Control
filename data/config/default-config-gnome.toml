@@ -31,7 +31,7 @@ RightTrigger2 = ["BTN_LEFT"]
 analog = true
 LeftStickX = ["REL_X"]
 LeftStickY = ["REL_Y"]
-deadzone = 0.01
+deadzone = 0.1
 speed = 900.0
 
 [sticks.right]

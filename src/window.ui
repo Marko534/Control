@@ -21,11 +21,27 @@
           </object>
         </child>
         <property name="content">
-          <object class="GtkLabel" id="label">
-            <property name="label" translatable="yes">Hello, World!</property>
-            <style>
-              <class name="title-1"/>
-            </style>
+          <object class="AdwPreferencesPage">
+            <child>
+              <object class="AdwPreferencesGroup" id="face_group">
+                <property name="title" translatable="yes">Face buttons</property>
+              </object>
+            </child>
+            <child>
+              <object class="AdwPreferencesGroup" id="dpad_group">
+                <property name="title" translatable="yes">D-pad</property>
+              </object>
+            </child>
+            <child>
+              <object class="AdwPreferencesGroup" id="triggers_group">
+                <property name="title" translatable="yes">Triggers</property>
+              </object>
+            </child>
+            <child>
+              <object class="AdwPreferencesGroup" id="menu_group">
+                <property name="title" translatable="yes">Menu buttons</property>
+              </object>
+            </child>
           </object>
         </property>
       </object>
@@ -48,3 +64,4 @@
     </section>
   </menu>
 </interface>
+

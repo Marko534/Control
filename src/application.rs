@@ -123,6 +123,25 @@ impl ControlApplication {
             .build()
     }
 
+    pub fn binding(&self, name: &str, trigger: bool) -> Vec<String> {
+        let s = self.imp().settings.borrow();
+        let map = if trigger { &s.triggers } else { &s.buttons };
+        map.get(name).cloned().unwrap_or_default()
+    }
+
+    pub fn set_binding(&self, name: &str, trigger: bool, keys: Vec<String>) {
+        {
+            let mut s = self.imp().settings.borrow_mut();
+            let map = if trigger {
+                &mut s.triggers
+            } else {
+                &mut s.buttons
+            };
+            map.insert(name.to_owned(), keys);
+        }
+        self.apply_settings(); // saves config.toml and reloads the mapper
+    }
+
     pub fn show_notification(&self, on: bool) {
         let text = if on {
             "Controller enabled"
