@@ -36,7 +36,7 @@ impl Tray for ControlTray {
     }
 
     fn icon_name(&self) -> String {
-        "me.markoilioski.Control".into()
+        "me.markoilioski.Control-symbolic".into()
     }
 
     // left click on the icon
