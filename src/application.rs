@@ -123,23 +123,22 @@ impl ControlApplication {
             .build()
     }
 
-    pub fn binding(&self, name: &str, trigger: bool) -> Vec<String> {
+    pub fn binding(&self, group: &str, name: &str) -> Vec<String> {
         let s = self.imp().settings.borrow();
-        let map = if trigger { &s.triggers } else { &s.buttons };
-        map.get(name).cloned().unwrap_or_default()
+        s.table(group)
+            .and_then(|t| t.get(name))
+            .cloned()
+            .unwrap_or_default()
     }
 
-    pub fn set_binding(&self, name: &str, trigger: bool, keys: Vec<String>) {
+    pub fn set_binding(&self, group: &str, name: &str, keys: Vec<String>) {
         {
             let mut s = self.imp().settings.borrow_mut();
-            let map = if trigger {
-                &mut s.triggers
-            } else {
-                &mut s.buttons
-            };
-            map.insert(name.to_owned(), keys);
+            if let Some(t) = s.table_mut(group) {
+                t.insert(name.to_owned(), keys);
+            }
         }
-        self.apply_settings(); // saves config.toml and reloads the mapper
+        self.apply_settings();
     }
 
     pub fn show_notification(&self, on: bool) {

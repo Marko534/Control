@@ -18,9 +18,11 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-use adw::subclass::prelude::*;
+use crate::application::ControlApplication;
 use adw::prelude::*;
+use adw::subclass::prelude::*;
 use gtk::{gio, glib};
+use std::rc::Rc;
 
 mod imp {
     use super::*;
@@ -88,31 +90,6 @@ glib::wrapper! {
                     gtk::Native, gtk::Root, gtk::ShortcutManager;
 }
 
-use std::rc::Rc;
-
-use crate::application::ControlApplication;
-
-// (button name, lives under [triggers] instead of [buttons])
-const FACE: &[(&str, bool)] = &[
-    ("South", false),
-    ("East", false),
-    ("West", false),
-    ("North", false),
-];
-const DPAD: &[(&str, bool)] = &[
-    ("DPadUp", false),
-    ("DPadDown", false),
-    ("DPadLeft", false),
-    ("DPadRight", false),
-];
-const TRIGGERS: &[(&str, bool)] = &[
-    ("LeftTrigger", true),
-    ("LeftTrigger2", true),
-    ("RightTrigger", true),
-    ("RightTrigger2", true),
-];
-const MENU: &[(&str, bool)] = &[("Select", false), ("Start", false), ("Mode", false)];
-
 fn key_names() -> Vec<String> {
     let mut v = vec!["None".to_string(), "SPRINT".to_string()];
     for code in 1..=0x2ffu32 {
@@ -136,16 +113,23 @@ impl ControlWindow {
         let refs: Vec<&str> = names.iter().map(String::as_str).collect();
         let model = gtk::StringList::new(&refs);
 
-        let groups: [(&adw::PreferencesGroup, &[(&str, bool)]); 4] = [
-            (&imp.face_group, FACE),
-            (&imp.dpad_group, DPAD),
-            (&imp.triggers_group, TRIGGERS),
-            (&imp.menu_group, MENU),
+        let groups: [(&adw::PreferencesGroup, &str); 4] = [
+            (&imp.face_group, "face"),
+            (&imp.dpad_group, "dpad"),
+            (&imp.triggers_group, "triggers"),
+            (&imp.menu_group, "menu"),
         ];
 
-        for (group, items) in groups {
-            for (name, trigger) in items {
-                group.add(&make_row(app, &model, &names, name, *trigger));
+        for (widget, group) in groups {
+            let buttons: Vec<String> = app
+                .imp()
+                .settings
+                .borrow()
+                .table(group)
+                .map(|t| t.keys().cloned().collect())
+                .unwrap_or_default();
+            for name in buttons {
+                widget.add(&make_row(app, &model, &names, group, &name));
             }
         }
     }
@@ -155,8 +139,8 @@ fn make_row(
     app: &ControlApplication,
     model: &gtk::StringList,
     names: &Rc<Vec<String>>,
+    group: &str,
     name: &str,
-    trigger: bool,
 ) -> adw::ComboRow {
     let row = adw::ComboRow::new();
     row.set_title(name);
@@ -168,17 +152,16 @@ fn make_row(
         "string",
     )));
 
-    // current value from the config
-    let keys = app.binding(name, trigger);
+    let keys = app.binding(group, name);
     let first = keys.first().map(String::as_str).unwrap_or("None");
     row.set_selected(names.iter().position(|n| n == first).unwrap_or(0) as u32);
     if keys.len() > 1 {
-        row.set_subtitle(&keys.join(" + ")); // chord: shown in full
+        row.set_subtitle(&keys.join(" + "));
     }
 
-    // connect after setting the initial value, or it would fire immediately
     let weak = app.downgrade();
     let names = names.clone();
+    let group = group.to_owned();
     let name = name.to_owned();
     row.connect_selected_notify(move |r| {
         let Some(app) = weak.upgrade() else { return };
@@ -191,7 +174,7 @@ fn make_row(
             vec![key.clone()]
         };
         r.set_subtitle("");
-        app.set_binding(&name, trigger, keys);
+        app.set_binding(&group, &name, keys);
     });
 
     row

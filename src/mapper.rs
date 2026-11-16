@@ -153,7 +153,7 @@ fn resolve_stick(c: &StickConfig) -> StickRuntime {
 
 fn build(settings: &Settings) -> Tables {
     let mut buttons = HashMap::new();
-    for (name, binding) in settings.buttons.iter().chain(settings.triggers.iter()) {
+    for (name, binding) in settings.all_buttons() {
         let Some(button) = parse_button(name) else {
             eprintln!("config: unknown button {name:?}");
             continue;

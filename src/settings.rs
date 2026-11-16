@@ -3,8 +3,11 @@ use std::{collections::HashMap, fs, io, path::PathBuf};
 use serde::{Deserialize, Serialize};
 
 use crate::config::PKGDATADIR;
+use indexmap::IndexMap;
 
 const DEFAULT_PRESET: &str = "default-config-gnome.toml";
+
+pub type Table = IndexMap<String, Vec<String>>;
 
 #[derive(Serialize, Deserialize, Clone)]
 #[serde(untagged)]
@@ -81,9 +84,41 @@ impl Default for General {
 #[serde(default)]
 pub struct Settings {
     pub settings: General,
-    pub buttons: HashMap<String, Vec<String>>,
-    pub triggers: HashMap<String, Vec<String>>,
+    pub face: Table,
+    pub dpad: Table,
+    pub triggers: Table,
+    pub menu: Table,
     pub sticks: Sticks,
+}
+
+impl Settings {
+    pub fn table(&self, group: &str) -> Option<&Table> {
+        match group {
+            "face" => Some(&self.face),
+            "dpad" => Some(&self.dpad),
+            "triggers" => Some(&self.triggers),
+            "menu" => Some(&self.menu),
+            _ => None,
+        }
+    }
+
+    pub fn table_mut(&mut self, group: &str) -> Option<&mut Table> {
+        match group {
+            "face" => Some(&mut self.face),
+            "dpad" => Some(&mut self.dpad),
+            "triggers" => Some(&mut self.triggers),
+            "menu" => Some(&mut self.menu),
+            _ => None,
+        }
+    }
+
+    pub fn all_buttons(&self) -> impl Iterator<Item = (&String, &Vec<String>)> {
+        self.face
+            .iter()
+            .chain(&self.dpad)
+            .chain(&self.triggers)
+            .chain(&self.menu)
+    }
 }
 
 pub fn config_dir() -> PathBuf {

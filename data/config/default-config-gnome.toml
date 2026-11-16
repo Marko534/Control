@@ -3,29 +3,28 @@ trigger_threshold = 0.5
 sprint = 2.5
 disable = ["Select", "Start"]
 
-[buttons]
+[face]
 South = ["KEY_ENTER"]
 East = ["KEY_ESC"]
-North = ["KEY_LEFTMETA"]
 West = ["KEY_LEFTCTRL"]
-C = []
-Z = []
-Select = []
-Start = []
-Mode = []
-LeftThumb = ["SPRINT"]
-RightThumb = ["KEY_PLAYPAUSE"]
+North = ["KEY_LEFTMETA"]
+
+[dpad]
 DPadUp = ["KEY_UP"]
 DPadDown = ["KEY_DOWN"]
 DPadLeft = ["KEY_LEFT"]
 DPadRight = ["KEY_RIGHT"]
-Unknown = []
 
 [triggers]
 LeftTrigger = ["KEY_LEFTMETA", "KEY_PAGEUP"]
 LeftTrigger2 = ["BTN_RIGHT"]
 RightTrigger = ["KEY_LEFTMETA", "KEY_PAGEDOWN"]
 RightTrigger2 = ["BTN_LEFT"]
+
+[menu]
+Select = []
+Start = []
+Mode = []
 
 [sticks.left]
 analog = true
