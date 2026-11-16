@@ -100,6 +100,17 @@ fn key_names() -> Vec<String> {
     v
 }
 
+const FACE: &[&str] = &["South", "East", "West", "North"];
+const DPAD: &[&str] = &["DPadUp", "DPadDown", "DPadLeft", "DPadRight"];
+const TRIGGERS: &[&str] = &[
+    "LeftTrigger",
+    "LeftTrigger2",
+    "RightTrigger",
+    "RightTrigger2",
+];
+
+const MENU: &[&str] = &["Select", "Start", "Mode"];
+
 impl ControlWindow {
     pub fn new(app: &ControlApplication) -> Self {
         let win: Self = glib::Object::builder().property("application", app).build();
@@ -113,23 +124,16 @@ impl ControlWindow {
         let refs: Vec<&str> = names.iter().map(String::as_str).collect();
         let model = gtk::StringList::new(&refs);
 
-        let groups: [(&adw::PreferencesGroup, &str); 4] = [
-            (&imp.face_group, "face"),
-            (&imp.dpad_group, "dpad"),
-            (&imp.triggers_group, "triggers"),
-            (&imp.menu_group, "menu"),
+        let groups: [(&adw::PreferencesGroup, &str, &[&str]); 4] = [
+            (&imp.face_group, "face", FACE),
+            (&imp.dpad_group, "dpad", DPAD),
+            (&imp.triggers_group, "triggers", TRIGGERS),
+            (&imp.menu_group, "menu", MENU),
         ];
 
-        for (widget, group) in groups {
-            let buttons: Vec<String> = app
-                .imp()
-                .settings
-                .borrow()
-                .table(group)
-                .map(|t| t.keys().cloned().collect())
-                .unwrap_or_default();
+        for (widget, group, buttons) in groups {
             for name in buttons {
-                widget.add(&make_row(app, &model, &names, group, &name));
+                widget.add(&make_row(app, &model, &names, group, name));
             }
         }
     }
