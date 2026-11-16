@@ -42,14 +42,19 @@ pub fn start<F: FnMut(InputEvent) + 'static>(mut on_event: F) {
         }
     };
 
-    for (id, gamepad) in gilrs.gamepads() {
-        println!("Found gamepad {id}: {}", gamepad.name());
+    for (id, _) in gilrs.gamepads() {
+        describe(&gilrs, id);
     }
 
     glib::timeout_add_local(Duration::from_millis(4), move || {
         // Drain every pending event on each tick
+
         while let Some(Event { id, event, .. }) = gilrs.next_event() {
+            println!("{id}: {event:?}");
+
             match event {
+                EventType::Connected => describe(&gilrs, id),
+                EventType::Disconnected => println!("gamepad {id} disconnected"),
                 EventType::ButtonChanged(button, value, _) => {
                     on_event(InputEvent::Button { button, value })
                 }
@@ -62,5 +67,17 @@ pub fn start<F: FnMut(InputEvent) + 'static>(mut on_event: F) {
         on_event(InputEvent::Tick);
         glib::ControlFlow::Continue
     });
+}
+
+fn describe(gilrs: &Gilrs, id: gilrs::GamepadId) {
+    let pad = gilrs.gamepad(id);
+    println!(
+        "gamepad {id}: {} (vendor {:04x?}, product {:04x?}, mapping: {:?}, rumble: {})",
+        pad.name(),
+        pad.vendor_id(),
+        pad.product_id(),
+        pad.mapping_source(),
+        pad.is_ff_supported(),
+    );
 }
 
