@@ -4,49 +4,152 @@
   <requires lib="Adw" version="1.0"/>
   <template class="ControlWindow" parent="AdwApplicationWindow">
     <property name="title" translatable="yes">Control</property>
-    <property name="default-width">800</property>
-    <property name="default-height">600</property>
+    <property name="default-width">900</property>
+    <property name="default-height">650</property>
     <property name="content">
-      <object class="AdwToolbarView">
-        <child type="top">
-          <object class="AdwHeaderBar">
-            <child type="end">
-              <object class="GtkMenuButton">
-                <property name="primary">True</property>
-                <property name="icon-name">open-menu-symbolic</property>
-                <property name="tooltip-text" translatable="yes">Main Menu</property>
-                <property name="menu-model">primary_menu</property>
+      <object class="AdwNavigationSplitView">
+        <property name="min-sidebar-width">220</property>
+
+        <property name="sidebar">
+          <object class="AdwNavigationPage">
+            <property name="title" translatable="yes">Control</property>
+            <property name="child">
+              <object class="AdwToolbarView">
+                <child type="top">
+                  <object class="AdwHeaderBar">
+                    <child type="end">
+                      <object class="GtkMenuButton">
+                        <property name="primary">True</property>
+                        <property name="icon-name">open-menu-symbolic</property>
+                        <property name="tooltip-text" translatable="yes">Main Menu</property>
+                        <property name="menu-model">primary_menu</property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+                <property name="content">
+                  <object class="AdwViewSwitcherSidebar">
+                    <property name="stack">stack</property>
+                  </object>
+                </property>
               </object>
-            </child>
-          </object>
-        </child>
-        <property name="content">
-          <object class="AdwPreferencesPage">
-            <child>
-              <object class="AdwPreferencesGroup" id="face_group">
-                <property name="title" translatable="yes">Face buttons</property>
-              </object>
-            </child>
-            <child>
-              <object class="AdwPreferencesGroup" id="dpad_group">
-                <property name="title" translatable="yes">D-pad</property>
-              </object>
-            </child>
-            <child>
-              <object class="AdwPreferencesGroup" id="triggers_group">
-                <property name="title" translatable="yes">Triggers</property>
-              </object>
-            </child>
-            <child>
-              <object class="AdwPreferencesGroup" id="menu_group">
-                <property name="title" translatable="yes">Menu buttons</property>
-              </object>
-            </child>
+            </property>
           </object>
         </property>
+
+        <property name="content">
+          <object class="AdwNavigationPage">
+            <property name="title" translatable="yes">Bindings</property>
+            <property name="child">
+              <object class="AdwToolbarView">
+                <child type="top">
+                  <object class="AdwHeaderBar"/>
+                </child>
+                <property name="content">
+                  <object class="AdwViewStack" id="stack">
+
+                    <child>
+                      <object class="AdwViewStackPage">
+                        <property name="name">back</property>
+                        <property name="icon-name">back-menu-symbolic</property>
+
+                        <property name="title" translatable="yes">Back buttons</property>
+                        <property name="child">
+                          <object class="AdwPreferencesPage">
+                            <child>
+                              <object class="AdwPreferencesGroup" id="triggers_group">
+                                <property name="title" translatable="yes">Bumpers and triggers</property>
+                              </object>
+                            </child>
+                          </object>
+                        </property>
+                      </object>
+                    </child>
+
+                    <child>
+                      <object class="AdwViewStackPage">
+                        <property name="name">face</property>
+                        <property name="icon-name">back-menu-inv-symbolic</property>
+
+                        <property name="title" translatable="yes">Face buttons</property>
+                        <property name="child">
+                          <object class="AdwPreferencesPage">
+                            <child>
+                              <object class="AdwPreferencesGroup" id="face_group">
+                                <property name="title" translatable="yes">Face buttons</property>
+                              </object>
+                            </child>
+                          </object>
+                        </property>
+                      </object>
+                    </child>
+
+                    <child>
+                      <object class="AdwViewStackPage">
+                        <property name="name">dpad</property>
+                        <property name="icon-name">stick-menu-symbolic</property>
+
+                        <property name="title" translatable="yes">D-pad</property>
+                        <property name="child">
+                          <object class="AdwPreferencesPage">
+                            <child>
+                              <object class="AdwPreferencesGroup" id="dpad_group">
+                                <property name="title" translatable="yes">D-pad</property>
+                              </object>
+                            </child>
+                          </object>
+                        </property>
+                      </object>
+                    </child>
+
+                    <child>
+                      <object class="AdwViewStackPage">
+                        <property name="name">sticks</property>
+                        <property name="icon-name">game-buttons-symbolic</property>
+
+                        <property name="title" translatable="yes">Sticks</property>
+                        <property name="child">
+                          <object class="AdwPreferencesPage">
+                            <child>
+                              <object class="AdwPreferencesGroup" id="sticks_group">
+                                <property name="title" translatable="yes">Sticks</property>
+                                <property name="description" translatable="yes">Coming soon</property>
+                              </object>
+                            </child>
+                          </object>
+                        </property>
+                      </object>
+                    </child>
+
+                    <child>
+  <object class="AdwViewStackPage">
+    <property name="icon-name">test-symbolic</property>
+    <property name="name">menu</property>
+    <property name="title" translatable="yes">Menu buttons</property>
+    <property name="child">
+      <object class="AdwPreferencesPage">
+        <child>
+          <object class="AdwPreferencesGroup" id="menu_group">
+            <property name="title" translatable="yes">Menu buttons</property>
+          </object>
+        </child>
+      </object>
+    </property>
+  </object>
+</child>
+
+
+                  </object>
+                </property>
+              </object>
+            </property>
+          </object>
+        </property>
+
       </object>
     </property>
   </template>
+
   <menu id="primary_menu">
     <section>
       <item>

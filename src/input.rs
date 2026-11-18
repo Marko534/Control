@@ -25,6 +25,45 @@ use gtk::glib;
 
 use gilrs::{Axis, Button};
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum PadKind {
+    Xbox,
+    PlayStation,
+    Nintendo,
+    Generic,
+}
+
+pub fn classify(pad: &gilrs::Gamepad) -> PadKind {
+    // 1. vendor id is the most reliable signal
+    match pad.vendor_id() {
+        Some(0x045e) => return PadKind::Xbox,        // Microsoft
+        Some(0x054c) => return PadKind::PlayStation, // Sony
+        Some(0x057e) => return PadKind::Nintendo,    // Nintendo
+        _ => {}
+    }
+
+    // 2. fall back to the name, for clones that report another vendor
+    let name = pad.name().to_lowercase();
+    if name.contains("xbox") || name.contains("x-box") || name.contains("xinput") {
+        PadKind::Xbox
+    } else if name.contains("playstation")
+        || name.contains("dualsense")
+        || name.contains("dualshock")
+        || name.contains("ps5")
+        || name.contains("ps4")
+    {
+        PadKind::PlayStation
+    } else if name.contains("nintendo")
+        || name.contains("switch")
+        || name.contains("pro controller")
+        || name.contains("joy-con")
+    {
+        PadKind::Nintendo
+    } else {
+        PadKind::Generic
+    }
+}
+
 // #[derive(Debug, Clone, Copy)]
 #[derive(Debug)]
 pub enum InputEvent {
@@ -72,12 +111,12 @@ pub fn start<F: FnMut(InputEvent) + 'static>(mut on_event: F) {
 fn describe(gilrs: &Gilrs, id: gilrs::GamepadId) {
     let pad = gilrs.gamepad(id);
     println!(
-        "gamepad {id}: {} (vendor {:04x?}, product {:04x?}, mapping: {:?}, rumble: {})",
+        "gamepad {id}: {} (vendor {:04x?}, product {:04x?}, mapping: {:?}, type: {:?})",
         pad.name(),
         pad.vendor_id(),
         pad.product_id(),
         pad.mapping_source(),
-        pad.is_ff_supported(),
+        classify(&pad),
     );
 }
 
