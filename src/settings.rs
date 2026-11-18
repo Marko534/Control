@@ -85,6 +85,7 @@ impl Default for General {
 pub struct Settings {
     pub settings: General,
     pub face: Table,
+    pub bumpers: Table,
     pub dpad: Table,
     pub triggers: Table,
     pub menu: Table,
@@ -95,6 +96,7 @@ impl Settings {
     pub fn table(&self, group: &str) -> Option<&Table> {
         match group {
             "face" => Some(&self.face),
+            "bumpers" => Some(&self.bumpers),
             "dpad" => Some(&self.dpad),
             "triggers" => Some(&self.triggers),
             "menu" => Some(&self.menu),
@@ -105,6 +107,7 @@ impl Settings {
     pub fn table_mut(&mut self, group: &str) -> Option<&mut Table> {
         match group {
             "face" => Some(&mut self.face),
+            "bumpers" => Some(&mut self.bumpers),
             "dpad" => Some(&mut self.dpad),
             "triggers" => Some(&mut self.triggers),
             "menu" => Some(&mut self.menu),
@@ -115,6 +118,7 @@ impl Settings {
     pub fn all_buttons(&self) -> impl Iterator<Item = (&String, &Vec<String>)> {
         self.face
             .iter()
+            .chain(&self.bumpers)
             .chain(&self.dpad)
             .chain(&self.triggers)
             .chain(&self.menu)

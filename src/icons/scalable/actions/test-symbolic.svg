@@ -1,48 +1,42 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<svg width="16px"
-     height="16px"
-     viewBox="0 0 16 16"
-     version="1.1"
-     id="svg5"
-     sodipodi:docname="test-symbolic.svg"
-     inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
-     xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
-     xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
-     xmlns="http://www.w3.org/2000/svg"
-     xmlns:svg="http://www.w3.org/2000/svg">
-    <defs id="defs5" />
-    <sodipodi:namedview id="namedview5"
-                        pagecolor="#ffffff"
-                        bordercolor="#000000"
-                        borderopacity="0.25"
-                        inkscape:showpageshadow="2"
-                        inkscape:pageopacity="0.0"
-                        inkscape:pagecheckerboard="0"
-                        inkscape:deskcolor="#d1d1d1"
-                        inkscape:zoom="82.156969"
-                        inkscape:cx="4.923502"
-                        inkscape:cy="11.094616"
-                        inkscape:window-width="3840"
-                        inkscape:window-height="2091"
-                        inkscape:window-x="0"
-                        inkscape:window-y="0"
-                        inkscape:window-maximized="1"
-                        inkscape:current-layer="svg5" />
-    <g id="surface5623">
-        <path style="stroke:none;fill-rule:nonzero;fill:#000000;fill-opacity:1"
-              d="M 13.628906 0 C 10.304688 0 9.683594 4.734375 11.550781 4.734375 C 13.421875 4.734375 16.953125 0 13.628906 0 Z M 13.628906 0 "
-              id="path1" />
-        <path style="stroke:none;fill-rule:nonzero;fill:#000000;fill-opacity:1"
-              d="M 8.109375 4.144531 C 9.105469 4.207031 10.199219 0.347656 8.328125 0.589844 C 6.457031 0.832031 7.113281 4.085938 8.109375 4.144531 Z M 8.109375 4.144531 "
-              id="path2" />
-        <path style="stroke:none;fill-rule:nonzero;fill:#000000;fill-opacity:1"
-              d="M 3.546875 6.546875 C 4.253906 6.234375 3.636719 3.183594 2.433594 4.015625 C 1.230469 4.847656 2.839844 6.855469 3.546875 6.546875 Z M 3.546875 6.546875 "
-              id="path3" />
-        <path style="stroke:none;fill-rule:nonzero;fill:#000000;fill-opacity:1"
-              d="M 5.542969 4.949219 C 6.386719 4.777344 6.429688 1.320312 4.929688 1.941406 C 3.425781 2.558594 4.699219 5.121094 5.542969 4.949219 Z M 5.542969 4.949219 "
-              id="path4" />
-        <path style="stroke:none;fill-rule:nonzero;fill:#000000;fill-opacity:1;opacity:0.4"
-              d="M 9.945312 12.6875 C 10.09375 13.828125 9.105469 14.394531 8.140625 13.65625 C 5.058594 11.3125 13.238281 10.144531 12.699219 6.941406 C 12.25 4.28125 4.09375 5.101562 3.164062 9.261719 C 2.535156 12.074219 5.753906 15.976562 9.109375 15.976562 C 10.761719 15.976562 12.664062 14.484375 13.019531 12.597656 C 13.292969 11.15625 9.820312 11.734375 9.945312 12.6875 Z M 9.945312 12.6875 "
-              id="path5" />
-    </g>
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     xmlns:cc="http://creativecommons.org/ns#"
+     xmlns:dc="http://purl.org/dc/elements/1.1/"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     width="16"
+     height="16"
+     viewBox="0 0 16 16">
+    <path d="M 1 5.51034498 L 1 11 C 1 12.6568546, 2.34314585 14, 4 14 C 4.55172396 14, 5 13.6643639, 5 13 C 5 11.8954306, 5.89543056 11, 7 11 L 9 11 C 10.1045694 11, 11 11.8954306, 11 13 C 11 13.7172413, 11.5302238 14, 12 14 C 13.6568546 14, 15 12.6568546, 15 11 L 15 5.51034498 C 15 3.01935005, 12.980649 0.999999881, 10.4896545 1.00000012 L 5.51034498 1 C 3.01935029 1.00000012, 1.00000012 3.01935029, 1.00000012 5.51034498 Z"
+          id="path1"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke="rgb(0,0,0)"
+          fill="none"
+          class="foreground-stroke transparent-fill" />
+    <path d="M 12.0246801 6 L 12.0493603 6 M 10 4 L 10.0246801 4 M 4 6 L 8 6 M 6 4 L 6 8"
+          id="path5"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke="rgb(0,0,0)"
+          fill="none"
+          class="foreground-stroke transparent-fill" />
+    <metadata>
+        <rdf:RDF>
+            <cc:Work>
+                <cc:license rdf:resource="https://creativecommons.org/publicdomain/zero/1.0/" />
+                <dc:subject>
+                    <rdf:Bag>
+                        <rdf:li>input-gaming applications-games controller gamepad</rdf:li>
+                    </rdf:Bag>
+                </dc:subject>
+                <dc:creator>
+                    <cc:Agent>
+                        <dc:title>Jakub Steiner</dc:title>
+                    </cc:Agent>
+                </dc:creator>
+            </cc:Work>
+        </rdf:RDF>
+    </metadata>
 </svg>

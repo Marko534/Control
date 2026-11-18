@@ -4,10 +4,12 @@
     <file preprocess="xml-stripblanks">window.ui</file>
     <file preprocess="xml-stripblanks">shortcuts-dialog.ui</file>
 
-    <file preprocess="xml-stripblanks">icons/scalable/actions/stick-menu-symbolic.svg</file>
-    <file preprocess="xml-stripblanks">icons/scalable/actions/test-symbolic.svg</file>
-    <file preprocess="xml-stripblanks">icons/scalable/actions/back-menu-symbolic.svg</file>
-    <file preprocess="xml-stripblanks">icons/scalable/actions/back-menu-inv-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/menu-buttons-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/menu-dpad-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/menu-sticks-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/menu-triggers-symbolic.svg</file>
+    
+        <file preprocess="xml-stripblanks">icons/scalable/actions/test-symbolic.svg</file>
 
   </gresource>
 </gresources>

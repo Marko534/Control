@@ -15,10 +15,12 @@ DPadDown = ["KEY_DOWN"]
 DPadLeft = ["KEY_LEFT"]
 DPadRight = ["KEY_RIGHT"]
 
-[triggers]
+[bumpers]
 LeftTrigger = ["KEY_LEFTMETA", "KEY_PAGEUP"]
-LeftTrigger2 = ["BTN_RIGHT"]
 RightTrigger = ["KEY_LEFTMETA", "KEY_PAGEDOWN"]
+
+[triggers]
+LeftTrigger2 = ["BTN_RIGHT"]
 RightTrigger2 = ["BTN_LEFT"]
 
 [menu]

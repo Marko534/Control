@@ -151,7 +151,7 @@ impl ControlApplication {
 
         //TODO: Change the icon to a custom icon
         n.set_icon(&gio::ThemedIcon::new("applications-games-symbolic"));
-        n.set_priority(gio::NotificationPriority::Normal);
+        n.set_priority(gio::NotificationPriority::Urgent);
         self.send_notification(Some("controller-state"), &n);
 
         let app = self.clone();
