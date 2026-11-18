@@ -3,7 +3,12 @@
   <gresource prefix="/me/markoilioski/Control">
     <file preprocess="xml-stripblanks">window.ui</file>
     <file preprocess="xml-stripblanks">shortcuts-dialog.ui</file>
-    <file preprocess="xml-stripblanks">icons/scalable/actions/games-symbolic.svg</file>
+
+    <file preprocess="xml-stripblanks">icons/scalable/actions/stick-menu-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/test-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/back-menu-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/back-menu-inv-symbolic.svg</file>
+
   </gresource>
 </gresources>
-
+<!-- /home/mare/Projects/cont/Control/src/icons/scalable/actions/menu/draft -->

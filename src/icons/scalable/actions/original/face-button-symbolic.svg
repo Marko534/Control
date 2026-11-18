@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   gpa:rendering="symbolic"
+   gpa:version="1"
+   gpa:state-names="outline empty"
+   gpa:state="0"
+   width="16"
+   height="16"
+   version="1.1"
+   id="svg1"
+   sodipodi:docname="face-button-symbolic.svg"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:gpa="https://www.gtk.org/grappa">
+  <defs
+     id="defs1">
+    <rect
+       x="-8.2969338"
+       y="-1.4115116"
+       width="27.817106"
+       height="22.136633"
+       id="rect5" />
+  </defs>
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="41.078485"
+     inkscape:cx="7.3882959"
+     inkscape:cy="14.667045"
+     inkscape:window-width="3840"
+     inkscape:window-height="2091"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg1" />
+  <metadata
+     id="metadata1">
+    <rdf:RDF>
+      <cc:Work>
+        <cc:license
+           rdf:resource="https://creativecommons.org/publicdomain/zero/1.0/" />
+        <dc:creator>
+          <cc:Agent>
+            <dc:title>Jakub Steiner</dc:title>
+          </cc:Agent>
+        </dc:creator>
+        <dc:subject>
+          <rdf:Bag>
+            <rdf:li>controller button X xbox</rdf:li>
+          </rdf:Bag>
+        </dc:subject>
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <circle
+     id="O"
+     class="transparent-fill foreground-stroke"
+     fill="none"
+     stroke="#000000"
+     stroke-opacity="1"
+     stroke-width="2"
+     stroke-linecap="round"
+     stroke-linejoin="round"
+     stroke-miterlimit="4"
+     stroke-dasharray="none"
+     cx="-28.974718"
+     cy="2.5260892"
+     r="6"
+     gpa:states="outline"
+     gpa:stroke="foreground"
+     gpa:stroke-minwidth="25%"
+     gpa:stroke-maxwidth="150%" />
+  <path
+     id="X"
+     class="transparent-fill foreground-stroke"
+     fill="none"
+     stroke="#000000"
+     stroke-opacity="1"
+     stroke-width="1"
+     stroke-linecap="round"
+     stroke-linejoin="round"
+     stroke-miterlimit="4"
+     stroke-dasharray="none"
+     paint-order="stroke fill markers"
+     d="m -27.205208,0.1122993 -3.53503,4.99999 m -0.01379,-4.99999 3.53503,4.99999"
+     gpa:states="outline"
+     gpa:stroke="foreground"
+     gpa:stroke-minwidth="25%"
+     gpa:stroke-maxwidth="200%" />
+  <text
+     xml:space="preserve"
+     style="font-style:normal;font-variant:normal;font-weight:300;font-stretch:normal;font-size:10.6248px;line-height:0.9;font-family:'Hurmit Nerd Font Mono';-inkscape-font-specification:'Hurmit Nerd Font Mono Light';writing-mode:lr-tb;direction:ltr;fill:#000000;fill-rule:evenodd;stroke:#000000;stroke-width:0.908975;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none"
+     x="-0.13590111"
+     y="9.1561174"
+     id="text1"
+     transform="scale(1.2441193,0.80378146)"><tspan
+       sodipodi:role="line"
+       x="-0.13590111"
+       y="9.1561174"
+       id="tspan2"
+       style="font-style:normal;font-variant:normal;font-weight:300;font-stretch:normal;line-height:0.9;font-family:'Hurmit Nerd Font Mono';-inkscape-font-specification:'Hurmit Nerd Font Mono Light';stroke-width:0.908975;stroke-dasharray:none">AB</tspan><tspan
+       sodipodi:role="line"
+       x="-0.13590111"
+       y="18.718437"
+       style="font-style:normal;font-variant:normal;font-weight:300;font-stretch:normal;line-height:0.9;font-family:'Hurmit Nerd Font Mono';-inkscape-font-specification:'Hurmit Nerd Font Mono Light';stroke-width:0.908975;stroke-dasharray:none"
+       id="tspan6">XY</tspan></text>
+</svg>
