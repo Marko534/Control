@@ -35,7 +35,9 @@ mod imp {
         #[template_child]
         pub dpad_group: TemplateChild<adw::PreferencesGroup>,
         #[template_child]
-        pub triggers_group: TemplateChild<adw::PreferencesGroup>,
+        pub trigger_group: TemplateChild<adw::PreferencesGroup>,
+        #[template_child]
+        pub bumper_group: TemplateChild<adw::PreferencesGroup>,
         #[template_child]
         pub menu_group: TemplateChild<adw::PreferencesGroup>,
     }
@@ -102,13 +104,8 @@ fn key_names() -> Vec<String> {
 
 const FACE: &[&str] = &["South", "East", "West", "North"];
 const DPAD: &[&str] = &["DPadUp", "DPadDown", "DPadLeft", "DPadRight"];
-const TRIGGERS: &[&str] = &[
-    "LeftTrigger",
-    "LeftTrigger2",
-    "RightTrigger",
-    "RightTrigger2",
-];
-
+const BUMPERS: &[&str] = &["LeftTrigger", "RightTrigger"];
+const TRIGGERS: &[&str] = &["LeftTrigger2","RightTrigger2"];
 const MENU: &[&str] = &["Select", "Start", "Mode"];
 
 impl ControlWindow {
@@ -124,10 +121,11 @@ impl ControlWindow {
         let refs: Vec<&str> = names.iter().map(String::as_str).collect();
         let model = gtk::StringList::new(&refs);
 
-        let groups: [(&adw::PreferencesGroup, &str, &[&str]); 4] = [
+        let groups: [(&adw::PreferencesGroup, &str, &[&str]); 5] = [
             (&imp.face_group, "face", FACE),
             (&imp.dpad_group, "dpad", DPAD),
-            (&imp.triggers_group, "triggers", TRIGGERS),
+            (&imp.bumper_group, "bumper", BUMPERS),
+            (&imp.trigger_group, "trigger", TRIGGERS),
             (&imp.menu_group, "menu", MENU),
         ];
 
