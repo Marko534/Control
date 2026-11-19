@@ -53,6 +53,7 @@
                       <object class="AdwViewStackPage">
                         <property name="name">buttons</property>
                         <property name="icon-name">menu-buttons-symbolic</property>
+                                                <!-- <property name="icon-name">menu-buttons-symbolic</property> -->
                         <property name="title" translatable="yes">Buttons</property>
                         <property name="child">
                           <object class="AdwPreferencesPage">

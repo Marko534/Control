@@ -60,22 +60,6 @@ mod imp {
     impl ObjectImpl for ControlWindow {
         fn constructed(&self) {
             self.parent_constructed();
-
-            // let label = self.label.clone();
-            // let mut mapper = match crate::mapper::Mapper::new(&crate::settings::load_text()) {
-            //     Ok(m) => m,
-            //     Err(e) => {
-            //         label.set_label(&format!("uinput unavailable: {e}"));
-            //         return;
-            //     }
-            // };
-
-            // crate::input::start(move |ev| {
-            //     if matches!(ev, crate::input::InputEvent::Button { .. }) {
-            //         label.set_label(&format!("{ev:?}"));
-            //     }
-            //     mapper.handle(ev);
-            // });
         }
     }
     impl WidgetImpl for ControlWindow {}
@@ -105,7 +89,7 @@ fn key_names() -> Vec<String> {
 const FACE: &[&str] = &["South", "East", "West", "North"];
 const DPAD: &[&str] = &["DPadUp", "DPadDown", "DPadLeft", "DPadRight"];
 const BUMPERS: &[&str] = &["LeftTrigger", "RightTrigger"];
-const TRIGGERS: &[&str] = &["LeftTrigger2","RightTrigger2"];
+const TRIGGERS: &[&str] = &["LeftTrigger2", "RightTrigger2"];
 const MENU: &[&str] = &["Select", "Start", "Mode"];
 
 impl ControlWindow {
@@ -124,8 +108,8 @@ impl ControlWindow {
         let groups: [(&adw::PreferencesGroup, &str, &[&str]); 5] = [
             (&imp.face_group, "face", FACE),
             (&imp.dpad_group, "dpad", DPAD),
-            (&imp.bumper_group, "bumper", BUMPERS),
-            (&imp.trigger_group, "trigger", TRIGGERS),
+            (&imp.bumper_group, "bumpers", BUMPERS),
+            (&imp.trigger_group, "triggers", TRIGGERS),
             (&imp.menu_group, "menu", MENU),
         ];
 

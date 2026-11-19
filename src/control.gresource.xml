@@ -9,6 +9,7 @@
     <file preprocess="xml-stripblanks">icons/scalable/actions/menu-sticks-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/menu-triggers-symbolic.svg</file>
 
+
   </gresource>
 </gresources>
 <!-- /home/mare/Projects/cont/Control/src/icons/scalable/actions/menu/draft -->
