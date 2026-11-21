@@ -28,8 +28,35 @@
                   </object>
                 </child>
                 <property name="content">
-                  <object class="AdwViewSwitcherSidebar">
-                    <property name="stack">stack</property>
+
+                  <!-- Wrapper Box for the sidebar -->
+                  <object class="GtkBox">
+                    <property name="orientation">vertical</property>
+
+                    <!-- The actual page switcher -->
+                    <child>
+                      <object class="AdwViewSwitcherSidebar">
+                        <property name="stack">stack</property>
+                        <property name="vexpand">True</property>
+                      </object>
+                    </child>
+
+                    <!-- The Button at the bottom -->
+                    <child>
+                      <object class="GtkToggleButton" id="enable_toggle">
+                        <property name="margin-top">16</property>
+                        <property name="margin-bottom">16</property>
+                        <property name="margin-start">16</property>
+                        <property name="margin-end">16</property>
+                        <child>
+                        <object class="AdwButtonContent" id="enable_content">
+                            <property name="label" translatable="yes">Waiting...</property>
+                            <property name="icon-name">menu-disabled-symbolic</property>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+
                   </object>
                 </property>
               </object>
@@ -53,11 +80,9 @@
                       <object class="AdwViewStackPage">
                         <property name="name">buttons</property>
                         <property name="icon-name">menu-buttons-symbolic</property>
-                                                <!-- <property name="icon-name">menu-buttons-symbolic</property> -->
                         <property name="title" translatable="yes">Buttons</property>
                         <property name="child">
                           <object class="AdwPreferencesPage">
-
                             <!-- Group 1: Face buttons -->
                             <child>
                               <object class="AdwPreferencesGroup" id="face_group">
@@ -78,7 +103,6 @@
                                 <property name="title" translatable="yes">Menu buttons</property>
                               </object>
                             </child>
-
                           </object>
                         </property>
                       </object>
@@ -168,3 +192,4 @@
     </section>
   </menu>
 </interface>
+

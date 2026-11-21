@@ -18,12 +18,10 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-use std::time::Duration;
-
+use gilrs::{Axis, Button};
 use gilrs::{Event, EventType, Gilrs};
 use gtk::glib;
-
-use gilrs::{Axis, Button};
+use std::time::Duration;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum PadKind {
@@ -70,6 +68,7 @@ pub enum InputEvent {
     Button { button: Button, value: f32 },
     Axis { axis: Axis, value: f32 },
     Tick,
+    Pads(usize),
 }
 
 pub fn start<F: FnMut(InputEvent) + 'static>(mut on_event: F) {
@@ -84,6 +83,8 @@ pub fn start<F: FnMut(InputEvent) + 'static>(mut on_event: F) {
     for (id, _) in gilrs.gamepads() {
         describe(&gilrs, id);
     }
+
+    let mut last_count: Option<usize> = None;
 
     glib::timeout_add_local(Duration::from_millis(4), move || {
         // Drain every pending event on each tick
@@ -102,6 +103,12 @@ pub fn start<F: FnMut(InputEvent) + 'static>(mut on_event: F) {
                 }
                 _ => {}
             }
+        }
+
+        let count = gilrs.gamepads().filter(|(_, g)| g.is_connected()).count();
+        if last_count != Some(count) {
+            last_count = Some(count);
+            on_event(InputEvent::Pads(count));
         }
         on_event(InputEvent::Tick);
         glib::ControlFlow::Continue

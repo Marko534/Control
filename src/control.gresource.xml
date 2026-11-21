@@ -4,12 +4,17 @@
     <file preprocess="xml-stripblanks">window.ui</file>
     <file preprocess="xml-stripblanks">shortcuts-dialog.ui</file>
 
+    <!-- Navigation menu -->
     <file preprocess="xml-stripblanks">icons/scalable/actions/menu-buttons-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/menu-dpad-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/menu-sticks-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/menu-triggers-symbolic.svg</file>
 
-
+    <!-- Controller status -->
+    <file preprocess="xml-stripblanks">icons/scalable/actions/menu-disabled-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/menu-disconnect-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/menu-enabled-symbolic.svg</file>
   </gresource>
 </gresources>
 <!-- /home/mare/Projects/cont/Control/src/icons/scalable/actions/menu/draft -->
+

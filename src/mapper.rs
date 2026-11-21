@@ -218,6 +218,7 @@ pub struct Mapper {
     combo: Vec<Button>,
     combo_held: HashSet<Button>,
     combo_active: bool,
+    pads: usize,
 }
 
 impl Mapper {
@@ -237,6 +238,7 @@ impl Mapper {
             combo: t.combo,
             combo_held: HashSet::new(),
             combo_active: false,
+            pads: 0,
         })
     }
 
@@ -251,6 +253,15 @@ impl Mapper {
         self.combo_held.clear();
         self.combo_active = false;
     }
+
+    pub fn is_enabled(&self) -> bool {
+        self.enabled
+    }
+
+    pub fn has_pad(&self) -> bool {
+        self.pads > 0
+    }
+
     fn track_combo(&mut self, button: Button, value: f32) -> bool {
         if !self.combo.contains(&button) {
             return false;
@@ -267,6 +278,21 @@ impl Mapper {
     }
 
     pub fn handle(&mut self, ev: InputEvent) -> Option<bool> {
+        if let InputEvent::Pads(n) = ev {
+            self.pads = n;
+            if n == 0 {
+                // a pad that vanishes never sends "released" or "stick centered"
+                self.release_all();
+                for s in &mut self.sticks {
+                    s.x.value = 0.0;
+                    s.y.value = 0.0;
+                    s.x.rem = 0.0;
+                    s.y.rem = 0.0;
+                }
+            }
+            return None;
+        }
+
         if let InputEvent::Button { button, value } = ev {
             if self.track_combo(button, value) {
                 let on = !self.enabled;
@@ -287,6 +313,7 @@ impl Mapper {
                 _ => {}
             },
             InputEvent::Tick => self.tick(),
+            InputEvent::Pads(_) => {}
         }
         None
     }

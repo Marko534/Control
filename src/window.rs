@@ -40,6 +40,10 @@ mod imp {
         pub bumper_group: TemplateChild<adw::PreferencesGroup>,
         #[template_child]
         pub menu_group: TemplateChild<adw::PreferencesGroup>,
+        #[template_child]
+        pub enable_toggle: TemplateChild<gtk::ToggleButton>,
+        #[template_child]
+        pub enable_content: TemplateChild<adw::ButtonContent>,
     }
 
     #[glib::object_subclass]
@@ -96,7 +100,37 @@ impl ControlWindow {
     pub fn new(app: &ControlApplication) -> Self {
         let win: Self = glib::Object::builder().property("application", app).build();
         win.populate(app);
+
+        let (connected, enabled) = app.status();
+        win.update_status(connected, enabled);
+
+        let weak = app.downgrade();
+        win.imp().enable_toggle.connect_toggled(move |b| {
+            if let Some(app) = weak.upgrade() {
+                app.set_controller_enabled(b.is_active());
+            }
+        });
         win
+    }
+
+    pub fn update_status(&self, connected: bool, enabled: bool) {
+        let imp = self.imp();
+        let (css, label, icon) = match (connected, enabled) {
+            (false, _) => ("error", "Disconnect", "menu-disconnect-symbolic"),
+            (true, false) => ("warning", "Disabled", "menu-disabled-symbolic"),
+            (true, true) => ("success", "Enabled", "menu-enabled-symbolic"),
+        };
+
+        for c in ["error", "warning", "success"] {
+            imp.enable_toggle.remove_css_class(c);
+        }
+        imp.enable_toggle.add_css_class(css);
+        imp.enable_content.set_label(label);
+        imp.enable_content.set_icon_name(icon);
+
+        if imp.enable_toggle.is_active() != enabled {
+            imp.enable_toggle.set_active(enabled);
+        }
     }
 
     fn populate(&self, app: &ControlApplication) {

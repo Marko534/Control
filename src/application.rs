@@ -67,11 +67,14 @@ mod imp {
 
             let weak = self.obj().downgrade();
             crate::input::start(move |ev| {
-                if let Some(app) = weak.upgrade() {
-                    if let Some(Some(on)) = app.with_mapper(|m| m.handle(ev)) {
-                        crate::tray::set_checked(on);
-                        app.show_notification(on);
-                    }
+                let Some(app) = weak.upgrade() else { return };
+                let is_pads = matches!(ev, crate::input::InputEvent::Pads(_));
+                if let Some(Some(on)) = app.with_mapper(|m| m.handle(ev)) {
+                    crate::tray::set_checked(on);
+                    app.show_notification(on);
+                    app.refresh_status();
+                } else if is_pads {
+                    app.refresh_status();
                 }
             });
 
@@ -86,7 +89,7 @@ mod imp {
                             app.quit();
                         }
                         crate::tray::TrayMsg::Toggle(on) => {
-                            app.with_mapper(|m| m.set_enabled(on));
+                            app.set_controller_enabled(on);
                             app.show_notification(on);
                         }
                     }
@@ -180,6 +183,26 @@ impl ControlApplication {
             .activate(move |app: &Self, _, _| app.show_about())
             .build();
         self.add_action_entries([quit_action, about_action]);
+    }
+
+    pub fn status(&self) -> (bool, bool) {
+        self.with_mapper(|m| (m.has_pad(), m.is_enabled()))
+            .unwrap_or((false, false))
+    }
+
+    pub fn refresh_status(&self) {
+        let (connected, enabled) = self.status();
+        for w in self.windows() {
+            if let Ok(win) = w.downcast::<ControlWindow>() {
+                win.update_status(connected, enabled);
+            }
+        }
+    }
+
+    pub fn set_controller_enabled(&self, on: bool) {
+        self.with_mapper(|m| m.set_enabled(on));
+        crate::tray::set_checked(on);
+        self.refresh_status();
     }
 
     fn show_about(&self) {
