@@ -68,6 +68,7 @@ pub struct General {
     pub trigger_threshold: f32,
     pub sprint: f32,
     pub disable: Vec<String>,
+    pub autostart: bool,
 }
 impl Default for General {
     fn default() -> Self {
@@ -76,6 +77,7 @@ impl Default for General {
             trigger_threshold: 0.5,
             sprint: 2.0,
             disable: Vec::new(),
+            autostart: false,
         }
     }
 }

@@ -144,6 +144,19 @@ impl ControlApplication {
         self.apply_settings();
     }
 
+    pub fn set_autostart(&self, on: bool) {
+        self.imp().settings.borrow_mut().settings.autostart = on;
+        let s = self.imp().settings.borrow().clone();
+        if let Err(e) = crate::settings::save(&s) {
+            eprintln!("config: couldn't save: {e}");
+        }
+        glib::spawn_future_local(async move {
+            if let Err(e) = crate::autostart::set(on).await {
+                eprintln!("autostart: {e}");
+            }
+        });
+    }
+
     pub fn show_notification(&self, on: bool) {
         let text = if on {
             "Controller enabled"

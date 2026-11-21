@@ -26,6 +26,7 @@ mod output;
 mod settings;
 mod tray;
 mod window;
+mod autostart;
 use self::application::ControlApplication;
 use self::window::ControlWindow;
 

@@ -44,6 +44,8 @@ mod imp {
         pub enable_toggle: TemplateChild<gtk::ToggleButton>,
         #[template_child]
         pub enable_content: TemplateChild<adw::ButtonContent>,
+        #[template_child]
+        pub autostart_row: TemplateChild<adw::SwitchRow>,
     }
 
     #[glib::object_subclass]
@@ -103,6 +105,15 @@ impl ControlWindow {
 
         let (connected, enabled) = app.status();
         win.update_status(connected, enabled);
+
+        let row = &win.imp().autostart_row;
+        row.set_active(app.imp().settings.borrow().settings.autostart);
+        let weak = app.downgrade();
+        row.connect_active_notify(move |r| {
+            if let Some(app) = weak.upgrade() {
+                app.set_autostart(r.is_active());
+            }
+        });
 
         let weak = app.downgrade();
         win.imp().enable_toggle.connect_toggled(move |b| {

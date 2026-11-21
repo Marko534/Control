@@ -75,6 +75,34 @@
                 <property name="content">
                   <object class="AdwViewStack" id="stack">
 
+                     <!-- PAGE 1: Setting -->
+
+                    <child>
+                      <object class="AdwViewStackPage">
+                        <property name="name">settings</property>
+                        <!-- Change this icon to something unique, like preferences -->
+                        <property name="icon-name">preferences-system-symbolic</property>
+                        <property name="title" translatable="yes">Settings</property>
+                        <property name="child">
+                          <object class="AdwPreferencesPage">
+                            <child>
+                              <!-- Change this ID to settings_group -->
+                              <object class="AdwPreferencesGroup" id="settings_group">
+  <property name="title" translatable="yes">Settings</property>
+  <child>
+    <object class="AdwSwitchRow" id="autostart_row">
+      <property name="title" translatable="yes">Start at login</property>
+      <property name="subtitle" translatable="yes">Run in the background when you log in</property>
+    </object>
+  </child>
+</object>
+                            </child>
+                          </object>
+                        </property>
+                      </object>
+                    </child>
+
+
                     <!-- PAGE 1: Buttons -->
                     <child>
                       <object class="AdwViewStackPage">
