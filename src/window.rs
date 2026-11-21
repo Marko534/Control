@@ -22,12 +22,13 @@ use crate::application::ControlApplication;
 use adw::prelude::*;
 use adw::subclass::prelude::*;
 use gtk::{gio, glib};
+use std::cell::RefCell;
 use std::rc::Rc;
 
 mod imp {
     use super::*;
 
-    #[derive(Debug, Default, gtk::CompositeTemplate)]
+    #[derive(Default, gtk::CompositeTemplate)]
     #[template(resource = "/me/markoilioski/Control/window.ui")]
     pub struct ControlWindow {
         #[template_child]
@@ -46,6 +47,7 @@ mod imp {
         pub enable_content: TemplateChild<adw::ButtonContent>,
         #[template_child]
         pub autostart_row: TemplateChild<adw::SwitchRow>,
+        pub(super) bindings: RefCell<Vec<Rc<super::BindingRow>>>,
     }
 
     #[glib::object_subclass]
@@ -160,54 +162,120 @@ impl ControlWindow {
 
         for (widget, group, buttons) in groups {
             for name in buttons {
-                widget.add(&make_row(app, &model, &names, group, name));
+                let b = BindingRow::new(app, &model, &names, group, name);
+                widget.add(&b.row);
+                imp.bindings.borrow_mut().push(b);
             }
         }
     }
 }
 
-fn make_row(
-    app: &ControlApplication,
-    model: &gtk::StringList,
-    names: &Rc<Vec<String>>,
-    group: &str,
-    name: &str,
-) -> adw::ComboRow {
-    let row = adw::ComboRow::new();
-    row.set_title(name);
-    row.set_model(Some(model));
-    row.set_enable_search(true);
-    row.set_expression(Some(&gtk::PropertyExpression::new(
-        gtk::StringObject::static_type(),
-        None::<gtk::Expression>,
-        "string",
-    )));
+struct BindingRow {
+    app: glib::WeakRef<ControlApplication>,
+    row: adw::ActionRow,
+    holder: gtk::Box,
+    model: gtk::StringList,
+    names: Rc<Vec<String>>,
+    group: String,
+    name: String,
+    drops: RefCell<Vec<gtk::DropDown>>,
+}
 
-    let keys = app.binding(group, name);
-    let first = keys.first().map(String::as_str).unwrap_or("None");
-    row.set_selected(names.iter().position(|n| n == first).unwrap_or(0) as u32);
-    if keys.len() > 1 {
-        row.set_subtitle(&keys.join(" + "));
+impl BindingRow {
+    fn new(
+        app: &ControlApplication,
+        model: &gtk::StringList,
+        names: &Rc<Vec<String>>,
+        group: &str,
+        name: &str,
+    ) -> Rc<Self> {
+        let holder = gtk::Box::new(gtk::Orientation::Horizontal, 6);
+        holder.set_valign(gtk::Align::Center);
+
+        let row = adw::ActionRow::new();
+        row.set_title(name);
+        row.add_suffix(&holder);
+
+        let this = Rc::new(Self {
+            app: app.downgrade(),
+            row,
+            holder,
+            model: model.clone(),
+            names: names.clone(),
+            group: group.to_owned(),
+            name: name.to_owned(),
+            drops: RefCell::new(Vec::new()),
+        });
+
+        for key in app.binding(group, name) {
+            let pos = names.iter().position(|n| *n == key).unwrap_or(0) as u32;
+            this.add_drop(pos);
+        }
+        this.add_drop(0); // the trailing "None"
+        this
     }
 
-    let weak = app.downgrade();
-    let names = names.clone();
-    let group = group.to_owned();
-    let name = name.to_owned();
-    row.connect_selected_notify(move |r| {
-        let Some(app) = weak.upgrade() else { return };
-        let Some(key) = names.get(r.selected() as usize) else {
-            return;
-        };
-        let keys = if key == "None" {
-            Vec::new()
-        } else {
-            vec![key.clone()]
-        };
-        r.set_subtitle("");
-        app.set_binding(&group, &name, keys);
-    });
+    fn add_drop(self: &Rc<Self>, selected: u32) {
+        let dd = gtk::DropDown::new(Some(self.model.clone()), gtk::Expression::NONE);
+        dd.set_expression(Some(&gtk::PropertyExpression::new(
+            gtk::StringObject::static_type(),
+            None::<gtk::Expression>,
+            "string",
+        )));
+        dd.set_enable_search(true);
+        dd.set_selected(selected); // set before connecting, so it doesn't fire
 
-    row
+        let weak = Rc::downgrade(self);
+        dd.connect_selected_notify(move |d| {
+            if let Some(this) = weak.upgrade() {
+                this.changed(d);
+            }
+        });
+
+        self.holder.append(&dd);
+        self.drops.borrow_mut().push(dd);
+    }
+
+    fn changed(self: &Rc<Self>, dd: &gtk::DropDown) {
+        let is_none = dd.selected() == 0;
+        let (idx, last) = {
+            let d = self.drops.borrow();
+            (d.iter().position(|x| x == dd), d.len().saturating_sub(1))
+        };
+        let Some(idx) = idx else { return };
+
+        if is_none && idx != last {
+            // a middle picker was cleared: remove it (deferred, we're inside its own signal)
+            let dd = dd.clone();
+            let this = self.clone();
+            glib::idle_add_local_once(move || {
+                this.holder.remove(&dd);
+                this.drops.borrow_mut().retain(|x| x != &dd);
+                this.save();
+            });
+            return;
+        }
+        if !is_none && idx == last {
+            self.add_drop(0); // keep a "None" at the end
+        }
+        self.save();
+    }
+
+    fn keys(&self) -> Vec<String> {
+        self.drops
+            .borrow()
+            .iter()
+            .filter_map(|d| {
+                let i = d.selected() as usize;
+                (i != 0).then(|| self.names[i].clone())
+            })
+            .collect()
+    }
+
+    fn save(&self) {
+        if let Some(app) = self.app.upgrade() {
+            app.set_binding(&self.group, &self.name, self.keys());
+        }
+    }
 }
 
