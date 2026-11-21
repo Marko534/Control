@@ -13,7 +13,6 @@ serde = {version = "1.0.229", features = ["derive"] }
 ksni = { version = "0.3.7", features = ["blocking"] }
 async-channel = "2"
 indexmap = { version = "2", features = ["serde"] }
-ashpd = { version = "0.14.1", features = ["background"] }
 
 [dependencies.adw]
 package = "libadwaita"
