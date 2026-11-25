@@ -27,8 +27,8 @@ mod settings;
 mod tray;
 mod window;
 mod autostart;
-use self::application::ControlApplication;
-use self::window::ControlWindow;
+use application::ControlApplication;
+use window::ControlWindow;
 
 use config::{GETTEXT_PACKAGE, LOCALEDIR, PKGDATADIR};
 use gettextrs::{bind_textdomain_codeset, bindtextdomain, textdomain};
@@ -56,7 +56,6 @@ fn main() -> glib::ExitCode {
     // exits. Upon return, we have our exit code to return to the shell. (This
     // is the code you see when you do `echo $?` after running a command in a
     // terminal.
-    println!("config dir: {}", settings::config_dir().display());
 
     app.run()
 }

@@ -18,15 +18,20 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+use std::cell::RefCell;
+
 use adw::prelude::*;
 use adw::subclass::prelude::*;
 use gettextrs::gettext;
 use gtk::{gio, glib};
 
-use crate::ControlWindow;
+use crate::autostart;
 use crate::config::VERSION;
-
-use std::cell::RefCell;
+use crate::input::{self, InputEvent};
+use crate::mapper::Mapper;
+use crate::settings::{self, Settings};
+use crate::tray::{self, TrayMsg};
+use crate::window::ControlWindow;
 
 mod imp {
     use super::*;
@@ -34,8 +39,8 @@ mod imp {
     #[derive(Default)]
     pub struct ControlApplication {
         pub hold: RefCell<Option<gio::ApplicationHoldGuard>>,
-        pub mapper: RefCell<Option<crate::mapper::Mapper>>,
-        pub settings: RefCell<crate::settings::Settings>,
+        pub mapper: RefCell<Option<Mapper>>,
+        pub settings: RefCell<Settings>,
     }
 
     #[glib::object_subclass]
@@ -57,52 +62,21 @@ mod imp {
     impl ApplicationImpl for ControlApplication {
         fn startup(&self) {
             self.parent_startup();
-            *self.hold.borrow_mut() = Some(self.obj().hold());
-            *self.settings.borrow_mut() = crate::settings::load();
+            let app = self.obj();
 
-            match crate::mapper::Mapper::new(&self.settings.borrow()) {
-                Ok(m) => *self.mapper.borrow_mut() = Some(m),
-                Err(e) => eprintln!("uinput unavailable: {e}"),
-            }
+            *self.hold.borrow_mut() = Some(app.hold());
+            *self.settings.borrow_mut() = settings::load();
 
-            let weak = self.obj().downgrade();
-            crate::input::start(move |ev| {
-                let Some(app) = weak.upgrade() else { return };
-                let is_pads = matches!(ev, crate::input::InputEvent::Pads(_));
-                if let Some(Some(on)) = app.with_mapper(|m| m.handle(ev)) {
-                    crate::tray::set_checked(on);
-                    app.show_notification(on);
-                    app.refresh_status();
-                } else if is_pads {
-                    app.refresh_status();
-                }
-            });
-
-            let app = self.obj().clone();
-            let rx = crate::tray::start();
-            glib::spawn_future_local(async move {
-                while let Ok(msg) = rx.recv().await {
-                    match msg {
-                        crate::tray::TrayMsg::Show => app.activate(),
-                        crate::tray::TrayMsg::Quit => {
-                            app.imp().hold.borrow_mut().take();
-                            app.quit();
-                        }
-                        crate::tray::TrayMsg::Toggle(on) => {
-                            app.set_controller_enabled(on);
-                            app.show_notification(on);
-                        }
-                    }
-                }
-            });
+            app.setup_mapper();
+            app.setup_input();
+            app.setup_tray();
         }
 
         fn activate(&self) {
-            let application = self.obj();
-            let window = application.active_window().unwrap_or_else(|| {
-                let window = ControlWindow::new(&*application);
-                window.upcast()
-            });
+            let app = self.obj();
+            let window = app
+                .active_window()
+                .unwrap_or_else(|| ControlWindow::new(&*app).upcast());
             window.present();
         }
     }
@@ -126,70 +100,6 @@ impl ControlApplication {
             .build()
     }
 
-    pub fn binding(&self, group: &str, name: &str) -> Vec<String> {
-        let s = self.imp().settings.borrow();
-        s.table(group)
-            .and_then(|t| t.get(name))
-            .cloned()
-            .unwrap_or_default()
-    }
-
-    pub fn set_binding(&self, group: &str, name: &str, keys: Vec<String>) {
-        {
-            let mut s = self.imp().settings.borrow_mut();
-            if let Some(t) = s.table_mut(group) {
-                t.insert(name.to_owned(), keys);
-            }
-        }
-        self.apply_settings();
-    }
-    
-
-pub fn set_autostart(&self, on: bool) {
-    self.imp().settings.borrow_mut().settings.autostart = on;
-    let s = self.imp().settings.borrow().clone();
-    if let Err(e) = crate::settings::save(&s) {
-        eprintln!("config: couldn't save: {e}");
-    }
-    glib::spawn_future_local(async move {
-        match crate::autostart::set(on).await {
-            Ok(()) => println!("autostart request sent (requested={on})"),
-            Err(e) => eprintln!("autostart: {e}"),
-        }
-    });
-}
-
-    pub fn show_notification(&self, on: bool) {
-        let text = if on {
-            "Controller enabled"
-        } else {
-            "Controller disabled"
-        };
-        let n = gio::Notification::new(text);
-
-        //TODO: Change the icon to a custom icon
-        n.set_icon(&gio::ThemedIcon::new("applications-games-symbolic"));
-        n.set_priority(gio::NotificationPriority::Urgent);
-        self.send_notification(Some("controller-state"), &n);
-
-        let app = self.clone();
-        glib::timeout_add_seconds_local_once(2, move || {
-            app.withdraw_notification("controller-state");
-        });
-    }
-
-    pub fn apply_settings(&self) {
-        let s = self.imp().settings.borrow().clone();
-        if let Err(e) = crate::settings::save(&s) {
-            eprintln!("config: couldn't save: {e}");
-        }
-        self.with_mapper(|m| m.reload(&s));
-    }
-
-    pub fn with_mapper<R>(&self, f: impl FnOnce(&mut crate::mapper::Mapper) -> R) -> Option<R> {
-        self.imp().mapper.borrow_mut().as_mut().map(f)
-    }
-
     fn setup_gactions(&self) {
         let quit_action = gio::ActionEntry::builder("quit")
             .activate(move |app: &Self, _, _| app.quit())
@@ -198,6 +108,55 @@ pub fn set_autostart(&self, on: bool) {
             .activate(move |app: &Self, _, _| app.show_about())
             .build();
         self.add_action_entries([quit_action, about_action]);
+    }
+
+    fn setup_mapper(&self) {
+        let imp = self.imp();
+        match Mapper::new(&imp.settings.borrow()) {
+            Ok(m) => *imp.mapper.borrow_mut() = Some(m),
+            Err(e) => eprintln!("uinput unavailable: {e}"),
+        }
+    }
+
+    fn setup_input(&self) {
+        let weak = self.downgrade();
+        input::start(move |ev| {
+            let Some(app) = weak.upgrade() else { return };
+            let is_pads = matches!(ev, InputEvent::Pads(_));
+
+            if let Some(Some(on)) = app.with_mapper(|m| m.handle(ev)) {
+                // the disable combo flipped the state
+                tray::set_checked(on);
+                app.show_notification(on);
+                app.refresh_status();
+            } else if is_pads {
+                app.refresh_status();
+            }
+        });
+    }
+
+    fn setup_tray(&self) {
+        let app = self.clone();
+        let rx = tray::start();
+        glib::spawn_future_local(async move {
+            while let Ok(msg) = rx.recv().await {
+                match msg {
+                    TrayMsg::Show => app.activate(),
+                    TrayMsg::Quit => {
+                        app.imp().hold.borrow_mut().take();
+                        app.quit();
+                    }
+                    TrayMsg::Toggle(on) => {
+                        app.set_controller_enabled(on);
+                        app.show_notification(on);
+                    }
+                }
+            }
+        });
+    }
+
+    pub fn with_mapper<R>(&self, f: impl FnOnce(&mut Mapper) -> R) -> Option<R> {
+        self.imp().mapper.borrow_mut().as_mut().map(f)
     }
 
     pub fn status(&self) -> (bool, bool) {
@@ -216,8 +175,67 @@ pub fn set_autostart(&self, on: bool) {
 
     pub fn set_controller_enabled(&self, on: bool) {
         self.with_mapper(|m| m.set_enabled(on));
-        crate::tray::set_checked(on);
+        tray::set_checked(on);
         self.refresh_status();
+    }
+
+    pub fn binding(&self, group: &str, name: &str) -> Vec<String> {
+        let s = self.imp().settings.borrow();
+        s.table(group)
+            .and_then(|t| t.get(name))
+            .cloned()
+            .unwrap_or_default()
+    }
+
+    pub fn set_binding(&self, group: &str, name: &str, keys: Vec<String>) {
+        {
+            let mut s = self.imp().settings.borrow_mut();
+            if let Some(t) = s.table_mut(group) {
+                t.insert(name.to_owned(), keys);
+            }
+        }
+        self.apply_settings();
+    }
+
+    pub fn apply_settings(&self) {
+        let s = self.imp().settings.borrow().clone();
+        if let Err(e) = settings::save(&s) {
+            eprintln!("config: couldn't save: {e}");
+        }
+        self.with_mapper(|m| m.reload(&s));
+    }
+
+    pub fn set_autostart(&self, on: bool) {
+        self.imp().settings.borrow_mut().settings.autostart = on;
+        let s = self.imp().settings.borrow().clone();
+        if let Err(e) = settings::save(&s) {
+            eprintln!("config: couldn't save: {e}");
+        }
+        glib::spawn_future_local(async move {
+            match autostart::set(on).await {
+                Ok(()) => println!("autostart request sent (requested={on})"),
+                Err(e) => eprintln!("autostart: {e}"),
+            }
+        });
+    }
+
+    pub fn show_notification(&self, on: bool) {
+        let text = if on {
+            "Controller enabled"
+        } else {
+            "Controller disabled"
+        };
+        let n = gio::Notification::new(text);
+
+        // TODO: change the icon to a custom icon
+        n.set_icon(&gio::ThemedIcon::new("applications-games-symbolic"));
+        n.set_priority(gio::NotificationPriority::Urgent);
+        self.send_notification(Some("controller-state"), &n);
+
+        let app = self.clone();
+        glib::timeout_add_seconds_local_once(2, move || {
+            app.withdraw_notification("controller-state");
+        });
     }
 
     fn show_about(&self) {
