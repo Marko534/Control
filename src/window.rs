@@ -173,7 +173,7 @@ impl ControlWindow {
 struct BindingRow {
     app: glib::WeakRef<ControlApplication>,
     row: adw::ActionRow,
-    holder: gtk::Box,
+    holder: adw::WrapBox,
     model: gtk::StringList,
     names: Rc<Vec<String>>,
     group: String,
@@ -189,8 +189,9 @@ impl BindingRow {
         group: &str,
         name: &str,
     ) -> Rc<Self> {
-        let holder = gtk::Box::new(gtk::Orientation::Horizontal, 6);
+        let holder = adw::WrapBox::new();
         holder.set_valign(gtk::Align::Center);
+        holder.set_child_spacing(6);
 
         let row = adw::ActionRow::new();
         row.set_title(name);
@@ -223,7 +224,7 @@ impl BindingRow {
             "string",
         )));
         dd.set_enable_search(true);
-        dd.set_selected(selected); // set before connecting, so it doesn't fire
+        dd.set_selected(selected);
 
         let weak = Rc::downgrade(self);
         dd.connect_selected_notify(move |d| {
@@ -245,7 +246,6 @@ impl BindingRow {
         let Some(idx) = idx else { return };
 
         if is_none && idx != last {
-            // a middle picker was cleared: remove it (deferred, we're inside its own signal)
             let dd = dd.clone();
             let this = self.clone();
             glib::idle_add_local_once(move || {
@@ -256,7 +256,7 @@ impl BindingRow {
             return;
         }
         if !is_none && idx == last {
-            self.add_drop(0); // keep a "None" at the end
+            self.add_drop(0);
         }
         self.save();
     }
