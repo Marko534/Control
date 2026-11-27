@@ -11,7 +11,6 @@ use crate::input::InputEvent;
 use crate::output::{VirtualKeyboard, VirtualMouse};
 use crate::settings::{AxisBinding, Settings, StickConfig};
 
-// 1. Renamed Target -> Action
 #[derive(Clone, Copy)]
 enum Action {
     Key(EV_KEY),
@@ -19,14 +18,12 @@ enum Action {
     Sprint,
 }
 
-// 2. Renamed RelAxis -> MouseAxis
 #[derive(Clone, Copy)]
 enum MouseAxis {
     X,
     Y,
 }
 
-// 3. Renamed AxisAction -> AxisBehavior
 enum AxisBehavior {
     Disabled,
     MoveMouse(MouseAxis),
@@ -37,12 +34,11 @@ enum AxisBehavior {
     },
 }
 
-// 4. Merged AxisState into Axis. It holds the behavior and the current state.
+// remainder removed
 struct Axis {
     behavior: AxisBehavior,
     value: f32,
     direction: i8,
-    remainder: f32,
 }
 
 impl Axis {
@@ -51,18 +47,15 @@ impl Axis {
             behavior,
             value: 0.0,
             direction: 0,
-            remainder: 0.0,
         }
     }
 
     fn reset(&mut self) {
         self.value = 0.0;
         self.direction = 0;
-        self.remainder = 0.0;
     }
 }
 
-// 5. Stick just holds two axes and shared settings. StickRuntime is gone.
 struct Stick {
     x: Axis,
     y: Axis,
@@ -424,7 +417,6 @@ impl Mapper {
 
         let (mut dx, mut dy) = (0i32, 0i32);
 
-        // Much easier to read now
         for stick in [&mut self.left_stick, &mut self.right_stick] {
             for axis in [&mut stick.x, &mut stick.y] {
                 match &axis.behavior {
@@ -433,16 +425,15 @@ impl Mapper {
                         let mag = ((axis.value.abs() - stick.deadzone) / (1.0 - stick.deadzone))
                             .clamp(0.0, 1.0);
                         if mag == 0.0 {
-                            axis.remainder = 0.0;
                             continue;
                         }
-                        axis.remainder += axis.value.signum() * mag * stick.speed * boost * dt;
-                        let whole = axis.remainder.trunc();
-                        axis.remainder -= whole;
+
+                        let pixels = axis.value.signum() * mag * stick.speed * boost * dt;
+                        let whole = pixels.round() as i32;
 
                         match mouse_axis {
-                            MouseAxis::X => dx += whole as i32,
-                            MouseAxis::Y => dy -= whole as i32,
+                            MouseAxis::X => dx += whole,
+                            MouseAxis::Y => dy -= whole,
                         }
                     }
                     AxisBehavior::PressKeys {
