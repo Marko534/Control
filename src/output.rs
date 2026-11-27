@@ -3,6 +3,8 @@ use std::io;
 use evdev_rs::enums::{EV_KEY, EV_REL, EV_SYN, EventCode, int_to_ev_key};
 use evdev_rs::{DeviceWrapper, InputEvent, TimeVal, UInputDevice, UninitDevice};
 
+use std::cell::Cell;
+
 //Write one event.
 fn emit(dev: &UInputDevice, code: EventCode, value: i32) -> io::Result<()> {
     dev.write_event(&InputEvent::new(&TimeVal::new(0, 0), &code, value))
@@ -36,6 +38,8 @@ impl VirtualMouse {
         // Relative axes: movement
         u.enable(EventCode::EV_REL(EV_REL::REL_X))?;
         u.enable(EventCode::EV_REL(EV_REL::REL_Y))?;
+        u.enable(EventCode::EV_REL(EV_REL::REL_WHEEL))?;
+        u.enable(EventCode::EV_REL(EV_REL::REL_HWHEEL))?;
 
         Ok(Self {
             dev: UInputDevice::create_from_device(&u)?,
@@ -59,6 +63,16 @@ impl VirtualMouse {
 
     pub fn release(&self, button: EV_KEY) -> io::Result<()> {
         set_key(&self.dev, button, false)
+    }
+
+    pub fn scroll(&self, horizontal: i32, vertical: i32) -> io::Result<()> {
+        if vertical != 0 {
+            emit(&self.dev, EventCode::EV_REL(EV_REL::REL_WHEEL), vertical)?;
+        }
+        if horizontal != 0 {
+            emit(&self.dev, EventCode::EV_REL(EV_REL::REL_HWHEEL), horizontal)?;
+        }
+        sync(&self.dev)
     }
 }
 

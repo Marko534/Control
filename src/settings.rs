@@ -96,7 +96,6 @@ pub struct Sticks {
 #[derive(Serialize, Deserialize, Clone)]
 #[serde(default)]
 pub struct StickConfig {
-    pub analog: bool,
     pub deadzone: f32,
     pub speed: f32,
     pub threshold: f32,
@@ -111,7 +110,6 @@ pub struct StickConfig {
 impl Default for StickConfig {
     fn default() -> Self {
         Self {
-            analog: false,
             deadzone: 0.15,
             speed: 4.0,
             threshold: 0.5,

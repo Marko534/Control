@@ -65,6 +65,8 @@ fn send(kb: &VirtualKeyboard, mouse: &VirtualMouse, list: &[Action], down: bool)
 enum MouseAxis {
     X,
     Y,
+    ScrollV,
+    ScrollH,
 }
 
 enum AxisBehavior {
@@ -77,24 +79,26 @@ enum AxisBehavior {
     },
 }
 
-fn axis_behavior(analog: bool, once: bool, binding: &Option<AxisBinding>) -> AxisBehavior {
-    match (analog, binding) {
-        (_, None) => AxisBehavior::Disabled,
-        (true, Some(AxisBinding::Rel(v))) => match v.first().map(String::as_str) {
+fn axis_behavior(once: bool, binding: &Option<AxisBinding>) -> AxisBehavior {
+    match binding {
+        None => AxisBehavior::Disabled,
+        Some(AxisBinding::Rel(v)) => match v.first().map(String::as_str) {
             Some("REL_X") => AxisBehavior::MoveMouse(MouseAxis::X),
             Some("REL_Y") => AxisBehavior::MoveMouse(MouseAxis::Y),
+            Some("REL_WHEEL") => AxisBehavior::MoveMouse(MouseAxis::ScrollV),
+            Some("REL_HWHEEL") => AxisBehavior::MoveMouse(MouseAxis::ScrollH),
             other => {
-                eprintln!("config: {other:?} is not REL_X or REL_Y");
+                eprintln!("config: {other:?} is not REL_X, REL_Y, REL_WHEEL or REL_HWHEEL");
                 AxisBehavior::Disabled
             }
         },
-        (false, Some(AxisBinding::Keys(v))) if v.len() == 2 => AxisBehavior::PressKeys {
+        Some(AxisBinding::Keys(v)) if v.len() == 2 => AxisBehavior::PressKeys {
             negative: actions(&v[0]),
             positive: actions(&v[1]),
             trigger_once: once,
         },
-        _ => {
-            eprintln!("config: stick axis does not match its analog setting");
+        Some(AxisBinding::Keys(_)) => {
+            eprintln!("config: a key axis needs exactly two entries [negative, positive]");
             AxisBehavior::Disabled
         }
     }
@@ -173,8 +177,8 @@ struct Stick {
 impl Stick {
     fn from_config(c: &StickConfig) -> Self {
         Self {
-            x: Axis::new(axis_behavior(c.analog, c.once_x, &c.x)),
-            y: Axis::new(axis_behavior(c.analog, c.once_y, &c.y)),
+            x: Axis::new(axis_behavior(c.once_x, &c.x)),
+            y: Axis::new(axis_behavior(c.once_y, &c.y)),
             deadzone: c.deadzone,
             speed: c.speed,
             threshold: c.threshold,
@@ -415,6 +419,7 @@ impl Mapper {
         };
 
         let (mut dx, mut dy) = (0i32, 0i32);
+        let (mut scroll_h, mut scroll_v) = (0i32, 0i32);
 
         for stick in [&mut self.bindings.left, &mut self.bindings.right] {
             let (deadzone, speed, threshold) =
@@ -426,10 +431,12 @@ impl Mapper {
 
                     AxisBehavior::MoveMouse(which) => {
                         let which = *which;
-                        let pixels = axis.mouse_pixels(deadzone, speed, dt);
+                        let amount = axis.mouse_pixels(deadzone, speed, dt);
                         match which {
-                            MouseAxis::X => dx += pixels,
-                            MouseAxis::Y => dy -= pixels, // stick up is +, screen down is +
+                            MouseAxis::X => dx += amount,
+                            MouseAxis::Y => dy -= amount, // stick up is +, screen down is +
+                            MouseAxis::ScrollV => scroll_v += amount, // stick up is +, scroll up is +
+                            MouseAxis::ScrollH => scroll_h += amount,
                         }
                     }
 
@@ -466,6 +473,11 @@ impl Mapper {
 
         if dx != 0 || dy != 0 {
             let _ = self.mouse.move_by(dx, dy);
+        }
+
+        // TODO: maybe wrong
+        if scroll_h != 0 || scroll_v != 0 {
+            let _ = self.mouse.scroll(scroll_h, scroll_v);
         }
     }
 

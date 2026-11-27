@@ -2,41 +2,49 @@
 trigger_threshold = 0.5
 sprint = 2.5
 disable = ["Select", "Start"]
+autostart = false
 
 [face]
-South = ["KEY_ENTER"]
-East = ["KEY_ESC"]
-West = ["KEY_LEFTCTRL"]
-North = ["KEY_LEFTMETA"]
+south = ["KEY_ENTER"]
+east = ["KEY_ESC"]
+west = ["KEY_LEFTCTRL"]
+north = ["KEY_LEFTMETA"]
 
 [dpad]
-DPadUp = ["KEY_UP"]
-DPadDown = ["KEY_DOWN"]
-DPadLeft = ["KEY_LEFT"]
-DPadRight = ["KEY_RIGHT"]
+up = ["KEY_UP"]
+down = ["KEY_DOWN"]
+left = ["KEY_LEFT"]
+right = ["KEY_RIGHT"]
+
+[bumpers]
+left = ["KEY_LEFTMETA", "KEY_PAGEUP"]
+right = ["KEY_LEFTMETA", "KEY_PAGEDOWN"]
 
 [triggers]
-LeftTrigger = ["KEY_LEFTMETA", "KEY_PAGEUP"]
-LeftTrigger2 = ["BTN_RIGHT"]
-RightTrigger = ["KEY_LEFTMETA", "KEY_PAGEDOWN"]
-RightTrigger2 = ["BTN_LEFT"]
+left = ["BTN_RIGHT"]
+right = ["BTN_LEFT"]
 
 [menu]
-Select = []
-Start = []
-Mode = []
+select = []
+start = []
+mode = []
+
+[thumbs]
+left = ["SPRINT"]
+right = ["KEY_PLAYPAUSE"]
 
 [sticks.left]
 analog = true
-LeftStickX = ["REL_X"]
-LeftStickY = ["REL_Y"]
 deadzone = 0.1
 speed = 900.0
+x = ["REL_X"]
+y = ["REL_Y"]
 
 [sticks.right]
 analog = false
+deadzone = 0.75
 once_x = true
-RightStickX = [["KEY_PREVIOUSSONG"], ["KEY_NEXTSONG"]]
 once_y = false
-RightStickY = [["KEY_VOLUMEDOWN"], ["KEY_VOLUMEUP"]]
-threshold = 0.5
+speed = 900.0
+x = [["KEY_PREVIOUSSONG"], ["KEY_NEXTSONG"]]
+y = [["KEY_VOLUMEDOWN"], ["KEY_VOLUMEUP"]]

@@ -34,17 +34,14 @@ left = ["SPRINT"]
 right = ["KEY_PLAYPAUSE"]
 
 [sticks.left]
-analog = true
 deadzone = 0.1
 speed = 900.0
 x = ["REL_X"]
 y = ["REL_Y"]
 
 [sticks.right]
-analog = false
-deadzone = 0.75
-once_x = true
-once_y = false
-speed = 900.0
-x = [["KEY_PREVIOUSSONG"], ["KEY_NEXTSONG"]]
-y = [["KEY_VOLUMEDOWN"], ["KEY_VOLUMEUP"]]
+x = [["KEY_VOLUMEDOWN"], ["KEY_VOLUMEUP"]]
+y = ["REL_WHEEL"]
+deadzone = 0.15
+speed = 16.0
+threshold = 0.5
