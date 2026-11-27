@@ -3,8 +3,6 @@ use std::io;
 use evdev_rs::enums::{EV_KEY, EV_REL, EV_SYN, EventCode, int_to_ev_key};
 use evdev_rs::{DeviceWrapper, InputEvent, TimeVal, UInputDevice, UninitDevice};
 
-use std::cell::Cell;
-
 //Write one event.
 fn emit(dev: &UInputDevice, code: EventCode, value: i32) -> io::Result<()> {
     dev.write_event(&InputEvent::new(&TimeVal::new(0, 0), &code, value))

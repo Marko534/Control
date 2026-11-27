@@ -19,6 +19,7 @@
  */
 
 mod application;
+mod autostart;
 mod config;
 mod input;
 mod mapper;
@@ -26,9 +27,7 @@ mod output;
 mod settings;
 mod tray;
 mod window;
-mod autostart;
 use application::ControlApplication;
-use window::ControlWindow;
 
 use config::{GETTEXT_PACKAGE, LOCALEDIR, PKGDATADIR};
 use gettextrs::{bind_textdomain_codeset, bindtextdomain, textdomain};

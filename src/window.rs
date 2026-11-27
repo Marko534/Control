@@ -31,22 +31,44 @@ mod imp {
     #[derive(Default, gtk::CompositeTemplate)]
     #[template(resource = "/me/markoilioski/Control/window.ui")]
     pub struct ControlWindow {
+        // Replaced PreferencesGroups with the specific WrapBoxes
         #[template_child]
-        pub face_group: TemplateChild<adw::PreferencesGroup>,
+        pub wrap_face_south: TemplateChild<adw::WrapBox>,
         #[template_child]
-        pub dpad_group: TemplateChild<adw::PreferencesGroup>,
+        pub wrap_face_east: TemplateChild<adw::WrapBox>,
         #[template_child]
-        pub trigger_group: TemplateChild<adw::PreferencesGroup>,
+        pub wrap_face_west: TemplateChild<adw::WrapBox>,
         #[template_child]
-        pub bumper_group: TemplateChild<adw::PreferencesGroup>,
+        pub wrap_face_north: TemplateChild<adw::WrapBox>,
         #[template_child]
-        pub menu_group: TemplateChild<adw::PreferencesGroup>,
+        pub wrap_bumper_left: TemplateChild<adw::WrapBox>,
+        #[template_child]
+        pub wrap_bumper_right: TemplateChild<adw::WrapBox>,
+        #[template_child]
+        pub wrap_menu_select: TemplateChild<adw::WrapBox>,
+        #[template_child]
+        pub wrap_menu_start: TemplateChild<adw::WrapBox>,
+        #[template_child]
+        pub wrap_menu_mode: TemplateChild<adw::WrapBox>,
+        #[template_child]
+        pub wrap_dpad_up: TemplateChild<adw::WrapBox>,
+        #[template_child]
+        pub wrap_dpad_down: TemplateChild<adw::WrapBox>,
+        #[template_child]
+        pub wrap_dpad_left: TemplateChild<adw::WrapBox>,
+        #[template_child]
+        pub wrap_dpad_right: TemplateChild<adw::WrapBox>,
+        #[template_child]
+        pub wrap_trigger_left: TemplateChild<adw::WrapBox>,
+        #[template_child]
+        pub wrap_trigger_right: TemplateChild<adw::WrapBox>,
         #[template_child]
         pub enable_toggle: TemplateChild<gtk::ToggleButton>,
         #[template_child]
         pub enable_content: TemplateChild<adw::ButtonContent>,
         #[template_child]
         pub autostart_row: TemplateChild<adw::SwitchRow>,
+
         pub(super) bindings: RefCell<Vec<Rc<super::BindingRow>>>,
     }
 
@@ -93,12 +115,6 @@ fn key_names() -> Vec<String> {
     }
     v
 }
-
-const FACE: &[&str] = &["South", "East", "West", "North"];
-const DPAD: &[&str] = &["DPadUp", "DPadDown", "DPadLeft", "DPadRight"];
-const BUMPERS: &[&str] = &["LeftTrigger", "RightTrigger"];
-const TRIGGERS: &[&str] = &["LeftTrigger2", "RightTrigger2"];
-const MENU: &[&str] = &["Select", "Start", "Mode"];
 
 impl ControlWindow {
     pub fn new(app: &ControlApplication) -> Self {
@@ -152,27 +168,36 @@ impl ControlWindow {
         let refs: Vec<&str> = names.iter().map(String::as_str).collect();
         let model = gtk::StringList::new(&refs);
 
-        let groups: [(&adw::PreferencesGroup, &str, &[&str]); 5] = [
-            (&imp.face_group, "face", FACE),
-            (&imp.dpad_group, "dpad", DPAD),
-            (&imp.bumper_group, "bumpers", BUMPERS),
-            (&imp.trigger_group, "triggers", TRIGGERS),
-            (&imp.menu_group, "menu", MENU),
-        ];
+        let mut add_row = |group: &str, name: &str, holder: &adw::WrapBox| {
+            let b = BindingRow::new(app, &model, &names, group, name, holder);
+            imp.bindings.borrow_mut().push(b);
+        };
 
-        for (widget, group, buttons) in groups {
-            for name in buttons {
-                let b = BindingRow::new(app, &model, &names, group, name);
-                widget.add(&b.row);
-                imp.bindings.borrow_mut().push(b);
-            }
-        }
+        add_row("face", "South", &imp.wrap_face_south);
+        add_row("face", "East", &imp.wrap_face_east);
+        add_row("face", "West", &imp.wrap_face_west);
+        add_row("face", "North", &imp.wrap_face_north);
+
+        add_row("bumpers", "LeftTrigger", &imp.wrap_bumper_left);
+        add_row("bumpers", "RightTrigger", &imp.wrap_bumper_right);
+
+        add_row("triggers", "LeftTrigger2", &imp.wrap_trigger_left);
+        add_row("triggers", "RightTrigger2", &imp.wrap_trigger_right);
+
+        add_row("dpad", "DPadUp", &imp.wrap_dpad_up);
+        add_row("dpad", "DPadDown", &imp.wrap_dpad_down);
+        add_row("dpad", "DPadLeft", &imp.wrap_dpad_left);
+        add_row("dpad", "DPadRight", &imp.wrap_dpad_right);
+
+        add_row("menu", "Select", &imp.wrap_menu_select);
+        add_row("menu", "Start", &imp.wrap_menu_start);
+        add_row("menu", "Mode", &imp.wrap_menu_mode);
     }
 }
 
 struct BindingRow {
     app: glib::WeakRef<ControlApplication>,
-    row: adw::ActionRow,
+    // Removed `row: adw::ActionRow` since the UI handles it now
     holder: adw::WrapBox,
     model: gtk::StringList,
     names: Rc<Vec<String>>,
@@ -188,19 +213,11 @@ impl BindingRow {
         names: &Rc<Vec<String>>,
         group: &str,
         name: &str,
+        holder: &adw::WrapBox,
     ) -> Rc<Self> {
-        let holder = adw::WrapBox::new();
-        holder.set_valign(gtk::Align::Center);
-        holder.set_child_spacing(6);
-
-        let row = adw::ActionRow::new();
-        row.set_title(name);
-        row.add_suffix(&holder);
-
         let this = Rc::new(Self {
             app: app.downgrade(),
-            row,
-            holder,
+            holder: holder.clone(), // Clone the UI element
             model: model.clone(),
             names: names.clone(),
             group: group.to_owned(),
@@ -212,7 +229,7 @@ impl BindingRow {
             let pos = names.iter().position(|n| *n == key).unwrap_or(0) as u32;
             this.add_drop(pos);
         }
-        this.add_drop(0); // the trailing "None"
+        this.add_drop(0); // trailing "None"
         this
     }
 

@@ -28,7 +28,6 @@
                   </object>
                 </child>
                 <property name="content">
-
                   <!-- Wrapper Box for the sidebar -->
                   <object class="GtkBox">
                     <property name="orientation">vertical</property>
@@ -49,14 +48,13 @@
                         <property name="margin-start">16</property>
                         <property name="margin-end">16</property>
                         <child>
-                        <object class="AdwButtonContent" id="enable_content">
+                          <object class="AdwButtonContent" id="enable_content">
                             <property name="label" translatable="yes">Waiting...</property>
                             <property name="icon-name">menu-disabled-symbolic</property>
                           </object>
                         </child>
                       </object>
                     </child>
-
                   </object>
                 </property>
               </object>
@@ -75,35 +73,31 @@
                 <property name="content">
                   <object class="AdwViewStack" id="stack">
 
-                     <!-- PAGE 1: Setting -->
-
+                    <!-- PAGE 1: Settings -->
                     <child>
                       <object class="AdwViewStackPage">
                         <property name="name">settings</property>
-                        <!-- Change this icon to something unique, like preferences -->
                         <property name="icon-name">preferences-system-symbolic</property>
                         <property name="title" translatable="yes">Settings</property>
                         <property name="child">
                           <object class="AdwPreferencesPage">
                             <child>
-                              <!-- Change this ID to settings_group -->
                               <object class="AdwPreferencesGroup" id="settings_group">
-  <property name="title" translatable="yes">Settings</property>
-  <child>
-    <object class="AdwSwitchRow" id="autostart_row">
-      <property name="title" translatable="yes">Start at login</property>
-      <property name="subtitle" translatable="yes">Run in the background when you log in</property>
-    </object>
-  </child>
-</object>
+                                <property name="title" translatable="yes">Settings</property>
+                                <child>
+                                  <object class="AdwSwitchRow" id="autostart_row">
+                                    <property name="title" translatable="yes">Start at login</property>
+                                    <property name="subtitle" translatable="yes">Run in the background when you log in</property>
+                                  </object>
+                                </child>
+                              </object>
                             </child>
                           </object>
                         </property>
                       </object>
                     </child>
 
-
-                    <!-- PAGE 1: Buttons -->
+                    <!-- PAGE 2: Buttons -->
                     <child>
                       <object class="AdwViewStackPage">
                         <property name="name">buttons</property>
@@ -111,32 +105,106 @@
                         <property name="title" translatable="yes">Buttons</property>
                         <property name="child">
                           <object class="AdwPreferencesPage">
-                            <!-- Group 1: Face buttons -->
+
+                            <!-- Face buttons -->
                             <child>
                               <object class="AdwPreferencesGroup" id="face_group">
                                 <property name="title" translatable="yes">Face buttons</property>
+                                <child>
+                                  <object class="AdwActionRow">
+                                    <property name="title" translatable="yes">South</property>
+                                    <child type="suffix">
+                                      <object class="AdwWrapBox" id="wrap_face_south"><property name="valign">center</property></object>
+                                    </child>
+                                  </object>
+                                </child>
+                                <child>
+                                  <object class="AdwActionRow">
+                                    <property name="title" translatable="yes">East</property>
+                                    <child type="suffix">
+                                      <object class="AdwWrapBox" id="wrap_face_east"><property name="valign">center</property></object>
+                                    </child>
+                                  </object>
+                                </child>
+                                <child>
+                                  <object class="AdwActionRow">
+                                    <property name="title" translatable="yes">West</property>
+                                    <child type="suffix">
+                                      <object class="AdwWrapBox" id="wrap_face_west"><property name="valign">center</property></object>
+                                    </child>
+                                  </object>
+                                </child>
+                                <child>
+                                  <object class="AdwActionRow">
+                                    <property name="title" translatable="yes">North</property>
+                                    <child type="suffix">
+                                      <object class="AdwWrapBox" id="wrap_face_north"><property name="valign">center</property></object>
+                                    </child>
+                                  </object>
+                                </child>
                               </object>
                             </child>
 
-                            <!-- Group 2: Bumpers -->
+                            <!-- Bumpers -->
                             <child>
                               <object class="AdwPreferencesGroup" id="bumper_group">
                                 <property name="title" translatable="yes">Bumpers</property>
+                                <child>
+                                  <object class="AdwActionRow">
+                                    <property name="title" translatable="yes">Left</property>
+                                    <child type="suffix">
+                                      <object class="AdwWrapBox" id="wrap_bumper_left"><property name="valign">center</property></object>
+                                    </child>
+                                  </object>
+                                </child>
+                                <child>
+                                  <object class="AdwActionRow">
+                                    <property name="title" translatable="yes">Right</property>
+                                    <child type="suffix">
+                                      <object class="AdwWrapBox" id="wrap_bumper_right"><property name="valign">center</property></object>
+                                    </child>
+                                  </object>
+                                </child>
                               </object>
                             </child>
 
-                            <!-- Group 3: Menu buttons -->
+                            <!-- Menu buttons -->
                             <child>
                               <object class="AdwPreferencesGroup" id="menu_group">
                                 <property name="title" translatable="yes">Menu buttons</property>
+                                <child>
+                                  <object class="AdwActionRow">
+                                    <property name="title" translatable="yes">Select</property>
+                                    <child type="suffix">
+                                      <object class="AdwWrapBox" id="wrap_menu_select"><property name="valign">center</property></object>
+                                    </child>
+                                  </object>
+                                </child>
+                                <child>
+                                  <object class="AdwActionRow">
+                                    <property name="title" translatable="yes">Start</property>
+                                    <child type="suffix">
+                                      <object class="AdwWrapBox" id="wrap_menu_start"><property name="valign">center</property></object>
+                                    </child>
+                                  </object>
+                                </child>
+                                <child>
+                                  <object class="AdwActionRow">
+                                    <property name="title" translatable="yes">Mode</property>
+                                    <child type="suffix">
+                                      <object class="AdwWrapBox" id="wrap_menu_mode"><property name="valign">center</property></object>
+                                    </child>
+                                  </object>
+                                </child>
                               </object>
                             </child>
+
                           </object>
                         </property>
                       </object>
                     </child>
 
-                    <!-- PAGE 2: D-pad -->
+                    <!-- PAGE 3: D-pad -->
                     <child>
                       <object class="AdwViewStackPage">
                         <property name="name">dpad</property>
@@ -147,6 +215,38 @@
                             <child>
                               <object class="AdwPreferencesGroup" id="dpad_group">
                                 <property name="title" translatable="yes">Dpad</property>
+                                <child>
+                                  <object class="AdwActionRow">
+                                    <property name="title" translatable="yes">Up</property>
+                                    <child type="suffix">
+                                      <object class="AdwWrapBox" id="wrap_dpad_up"><property name="valign">center</property></object>
+                                    </child>
+                                  </object>
+                                </child>
+                                <child>
+                                  <object class="AdwActionRow">
+                                    <property name="title" translatable="yes">Down</property>
+                                    <child type="suffix">
+                                      <object class="AdwWrapBox" id="wrap_dpad_down"><property name="valign">center</property></object>
+                                    </child>
+                                  </object>
+                                </child>
+                                <child>
+                                  <object class="AdwActionRow">
+                                    <property name="title" translatable="yes">Left</property>
+                                    <child type="suffix">
+                                      <object class="AdwWrapBox" id="wrap_dpad_left"><property name="valign">center</property></object>
+                                    </child>
+                                  </object>
+                                </child>
+                                <child>
+                                  <object class="AdwActionRow">
+                                    <property name="title" translatable="yes">Right</property>
+                                    <child type="suffix">
+                                      <object class="AdwWrapBox" id="wrap_dpad_right"><property name="valign">center</property></object>
+                                    </child>
+                                  </object>
+                                </child>
                               </object>
                             </child>
                           </object>
@@ -154,7 +254,7 @@
                       </object>
                     </child>
 
-                    <!-- PAGE 3: Triggers -->
+                    <!-- PAGE 4: Triggers -->
                     <child>
                       <object class="AdwViewStackPage">
                         <property name="name">triggers</property>
@@ -165,7 +265,22 @@
                             <child>
                               <object class="AdwPreferencesGroup" id="trigger_group">
                                 <property name="title" translatable="yes">Triggers</property>
-                                <property name="description" translatable="yes">Coming soon</property>
+                                <child>
+                                  <object class="AdwActionRow">
+                                    <property name="title" translatable="yes">Left</property>
+                                    <child type="suffix">
+                                      <object class="AdwWrapBox" id="wrap_trigger_left"><property name="valign">center</property></object>
+                                    </child>
+                                  </object>
+                                </child>
+                                <child>
+                                  <object class="AdwActionRow">
+                                    <property name="title" translatable="yes">Right</property>
+                                    <child type="suffix">
+                                      <object class="AdwWrapBox" id="wrap_trigger_right"><property name="valign">center</property></object>
+                                    </child>
+                                  </object>
+                                </child>
                               </object>
                             </child>
                           </object>
@@ -173,7 +288,7 @@
                       </object>
                     </child>
 
-                    <!-- PAGE 4: Sticks -->
+                    <!-- PAGE 5: Sticks -->
                     <child>
                       <object class="AdwViewStackPage">
                         <property name="name">sticks</property>
@@ -198,7 +313,6 @@
             </property>
           </object>
         </property>
-
       </object>
     </property>
   </template>
