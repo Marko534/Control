@@ -5,60 +5,76 @@ use std::{
 };
 
 use evdev_rs::enums::EV_KEY;
-use gilrs::{Axis, Button};
+use gilrs::{Axis as GilrsAxis, Button};
 
 use crate::input::InputEvent;
 use crate::output::{VirtualKeyboard, VirtualMouse};
 use crate::settings::{AxisBinding, Settings, StickConfig};
 
+// 1. Renamed Target -> Action
 #[derive(Clone, Copy)]
-enum Target {
+enum Action {
     Key(EV_KEY),
-    Mouse(EV_KEY),
+    MouseButton(EV_KEY),
     Sprint,
 }
 
+// 2. Renamed RelAxis -> MouseAxis
 #[derive(Clone, Copy)]
-enum RelAxis {
+enum MouseAxis {
     X,
     Y,
 }
 
-enum AxisAction {
-    None,
-    Move(RelAxis),
-    Keys {
-        neg: Vec<Target>,
-        pos: Vec<Target>,
-        once: bool,
+// 3. Renamed AxisAction -> AxisBehavior
+enum AxisBehavior {
+    Disabled,
+    MoveMouse(MouseAxis),
+    PressKeys {
+        negative: Vec<Action>,
+        positive: Vec<Action>,
+        trigger_once: bool,
     },
 }
 
+// 4. Merged AxisState into Axis. It holds the behavior and the current state.
+struct Axis {
+    behavior: AxisBehavior,
+    value: f32,
+    direction: i8,
+    remainder: f32,
+}
+
+impl Axis {
+    fn new(behavior: AxisBehavior) -> Self {
+        Self {
+            behavior,
+            value: 0.0,
+            direction: 0,
+            remainder: 0.0,
+        }
+    }
+
+    fn reset(&mut self) {
+        self.value = 0.0;
+        self.direction = 0;
+        self.remainder = 0.0;
+    }
+}
+
+// 5. Stick just holds two axes and shared settings. StickRuntime is gone.
 struct Stick {
-    x: AxisAction,
-    y: AxisAction,
+    x: Axis,
+    y: Axis,
     deadzone: f32,
     speed: f32,
 }
 
-#[derive(Default)]
-struct AxisState {
-    value: f32,
-    dir: i8,
-    rem: f32,
-}
-
-struct StickRuntime {
-    cfg: Stick,
-    x: AxisState,
-    y: AxisState,
-}
-
-struct Tables {
-    buttons: HashMap<Button, Vec<Target>>,
-    sticks: [StickRuntime; 2],
-    sprint_mult: f32,
-    combo: Vec<Button>,
+impl Stick {
+    fn reset(&mut self) {
+        self.x.reset();
+        self.y.reset();
+    }
 }
 
 fn parse_button(s: &str) -> Option<Button> {
@@ -87,109 +103,107 @@ fn parse_button(s: &str) -> Option<Button> {
     })
 }
 
-fn parse_target(s: &str) -> Option<Target> {
+fn parse_action(s: &str) -> Option<Action> {
     if s == "SPRINT" {
-        return Some(Target::Sprint);
+        return Some(Action::Sprint);
     }
     let key: EV_KEY = s.parse().ok()?;
     Some(if s.starts_with("BTN_") {
-        Target::Mouse(key)
+        Action::MouseButton(key)
     } else {
-        Target::Key(key)
+        Action::Key(key)
     })
 }
 
-fn targets(names: &[String]) -> Vec<Target> {
+fn actions(names: &[String]) -> Vec<Action> {
     names
         .iter()
         .filter(|s| !s.is_empty())
         .filter_map(|s| {
-            let t = parse_target(s);
-            if t.is_none() {
+            let a = parse_action(s);
+            if a.is_none() {
                 eprintln!("config: unknown key {s:?}");
             }
-            t
+            a
         })
         .collect()
 }
 
-fn resolve_axis(analog: bool, once: bool, binding: &Option<AxisBinding>) -> AxisAction {
+fn resolve_axis(analog: bool, once: bool, binding: &Option<AxisBinding>) -> AxisBehavior {
     match (analog, binding) {
-        (_, None) => AxisAction::None,
+        (_, None) => AxisBehavior::Disabled,
         (true, Some(AxisBinding::Rel(v))) => match v.first().map(String::as_str) {
-            Some("REL_X") => AxisAction::Move(RelAxis::X),
-            Some("REL_Y") => AxisAction::Move(RelAxis::Y),
+            Some("REL_X") => AxisBehavior::MoveMouse(MouseAxis::X),
+            Some("REL_Y") => AxisBehavior::MoveMouse(MouseAxis::Y),
             other => {
                 eprintln!("config: {other:?} is not REL_X or REL_Y");
-                AxisAction::None
+                AxisBehavior::Disabled
             }
         },
-        (false, Some(AxisBinding::Keys(v))) if v.len() == 2 => AxisAction::Keys {
-            neg: targets(&v[0]),
-            pos: targets(&v[1]),
-            once,
+        (false, Some(AxisBinding::Keys(v))) if v.len() == 2 => AxisBehavior::PressKeys {
+            negative: actions(&v[0]),
+            positive: actions(&v[1]),
+            trigger_once: once,
         },
         _ => {
             eprintln!("config: stick axis does not match its analog setting");
-            AxisAction::None
+            AxisBehavior::Disabled
         }
     }
 }
 
-fn resolve_stick(c: &StickConfig) -> StickRuntime {
-    StickRuntime {
-        cfg: Stick {
-            x: resolve_axis(c.analog, c.once_x, &c.x),
-            y: resolve_axis(c.analog, c.once_y, &c.y),
-            deadzone: c.deadzone,
-            speed: c.speed,
-        },
-        x: AxisState::default(),
-        y: AxisState::default(),
+fn resolve_stick(c: &StickConfig) -> Stick {
+    Stick {
+        x: Axis::new(resolve_axis(c.analog, c.once_x, &c.x)),
+        y: Axis::new(resolve_axis(c.analog, c.once_y, &c.y)),
+        deadzone: c.deadzone,
+        speed: c.speed,
     }
 }
 
-fn build(settings: &Settings) -> Tables {
+type RuntimeConfig = (
+    HashMap<Button, Vec<Action>>,
+    Stick,       // Left
+    Stick,       // Right
+    f32,         // Sprint Mult
+    Vec<Button>, // Combo
+);
+
+fn build(settings: &Settings) -> RuntimeConfig {
     let mut buttons = HashMap::new();
 
-    // Helper to insert a button if the binding is not empty
-    let mut add_binding = |name: &str, list: &Vec<String>| {
+    let mut add_binding = |name: &str, list: &[String]| {
         let Some(button) = parse_button(name) else {
             eprintln!("config: unknown button {name:?}");
             return;
         };
-        let targets = targets(list);
-        if !targets.is_empty() {
-            buttons.insert(button, targets);
+        let mapped_actions = actions(list);
+        if !mapped_actions.is_empty() {
+            buttons.insert(button, mapped_actions);
         }
     };
 
-    // 1. Face buttons
     add_binding("South", &settings.face.south);
     add_binding("East", &settings.face.east);
     add_binding("West", &settings.face.west);
     add_binding("North", &settings.face.north);
 
-    // 2. D-Pad
     add_binding("DPadUp", &settings.dpad.up);
     add_binding("DPadDown", &settings.dpad.down);
     add_binding("DPadLeft", &settings.dpad.left);
     add_binding("DPadRight", &settings.dpad.right);
 
-    // 3. Bumpers & Triggers
     add_binding("LeftTrigger", &settings.bumpers.left);
     add_binding("RightTrigger", &settings.bumpers.right);
     add_binding("LeftTrigger2", &settings.triggers.left);
     add_binding("RightTrigger2", &settings.triggers.right);
 
-    // 4. Menu & Thumbs
     add_binding("Select", &settings.menu.select);
     add_binding("Start", &settings.menu.start);
     add_binding("Mode", &settings.menu.mode);
     add_binding("LeftThumb", &settings.thumbs.left);
     add_binding("RightThumb", &settings.thumbs.right);
 
-    // 5. Combo
     let combo: Vec<Button> = settings
         .settings
         .disable
@@ -203,25 +217,23 @@ fn build(settings: &Settings) -> Tables {
         })
         .collect();
 
-    Tables {
+    (
         buttons,
-        sticks: [
-            resolve_stick(&settings.sticks.left),
-            resolve_stick(&settings.sticks.right),
-        ],
-        sprint_mult: settings.settings.sprint,
+        resolve_stick(&settings.sticks.left),
+        resolve_stick(&settings.sticks.right),
+        settings.settings.sprint,
         combo,
-    }
+    )
 }
 
-fn send(kb: &VirtualKeyboard, mouse: &VirtualMouse, list: &[Target], down: bool) {
-    let one = |t: &Target| {
-        let _ = match *t {
-            Target::Key(k) if down => kb.press(k),
-            Target::Key(k) => kb.release(k),
-            Target::Mouse(b) if down => mouse.press(b),
-            Target::Mouse(b) => mouse.release(b),
-            Target::Sprint => Ok(()),
+fn send(kb: &VirtualKeyboard, mouse: &VirtualMouse, list: &[Action], down: bool) {
+    let one = |a: &Action| {
+        let _ = match *a {
+            Action::Key(k) if down => kb.press(k),
+            Action::Key(k) => kb.release(k),
+            Action::MouseButton(b) if down => mouse.press(b),
+            Action::MouseButton(b) => mouse.release(b),
+            Action::Sprint => Ok(()),
         };
     };
     if down {
@@ -234,9 +246,10 @@ fn send(kb: &VirtualKeyboard, mouse: &VirtualMouse, list: &[Target], down: bool)
 pub struct Mapper {
     kb: VirtualKeyboard,
     mouse: VirtualMouse,
-    buttons: HashMap<Button, Vec<Target>>,
+    buttons: HashMap<Button, Vec<Action>>,
     down: HashMap<Button, bool>,
-    sticks: [StickRuntime; 2],
+    left_stick: Stick,
+    right_stick: Stick,
     sprint: bool,
     sprint_mult: f32,
     last: Instant,
@@ -249,19 +262,20 @@ pub struct Mapper {
 
 impl Mapper {
     pub fn new(settings: &Settings) -> io::Result<Self> {
-        let t = build(settings);
+        let (buttons, left_stick, right_stick, sprint_mult, combo) = build(settings);
 
         Ok(Self {
             kb: VirtualKeyboard::new()?,
             mouse: VirtualMouse::new()?,
-            buttons: t.buttons,
+            buttons,
             down: HashMap::new(),
-            sticks: t.sticks,
+            left_stick,
+            right_stick,
             sprint: false,
-            sprint_mult: t.sprint_mult,
+            sprint_mult,
             last: Instant::now(),
             enabled: true,
-            combo: t.combo,
+            combo,
             combo_held: HashSet::new(),
             combo_active: false,
             pads: 0,
@@ -270,12 +284,14 @@ impl Mapper {
 
     pub fn reload(&mut self, settings: &Settings) {
         self.release_all();
-        let t = build(settings);
-        self.buttons = t.buttons;
-        self.sticks = t.sticks;
-        self.sprint_mult = t.sprint_mult;
+        let (buttons, left_stick, right_stick, sprint_mult, combo) = build(settings);
+
+        self.buttons = buttons;
+        self.left_stick = left_stick;
+        self.right_stick = right_stick;
+        self.sprint_mult = sprint_mult;
         self.last = Instant::now();
-        self.combo = t.combo;
+        self.combo = combo;
         self.combo_held.clear();
         self.combo_active = false;
     }
@@ -307,14 +323,9 @@ impl Mapper {
         if let InputEvent::Pads(n) = ev {
             self.pads = n;
             if n == 0 {
-                // a pad that vanishes never sends "released" or "stick centered"
                 self.release_all();
-                for s in &mut self.sticks {
-                    s.x.value = 0.0;
-                    s.y.value = 0.0;
-                    s.x.rem = 0.0;
-                    s.y.rem = 0.0;
-                }
+                self.left_stick.reset();
+                self.right_stick.reset();
             }
             return None;
         }
@@ -332,10 +343,10 @@ impl Mapper {
         match ev {
             InputEvent::Button { button, value } => self.handle_button(button, value),
             InputEvent::Axis { axis, value } => match axis {
-                Axis::LeftStickX => self.sticks[0].x.value = value,
-                Axis::LeftStickY => self.sticks[0].y.value = value,
-                Axis::RightStickX => self.sticks[1].x.value = value,
-                Axis::RightStickY => self.sticks[1].y.value = value,
+                GilrsAxis::LeftStickX => self.left_stick.x.value = value,
+                GilrsAxis::LeftStickY => self.left_stick.y.value = value,
+                GilrsAxis::RightStickX => self.right_stick.x.value = value,
+                GilrsAxis::RightStickY => self.right_stick.y.value = value,
                 _ => {}
             },
             InputEvent::Tick => self.tick(),
@@ -343,6 +354,7 @@ impl Mapper {
         }
         None
     }
+
     pub fn set_enabled(&mut self, on: bool) {
         if on == self.enabled {
             return;
@@ -351,12 +363,8 @@ impl Mapper {
         if !on {
             self.release_all();
         }
-        for s in &mut self.sticks {
-            s.x.value = 0.0;
-            s.y.value = 0.0;
-            s.x.rem = 0.0;
-            s.y.rem = 0.0;
-        }
+        self.left_stick.reset();
+        self.right_stick.reset();
     }
 
     fn release_all(&mut self) {
@@ -368,19 +376,28 @@ impl Mapper {
         self.down.clear();
         self.sprint = false;
 
-        for s in &mut self.sticks {
-            for (action, st) in [(&s.cfg.x, &mut s.x), (&s.cfg.y, &mut s.y)] {
-                if let AxisAction::Keys { neg, pos, once } = action {
-                    if st.dir != 0 && !*once {
+        for stick in [&mut self.left_stick, &mut self.right_stick] {
+            for axis in [&mut stick.x, &mut stick.y] {
+                if let AxisBehavior::PressKeys {
+                    negative,
+                    positive,
+                    trigger_once,
+                } = &axis.behavior
+                {
+                    if axis.direction != 0 && !*trigger_once {
                         send(
                             &self.kb,
                             &self.mouse,
-                            if st.dir > 0 { pos } else { neg },
+                            if axis.direction > 0 {
+                                positive
+                            } else {
+                                negative
+                            },
                             false,
                         );
                     }
                 }
-                st.dir = 0;
+                axis.direction = 0;
             }
         }
     }
@@ -392,7 +409,7 @@ impl Mapper {
         let now = value > 0.5;
         let was = self.down.insert(button, now).unwrap_or(false);
         if now != was {
-            if list.iter().any(|t| matches!(t, Target::Sprint)) {
+            if list.iter().any(|a| matches!(a, Action::Sprint)) {
                 self.sprint = now;
             }
             send(&self.kb, &self.mouse, list, now);
@@ -407,48 +424,58 @@ impl Mapper {
 
         let (mut dx, mut dy) = (0i32, 0i32);
 
-        for s in &mut self.sticks {
-            for (action, st) in [(&s.cfg.x, &mut s.x), (&s.cfg.y, &mut s.y)] {
-                match action {
-                    AxisAction::None => {}
-                    AxisAction::Move(axis) => {
-                        let mag = ((st.value.abs() - s.cfg.deadzone) / (1.0 - s.cfg.deadzone))
+        // Much easier to read now
+        for stick in [&mut self.left_stick, &mut self.right_stick] {
+            for axis in [&mut stick.x, &mut stick.y] {
+                match &axis.behavior {
+                    AxisBehavior::Disabled => {}
+                    AxisBehavior::MoveMouse(mouse_axis) => {
+                        let mag = ((axis.value.abs() - stick.deadzone) / (1.0 - stick.deadzone))
                             .clamp(0.0, 1.0);
                         if mag == 0.0 {
-                            st.rem = 0.0;
+                            axis.remainder = 0.0;
                             continue;
                         }
-                        st.rem += st.value.signum() * mag * s.cfg.speed * boost * dt;
-                        let whole = st.rem.trunc();
-                        st.rem -= whole;
-                        match axis {
-                            RelAxis::X => dx += whole as i32,
-                            RelAxis::Y => dy -= whole as i32,
+                        axis.remainder += axis.value.signum() * mag * stick.speed * boost * dt;
+                        let whole = axis.remainder.trunc();
+                        axis.remainder -= whole;
+
+                        match mouse_axis {
+                            MouseAxis::X => dx += whole as i32,
+                            MouseAxis::Y => dy -= whole as i32,
                         }
                     }
-                    AxisAction::Keys { neg, pos, once } => {
-                        let th = s.cfg.deadzone;
+                    AxisBehavior::PressKeys {
+                        negative,
+                        positive,
+                        trigger_once,
+                    } => {
+                        let th = stick.deadzone;
                         let release = th * 0.7;
-                        let new = match st.dir {
-                            1 if st.value > release => 1,
-                            -1 if st.value < -release => -1,
-                            _ if st.value > th => 1,
-                            _ if st.value < -th => -1,
+                        let new_dir = match axis.direction {
+                            1 if axis.value > release => 1,
+                            -1 if axis.value < -release => -1,
+                            _ if axis.value > th => 1,
+                            _ if axis.value < -th => -1,
                             _ => 0,
                         };
-                        if new != st.dir {
-                            if st.dir != 0 && !*once {
-                                let old = if st.dir > 0 { pos } else { neg };
+                        if new_dir != axis.direction {
+                            if axis.direction != 0 && !*trigger_once {
+                                let old = if axis.direction > 0 {
+                                    positive
+                                } else {
+                                    negative
+                                };
                                 send(&self.kb, &self.mouse, old, false);
                             }
-                            if new != 0 {
-                                let next = if new > 0 { pos } else { neg };
+                            if new_dir != 0 {
+                                let next = if new_dir > 0 { positive } else { negative };
                                 send(&self.kb, &self.mouse, next, true);
-                                if *once {
+                                if *trigger_once {
                                     send(&self.kb, &self.mouse, next, false);
                                 }
                             }
-                            st.dir = new;
+                            axis.direction = new_dir;
                         }
                     }
                 }
