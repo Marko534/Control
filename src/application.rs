@@ -160,8 +160,7 @@ impl ControlApplication {
     }
 
     pub fn status(&self) -> (bool, bool) {
-        self.with_mapper(|m| (m.has_pad(), m.is_enabled()))
-            .unwrap_or((false, false))
+        self.with_mapper(|m| m.status()).unwrap_or((false, false))
     }
 
     pub fn refresh_status(&self) {
