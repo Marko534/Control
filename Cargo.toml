@@ -12,7 +12,6 @@ toml = "1.2.1"
 serde = {version = "1.0.229", features = ["derive"] }
 ksni = { version = "0.3.7", features = ["blocking"] }
 async-channel = "2"
-indexmap = { version = "2", features = ["serde"] }
 
 [dependencies.adw]
 package = "libadwaita"

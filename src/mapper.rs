@@ -39,7 +39,6 @@ struct Stick {
     y: AxisAction,
     deadzone: f32,
     speed: f32,
-    threshold: f32,
 }
 
 #[derive(Default)]
@@ -144,7 +143,6 @@ fn resolve_stick(c: &StickConfig) -> StickRuntime {
             y: resolve_axis(c.analog, c.once_y, &c.y),
             deadzone: c.deadzone,
             speed: c.speed,
-            threshold: c.threshold,
         },
         x: AxisState::default(),
         y: AxisState::default(),
@@ -153,17 +151,45 @@ fn resolve_stick(c: &StickConfig) -> StickRuntime {
 
 fn build(settings: &Settings) -> Tables {
     let mut buttons = HashMap::new();
-    for (name, binding) in settings.all_buttons() {
+
+    // Helper to insert a button if the binding is not empty
+    let mut add_binding = |name: &str, list: &Vec<String>| {
         let Some(button) = parse_button(name) else {
             eprintln!("config: unknown button {name:?}");
-            continue;
+            return;
         };
-        let list = targets(binding);
-        if !list.is_empty() {
-            buttons.insert(button, list);
+        let targets = targets(list);
+        if !targets.is_empty() {
+            buttons.insert(button, targets);
         }
-    }
+    };
 
+    // 1. Face buttons
+    add_binding("South", &settings.face.south);
+    add_binding("East", &settings.face.east);
+    add_binding("West", &settings.face.west);
+    add_binding("North", &settings.face.north);
+
+    // 2. D-Pad
+    add_binding("DPadUp", &settings.dpad.up);
+    add_binding("DPadDown", &settings.dpad.down);
+    add_binding("DPadLeft", &settings.dpad.left);
+    add_binding("DPadRight", &settings.dpad.right);
+
+    // 3. Bumpers & Triggers
+    add_binding("LeftTrigger", &settings.bumpers.left);
+    add_binding("RightTrigger", &settings.bumpers.right);
+    add_binding("LeftTrigger2", &settings.triggers.left);
+    add_binding("RightTrigger2", &settings.triggers.right);
+
+    // 4. Menu & Thumbs
+    add_binding("Select", &settings.menu.select);
+    add_binding("Start", &settings.menu.start);
+    add_binding("Mode", &settings.menu.mode);
+    add_binding("LeftThumb", &settings.thumbs.left);
+    add_binding("RightThumb", &settings.thumbs.right);
+
+    // 5. Combo
     let combo: Vec<Button> = settings
         .settings
         .disable
@@ -184,7 +210,7 @@ fn build(settings: &Settings) -> Tables {
             resolve_stick(&settings.sticks.right),
         ],
         sprint_mult: settings.settings.sprint,
-        combo: combo,
+        combo,
     }
 }
 
@@ -401,7 +427,7 @@ impl Mapper {
                         }
                     }
                     AxisAction::Keys { neg, pos, once } => {
-                        let th = s.cfg.threshold;
+                        let th = s.cfg.deadzone;
                         let release = th * 0.7;
                         let new = match st.dir {
                             1 if st.value > release => 1,

@@ -1,58 +1,20 @@
+use crate::config::PKGDATADIR;
+use serde::{Deserialize, Serialize};
 use std::{fs, io, path::PathBuf};
 
-use indexmap::IndexMap;
-use serde::{Deserialize, Serialize};
-
-use crate::config::PKGDATADIR;
-
 const DEFAULT_PRESET: &str = "default-config-gnome.toml";
-
-pub type Table = IndexMap<String, Vec<String>>;
 
 #[derive(Serialize, Deserialize, Default, Clone)]
 #[serde(default)]
 pub struct Settings {
     pub settings: General,
-    pub face: Table,
-    pub bumpers: Table,
-    pub dpad: Table,
-    pub triggers: Table,
-    pub menu: Table,
+    pub face: FaceButtons,
+    pub bumpers: Bumpers,
+    pub triggers: Triggers,
+    pub dpad: DPad,
+    pub menu: MenuButtons,
+    pub thumbs: Thumbs,
     pub sticks: Sticks,
-}
-
-impl Settings {
-    pub fn table(&self, group: &str) -> Option<&Table> {
-        match group {
-            "face" => Some(&self.face),
-            "bumpers" => Some(&self.bumpers),
-            "dpad" => Some(&self.dpad),
-            "triggers" => Some(&self.triggers),
-            "menu" => Some(&self.menu),
-            _ => None,
-        }
-    }
-
-    pub fn table_mut(&mut self, group: &str) -> Option<&mut Table> {
-        match group {
-            "face" => Some(&mut self.face),
-            "bumpers" => Some(&mut self.bumpers),
-            "dpad" => Some(&mut self.dpad),
-            "triggers" => Some(&mut self.triggers),
-            "menu" => Some(&mut self.menu),
-            _ => None,
-        }
-    }
-
-    /// Every button binding from every table.
-    pub fn all_buttons(&self) -> impl Iterator<Item = (&String, &Vec<String>)> {
-        self.face
-            .iter()
-            .chain(&self.bumpers)
-            .chain(&self.dpad)
-            .chain(&self.triggers)
-            .chain(&self.menu)
-    }
 }
 
 #[derive(Serialize, Deserialize, Clone)]
@@ -60,9 +22,7 @@ impl Settings {
 pub struct General {
     pub repeat_ms: u64,
     pub trigger_threshold: f32,
-    /// Speed multiplier while the SPRINT button is held.
     pub sprint: f32,
-    /// Buttons that must be held together to toggle the controller.
     pub disable: Vec<String>,
     pub autostart: bool,
 }
@@ -77,6 +37,53 @@ impl Default for General {
             autostart: false,
         }
     }
+}
+
+#[derive(Serialize, Deserialize, Default, Clone)]
+#[serde(default)]
+pub struct FaceButtons {
+    pub south: Vec<String>,
+    pub east: Vec<String>,
+    pub west: Vec<String>,
+    pub north: Vec<String>,
+}
+
+#[derive(Serialize, Deserialize, Default, Clone)]
+#[serde(default)]
+pub struct Bumpers {
+    pub left: Vec<String>,
+    pub right: Vec<String>,
+}
+
+#[derive(Serialize, Deserialize, Default, Clone)]
+#[serde(default)]
+pub struct Triggers {
+    pub left: Vec<String>,
+    pub right: Vec<String>,
+}
+
+#[derive(Serialize, Deserialize, Default, Clone)]
+#[serde(default)]
+pub struct DPad {
+    pub up: Vec<String>,
+    pub down: Vec<String>,
+    pub left: Vec<String>,
+    pub right: Vec<String>,
+}
+
+#[derive(Serialize, Deserialize, Default, Clone)]
+#[serde(default)]
+pub struct MenuButtons {
+    pub select: Vec<String>,
+    pub start: Vec<String>,
+    pub mode: Vec<String>,
+}
+
+#[derive(Serialize, Deserialize, Default, Clone)]
+#[serde(default)]
+pub struct Thumbs {
+    pub left: Vec<String>,
+    pub right: Vec<String>,
 }
 
 #[derive(Serialize, Deserialize, Default, Clone)]
@@ -171,5 +178,90 @@ pub fn load() -> Settings {
 pub fn save(settings: &Settings) -> io::Result<()> {
     let text = toml::to_string_pretty(settings).map_err(io::Error::other)?;
     fs::write(config_path(), text)
+}
+
+// TODO: Make better way for saving the changes form the gui
+impl Settings {
+    pub fn get_binding(&self, group: &str, name: &str) -> Vec<String> {
+        match group {
+            "face" => match name {
+                "South" => self.face.south.clone(),
+                "East" => self.face.east.clone(),
+                "West" => self.face.west.clone(),
+                "North" => self.face.north.clone(),
+                _ => Vec::new(),
+            },
+            "dpad" => match name {
+                "DPadUp" => self.dpad.up.clone(),
+                "DPadDown" => self.dpad.down.clone(),
+                "DPadLeft" => self.dpad.left.clone(),
+                "DPadRight" => self.dpad.right.clone(),
+                _ => Vec::new(),
+            },
+            "bumpers" => match name {
+                "LeftTrigger" => self.bumpers.left.clone(),
+                "RightTrigger" => self.bumpers.right.clone(),
+                _ => Vec::new(),
+            },
+            "triggers" => match name {
+                "LeftTrigger2" => self.triggers.left.clone(),
+                "RightTrigger2" => self.triggers.right.clone(),
+                _ => Vec::new(),
+            },
+            "menu" => match name {
+                "Select" => self.menu.select.clone(),
+                "Start" => self.menu.start.clone(),
+                "Mode" => self.menu.mode.clone(),
+                _ => Vec::new(),
+            },
+            "thumbs" => match name {
+                "LeftThumb" => self.thumbs.left.clone(),
+                "RightThumb" => self.thumbs.right.clone(),
+                _ => Vec::new(),
+            },
+            _ => Vec::new(),
+        }
+    }
+
+    pub fn set_binding(&mut self, group: &str, name: &str, keys: Vec<String>) {
+        match group {
+            "face" => match name {
+                "South" => self.face.south = keys,
+                "East" => self.face.east = keys,
+                "West" => self.face.west = keys,
+                "North" => self.face.north = keys,
+                _ => {}
+            },
+            "dpad" => match name {
+                "DPadUp" => self.dpad.up = keys,
+                "DPadDown" => self.dpad.down = keys,
+                "DPadLeft" => self.dpad.left = keys,
+                "DPadRight" => self.dpad.right = keys,
+                _ => {}
+            },
+            "bumpers" => match name {
+                "LeftTrigger" => self.bumpers.left = keys,
+                "RightTrigger" => self.bumpers.right = keys,
+                _ => {}
+            },
+            "triggers" => match name {
+                "LeftTrigger2" => self.triggers.left = keys,
+                "RightTrigger2" => self.triggers.right = keys,
+                _ => {}
+            },
+            "menu" => match name {
+                "Select" => self.menu.select = keys,
+                "Start" => self.menu.start = keys,
+                "Mode" => self.menu.mode = keys,
+                _ => {}
+            },
+            "thumbs" => match name {
+                "LeftThumb" => self.thumbs.left = keys,
+                "RightThumb" => self.thumbs.right = keys,
+                _ => {}
+            },
+            _ => {}
+        }
+    }
 }
 

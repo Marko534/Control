@@ -180,20 +180,14 @@ impl ControlApplication {
     }
 
     pub fn binding(&self, group: &str, name: &str) -> Vec<String> {
-        let s = self.imp().settings.borrow();
-        s.table(group)
-            .and_then(|t| t.get(name))
-            .cloned()
-            .unwrap_or_default()
+        self.imp().settings.borrow().get_binding(group, name)
     }
 
     pub fn set_binding(&self, group: &str, name: &str, keys: Vec<String>) {
-        {
-            let mut s = self.imp().settings.borrow_mut();
-            if let Some(t) = s.table_mut(group) {
-                t.insert(name.to_owned(), keys);
-            }
-        }
+        self.imp()
+            .settings
+            .borrow_mut()
+            .set_binding(group, name, keys);
         self.apply_settings();
     }
 
