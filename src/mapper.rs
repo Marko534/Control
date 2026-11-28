@@ -75,11 +75,10 @@ enum AxisBehavior {
     PressKeys {
         negative: Vec<Action>,
         positive: Vec<Action>,
-        trigger_once: bool,
     },
 }
 
-fn axis_behavior(once: bool, binding: &Option<AxisBinding>) -> AxisBehavior {
+fn axis_behavior(binding: &Option<AxisBinding>) -> AxisBehavior {
     match binding {
         None => AxisBehavior::Disabled,
         Some(AxisBinding::Rel(v)) => match v.first().map(String::as_str) {
@@ -95,7 +94,6 @@ fn axis_behavior(once: bool, binding: &Option<AxisBinding>) -> AxisBehavior {
         Some(AxisBinding::Keys(v)) if v.len() == 2 => AxisBehavior::PressKeys {
             negative: actions(&v[0]),
             positive: actions(&v[1]),
-            trigger_once: once,
         },
         Some(AxisBinding::Keys(_)) => {
             eprintln!("config: a key axis needs exactly two entries [negative, positive]");
@@ -149,21 +147,6 @@ impl Axis {
             _ => 0,
         }
     }
-
-    fn held_actions(&self) -> Option<&[Action]> {
-        match &self.behavior {
-            AxisBehavior::PressKeys {
-                negative,
-                positive,
-                trigger_once: false,
-            } => match self.direction {
-                1 => Some(positive.as_slice()),
-                -1 => Some(negative.as_slice()),
-                _ => None,
-            },
-            _ => None,
-        }
-    }
 }
 
 struct Stick {
@@ -177,8 +160,8 @@ struct Stick {
 impl Stick {
     fn from_config(c: &StickConfig) -> Self {
         Self {
-            x: Axis::new(axis_behavior(c.once_x, &c.x)),
-            y: Axis::new(axis_behavior(c.once_y, &c.y)),
+            x: Axis::new(axis_behavior(&c.x)),
+            y: Axis::new(axis_behavior(&c.y)),
             deadzone: c.deadzone,
             speed: c.speed,
             threshold: c.threshold,
@@ -434,38 +417,34 @@ impl Mapper {
                         let amount = axis.mouse_pixels(deadzone, speed, dt);
                         match which {
                             MouseAxis::X => dx += amount,
-                            MouseAxis::Y => dy -= amount, // stick up is +, screen down is +
-                            MouseAxis::ScrollV => scroll_v += amount, // stick up is +, scroll up is +
+                            MouseAxis::Y => dy -= amount,
+                            MouseAxis::ScrollV => scroll_v += amount,
                             MouseAxis::ScrollH => scroll_h += amount,
                         }
                     }
 
-                    AxisBehavior::PressKeys {
-                        negative,
-                        positive,
-                        trigger_once,
-                    } => {
+                    AxisBehavior::PressKeys { negative, positive } => {
                         let new_dir = axis.next_direction(threshold);
-                        if new_dir == axis.direction {
-                            continue;
-                        }
-                        // let go of the old side (a "once" axis already did)
-                        if axis.direction != 0 && !*trigger_once {
-                            let old = if axis.direction > 0 {
-                                positive
-                            } else {
-                                negative
-                            };
-                            send(&self.kb, &self.mouse, old, false);
-                        }
-                        if new_dir != 0 {
-                            let next = if new_dir > 0 { positive } else { negative };
-                            send(&self.kb, &self.mouse, next, true);
-                            if *trigger_once {
-                                send(&self.kb, &self.mouse, next, false);
+
+                        // Only act if the direction state changed
+                        if new_dir != axis.direction {
+                            // 1. Release the old direction
+                            if axis.direction > 0 {
+                                send(&self.kb, &self.mouse, positive, false);
+                            } else if axis.direction < 0 {
+                                send(&self.kb, &self.mouse, negative, false);
                             }
+
+                            // 2. Press the new direction
+                            if new_dir > 0 {
+                                send(&self.kb, &self.mouse, positive, true);
+                            } else if new_dir < 0 {
+                                send(&self.kb, &self.mouse, negative, true);
+                            }
+
+                            // 3. Save the new state
+                            axis.direction = new_dir;
                         }
-                        axis.direction = new_dir;
                     }
                 }
             }
@@ -497,8 +476,13 @@ impl Mapper {
 
         for stick in [&mut self.bindings.left, &mut self.bindings.right] {
             for axis in [&mut stick.x, &mut stick.y] {
-                if let Some(held) = axis.held_actions() {
-                    send(&self.kb, &self.mouse, held, false);
+                // Release any keys held by the stick axes!
+                if let AxisBehavior::PressKeys { negative, positive } = &axis.behavior {
+                    if axis.direction > 0 {
+                        send(&self.kb, &self.mouse, positive, false);
+                    } else if axis.direction < 0 {
+                        send(&self.kb, &self.mouse, negative, false);
+                    }
                 }
                 axis.direction = 0;
             }
