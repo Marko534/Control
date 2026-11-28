@@ -201,6 +201,7 @@ fn parse_button(name: &str) -> Option<Button> {
 
 struct Bindings {
     buttons: HashMap<Button, Vec<Action>>,
+    thresholds: HashMap<Button, f32>,
     left: Stick,
     right: Stick,
     sprint_mult: f32,
@@ -233,6 +234,11 @@ impl Bindings {
         .filter(|(_, list)| !list.is_empty())
         .collect();
 
+        // NEW: Populate the thresholds map
+        let mut thresholds = HashMap::new();
+        thresholds.insert(Button::LeftTrigger2, s.triggers.left_threshold);
+        thresholds.insert(Button::RightTrigger2, s.triggers.right_threshold);
+
         let combo = s
             .settings
             .disable
@@ -248,6 +254,7 @@ impl Bindings {
 
         Self {
             buttons,
+            thresholds,
             left: Stick::from_config(&s.sticks.left),
             right: Stick::from_config(&s.sticks.right),
             sprint_mult: s.settings.sprint,
@@ -370,7 +377,15 @@ impl Mapper {
         let Some(list) = self.bindings.buttons.get(&button) else {
             return;
         };
-        let pressed = value > 0.5;
+
+        let threshold = self
+            .bindings
+            .thresholds
+            .get(&button)
+            .copied()
+            .unwrap_or(0.5);
+
+        let pressed = value > threshold;
         let was_pressed = self.down.insert(button, pressed).unwrap_or(false);
         if pressed == was_pressed {
             return;

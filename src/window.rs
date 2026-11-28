@@ -65,6 +65,10 @@ mod imp {
         pub trigger_left: TemplateChild<adw::ExpanderRow>,
         #[template_child]
         pub trigger_right: TemplateChild<adw::ExpanderRow>,
+        #[template_child]
+        pub left_trigger_threshold: TemplateChild<adw::SpinRow>,
+        #[template_child]
+        pub right_trigger_threshold: TemplateChild<adw::SpinRow>,
 
         #[template_child]
         pub enable_toggle: TemplateChild<gtk::ToggleButton>,
@@ -258,6 +262,25 @@ impl ControlWindow {
         // Thumbs
         add_row("thumbs", "LeftThumb", &imp.left_thumb);
         add_row("thumbs", "RightThumb", &imp.right_thumb);
+
+        let (l_th, r_th) = {
+            let s = app.imp().settings.borrow();
+            (s.triggers.left_threshold, s.triggers.right_threshold)
+        };
+
+        imp.left_trigger_threshold.set_value(l_th as f64);
+        let app_clone = app.clone();
+        imp.left_trigger_threshold.connect_value_notify(move |r| {
+            let val = r.value() as f32;
+            app_clone.modify_settings(|s| s.triggers.left_threshold = val);
+        });
+
+        imp.right_trigger_threshold.set_value(r_th as f64);
+        let app_clone = app.clone();
+        imp.right_trigger_threshold.connect_value_notify(move |r| {
+            let val = r.value() as f32;
+            app_clone.modify_settings(|s| s.triggers.right_threshold = val);
+        });
 
         // --- Inline Sticks Setup ---
         let mut setup_stick_spin = |stick_name: &str,

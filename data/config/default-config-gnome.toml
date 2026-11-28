@@ -1,5 +1,4 @@
 [settings]
-trigger_threshold = 0.5
 sprint = 2.5
 disable = ["Select", "Start"]
 autostart = false
@@ -22,7 +21,9 @@ right = ["KEY_LEFTMETA", "KEY_PAGEDOWN"]
 
 [triggers]
 left = ["BTN_RIGHT"]
+left_threshold = 0.5
 right = ["BTN_LEFT"]
+right_threshold = 0.5
 
 [menu]
 select = []

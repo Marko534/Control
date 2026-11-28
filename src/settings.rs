@@ -21,7 +21,6 @@ pub struct Settings {
 #[serde(default)]
 pub struct General {
     pub repeat_ms: u64,
-    pub trigger_threshold: f32,
     pub sprint: f32,
     pub disable: Vec<String>,
     pub autostart: bool,
@@ -31,7 +30,6 @@ impl Default for General {
     fn default() -> Self {
         Self {
             repeat_ms: 60,
-            trigger_threshold: 0.5,
             sprint: 2.0,
             disable: Vec::new(),
             autostart: false,
@@ -55,11 +53,24 @@ pub struct Bumpers {
     pub right: Vec<String>,
 }
 
-#[derive(Serialize, Deserialize, Default, Clone)]
+#[derive(Serialize, Deserialize, Clone)]
 #[serde(default)]
 pub struct Triggers {
     pub left: Vec<String>,
+    pub left_threshold: f32,
     pub right: Vec<String>,
+    pub right_threshold: f32,
+}
+
+impl Default for Triggers {
+    fn default() -> Self {
+        Self {
+            left: Vec::new(),
+            left_threshold: 0.5,
+            right: Vec::new(),
+            right_threshold: 0.5,
+        }
+    }
 }
 
 #[derive(Serialize, Deserialize, Default, Clone)]
