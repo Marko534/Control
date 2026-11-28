@@ -16,11 +16,15 @@ enum Action {
     Key(EV_KEY),
     MouseButton(EV_KEY),
     Sprint,
+    Toggle,
 }
 
 fn parse_action(name: &str) -> Option<Action> {
     if name == "SPRINT" {
         return Some(Action::Sprint);
+    }
+    if name == "TOGGLE" {
+        return Some(Action::Toggle);
     }
     let key: EV_KEY = name.parse().ok()?;
     Some(if name.starts_with("BTN_") {
@@ -52,6 +56,7 @@ fn send(kb: &VirtualKeyboard, mouse: &VirtualMouse, list: &[Action], down: bool)
             Action::MouseButton(b) if down => mouse.press(b),
             Action::MouseButton(b) => mouse.release(b),
             Action::Sprint => Ok(()),
+            Action::Toggle => Ok(()),
         };
     };
     if down {
@@ -318,16 +323,37 @@ impl Mapper {
     }
 
     pub fn handle(&mut self, ev: InputEvent) -> Option<bool> {
-        // these two work even while disabled
         if let InputEvent::Pads(n) = ev {
             self.on_pads(n);
             return None;
         }
+
         if let InputEvent::Button { button, value } = ev {
             if self.combo_pressed(button, value) {
                 let on = !self.enabled;
                 self.set_enabled(on);
                 return Some(on);
+            }
+
+            if let Some(list) = self.bindings.buttons.get(&button) {
+                if list.iter().any(|a| matches!(a, Action::Toggle)) {
+                    let threshold = self
+                        .bindings
+                        .thresholds
+                        .get(&button)
+                        .copied()
+                        .unwrap_or(0.5);
+                    let pressed = value > threshold;
+                    let was_pressed = self.down.insert(button, pressed).unwrap_or(false);
+
+                    if pressed && !was_pressed {
+                        let on = !self.enabled;
+                        self.set_enabled(on);
+                        self.down.insert(button, true); // Restore state after set_enabled clears it
+                        return Some(on);
+                    }
+                    return None;
+                }
             }
         }
 
@@ -343,7 +369,6 @@ impl Mapper {
         }
         None
     }
-
     fn on_pads(&mut self, count: usize) {
         self.pads = count;
         if count == 0 {
@@ -384,12 +409,13 @@ impl Mapper {
             .get(&button)
             .copied()
             .unwrap_or(0.5);
-
         let pressed = value > threshold;
         let was_pressed = self.down.insert(button, pressed).unwrap_or(false);
+
         if pressed == was_pressed {
             return;
         }
+
         if list.iter().any(|a| matches!(a, Action::Sprint)) {
             self.sprint = pressed;
         }
