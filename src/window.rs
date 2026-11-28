@@ -31,7 +31,6 @@ mod imp {
     #[derive(Default, gtk::CompositeTemplate)]
     #[template(resource = "/me/markoilioski/Control/window.ui")]
     pub struct ControlWindow {
-
         #[template_child]
         pub face_south: TemplateChild<adw::ExpanderRow>,
         #[template_child]
@@ -73,6 +72,57 @@ mod imp {
         pub enable_content: TemplateChild<adw::ButtonContent>,
         #[template_child]
         pub autostart_row: TemplateChild<adw::SwitchRow>,
+
+        #[template_child]
+        pub left_stick_deadzone: TemplateChild<adw::SpinRow>,
+        #[template_child]
+        pub left_stick_speed: TemplateChild<adw::SpinRow>,
+        #[template_child]
+        pub left_stick_threshold: TemplateChild<adw::SpinRow>,
+        #[template_child]
+        pub left_x_analog: TemplateChild<adw::SwitchRow>,
+        #[template_child]
+        pub left_x_analog_bind: TemplateChild<adw::ComboRow>,
+        #[template_child]
+        pub left_x_neg_bind: TemplateChild<adw::ComboRow>,
+        #[template_child]
+        pub left_x_pos_bind: TemplateChild<adw::ComboRow>,
+        #[template_child]
+        pub left_y_analog: TemplateChild<adw::SwitchRow>,
+        #[template_child]
+        pub left_y_analog_bind: TemplateChild<adw::ComboRow>,
+        #[template_child]
+        pub left_y_neg_bind: TemplateChild<adw::ComboRow>,
+        #[template_child]
+        pub left_y_pos_bind: TemplateChild<adw::ComboRow>,
+
+        #[template_child]
+        pub right_stick_deadzone: TemplateChild<adw::SpinRow>,
+        #[template_child]
+        pub right_stick_speed: TemplateChild<adw::SpinRow>,
+        #[template_child]
+        pub right_stick_threshold: TemplateChild<adw::SpinRow>,
+        #[template_child]
+        pub right_x_analog: TemplateChild<adw::SwitchRow>,
+        #[template_child]
+        pub right_x_analog_bind: TemplateChild<adw::ComboRow>,
+        #[template_child]
+        pub right_x_neg_bind: TemplateChild<adw::ComboRow>,
+        #[template_child]
+        pub right_x_pos_bind: TemplateChild<adw::ComboRow>,
+        #[template_child]
+        pub right_y_analog: TemplateChild<adw::SwitchRow>,
+        #[template_child]
+        pub right_y_analog_bind: TemplateChild<adw::ComboRow>,
+        #[template_child]
+        pub right_y_neg_bind: TemplateChild<adw::ComboRow>,
+        #[template_child]
+        pub right_y_pos_bind: TemplateChild<adw::ComboRow>,
+
+        #[template_child]
+        pub left_thumb: TemplateChild<adw::ExpanderRow>,
+        #[template_child]
+        pub right_thumb: TemplateChild<adw::ExpanderRow>,
 
         pub(super) bindings: RefCell<Vec<Rc<super::BindingRow>>>,
     }
@@ -120,6 +170,8 @@ fn key_names() -> Vec<String> {
     }
     v
 }
+
+const REL_OPTIONS: &[&str] = &["REL_X", "REL_Y", "REL_WHEEL", "REL_HWHEEL"];
 
 impl ControlWindow {
     pub fn new(app: &ControlApplication) -> Self {
@@ -202,6 +254,236 @@ impl ControlWindow {
         // Triggers
         add_row("triggers", "LeftTrigger2", &imp.trigger_left);
         add_row("triggers", "RightTrigger2", &imp.trigger_right);
+
+        // Thumbs
+        add_row("thumbs", "LeftThumb", &imp.left_thumb);
+        add_row("thumbs", "RightThumb", &imp.right_thumb);
+
+        // --- Inline Sticks Setup ---
+        let mut setup_stick_spin = |stick_name: &str,
+                                    spin: &adw::SpinRow,
+                                    getter: fn(&mut crate::settings::StickConfig) -> &mut f32,
+                                    init_val: f32| {
+            spin.set_value(init_val as f64);
+            let s_name = stick_name.to_owned();
+            let app_clone = app.clone();
+
+            spin.connect_value_notify(move |r| {
+                let val = r.value() as f32;
+                app_clone.modify_settings(|s| {
+                    let cfg = if s_name == "left" {
+                        &mut s.sticks.left
+                    } else {
+                        &mut s.sticks.right
+                    };
+                    *getter(cfg) = val;
+                });
+            });
+        };
+
+        let l_cfg = app.get_stick_config("left");
+        setup_stick_spin(
+            "left",
+            &imp.left_stick_deadzone,
+            |c| &mut c.deadzone,
+            l_cfg.deadzone,
+        );
+        setup_stick_spin("left", &imp.left_stick_speed, |c| &mut c.speed, l_cfg.speed);
+        setup_stick_spin(
+            "left",
+            &imp.left_stick_threshold,
+            |c| &mut c.threshold,
+            l_cfg.threshold,
+        );
+
+        let r_cfg = app.get_stick_config("right");
+        setup_stick_spin(
+            "right",
+            &imp.right_stick_deadzone,
+            |c| &mut c.deadzone,
+            r_cfg.deadzone,
+        );
+        setup_stick_spin(
+            "right",
+            &imp.right_stick_speed,
+            |c| &mut c.speed,
+            r_cfg.speed,
+        );
+        setup_stick_spin(
+            "right",
+            &imp.right_stick_threshold,
+            |c| &mut c.threshold,
+            r_cfg.threshold,
+        );
+
+        let rel_model = gtk::StringList::new(REL_OPTIONS);
+        let key_model = gtk::StringList::new(&refs);
+
+        let mut setup_axis = |stick_name: &str,
+                              axis_name: &str,
+                              sw: &adw::SwitchRow,
+                              ab: &adw::ComboRow,
+                              nb: &adw::ComboRow,
+                              pb: &adw::ComboRow| {
+            ab.set_model(Some(&rel_model));
+            ab.set_expression(Some(&gtk::PropertyExpression::new(
+                gtk::StringObject::static_type(),
+                None::<gtk::Expression>,
+                "string",
+            )));
+
+            nb.set_model(Some(&key_model));
+            nb.set_enable_search(true);
+            nb.set_expression(Some(&gtk::PropertyExpression::new(
+                gtk::StringObject::static_type(),
+                None::<gtk::Expression>,
+                "string",
+            )));
+
+            pb.set_model(Some(&key_model));
+            pb.set_enable_search(true);
+            pb.set_expression(Some(&gtk::PropertyExpression::new(
+                gtk::StringObject::static_type(),
+                None::<gtk::Expression>,
+                "string",
+            )));
+
+            let config = app.get_stick_config(stick_name);
+            let axis_cfg = if axis_name == "x" {
+                &config.x
+            } else {
+                &config.y
+            };
+
+            if let Some(crate::settings::AxisBinding::Rel(v)) = axis_cfg {
+                sw.set_active(true);
+                let key = v.first().map(|s| s.as_str()).unwrap_or("");
+                let idx = REL_OPTIONS.iter().position(|&x| x == key).unwrap_or(0);
+                ab.set_selected(idx as u32);
+            } else if let Some(crate::settings::AxisBinding::Keys(v)) = axis_cfg {
+                sw.set_active(false);
+                if v.len() == 2 {
+                    let neg = v[0].first().map(|s| s.as_str()).unwrap_or("None");
+                    let pos = v[1].first().map(|s| s.as_str()).unwrap_or("None");
+                    nb.set_selected(names.iter().position(|n| n == neg).unwrap_or(0) as u32);
+                    pb.set_selected(names.iter().position(|n| n == pos).unwrap_or(0) as u32);
+                }
+            }
+
+            let s_name = stick_name.to_owned();
+            let a_name = axis_name.to_owned();
+
+            // Clone the app and widgets to capture them in the closure
+            let app_clone = app.clone();
+            let sw_clone = sw.clone();
+            let ab_clone = ab.clone();
+            let nb_clone = nb.clone();
+            let pb_clone = pb.clone();
+
+            // Create a shared save function wrapped in Rc
+            let save: Rc<dyn Fn()> = Rc::new(move || {
+                let is_analog = sw_clone.is_active();
+                let binding = if is_analog {
+                    let idx = ab_clone.selected() as usize;
+                    crate::settings::AxisBinding::Rel(vec![REL_OPTIONS[idx].to_string()])
+                } else {
+                    let neg_idx = nb_clone.selected() as usize;
+                    let pos_idx = pb_clone.selected() as usize;
+                    let neg = if neg_idx == 0 {
+                        vec![]
+                    } else {
+                        vec![
+                            nb_clone
+                                .model()
+                                .unwrap()
+                                .item(neg_idx as u32)
+                                .unwrap()
+                                .downcast::<gtk::StringObject>()
+                                .unwrap()
+                                .string()
+                                .to_string(),
+                        ]
+                    };
+                    let pos = if pos_idx == 0 {
+                        vec![]
+                    } else {
+                        vec![
+                            pb_clone
+                                .model()
+                                .unwrap()
+                                .item(pos_idx as u32)
+                                .unwrap()
+                                .downcast::<gtk::StringObject>()
+                                .unwrap()
+                                .string()
+                                .to_string(),
+                        ]
+                    };
+                    crate::settings::AxisBinding::Keys(vec![neg, pos])
+                };
+
+                app_clone.modify_settings(|s| {
+                    let cfg = if s_name == "left" {
+                        &mut s.sticks.left
+                    } else {
+                        &mut s.sticks.right
+                    };
+                    if a_name == "x" {
+                        cfg.analog_x = is_analog;
+                        cfg.x = Some(binding);
+                    } else {
+                        cfg.analog_y = is_analog;
+                        cfg.y = Some(binding);
+                    }
+                });
+            });
+
+            // Connect the same shared function to all signals
+            let save_sw = save.clone();
+            sw.connect_active_notify(move |_| save_sw());
+
+            let save_ab = save.clone();
+            ab.connect_selected_notify(move |_| save_ab());
+
+            let save_nb = save.clone();
+            nb.connect_selected_notify(move |_| save_nb());
+
+            let save_pb = save.clone();
+            pb.connect_selected_notify(move |_| save_pb());
+        };
+
+        setup_axis(
+            "left",
+            "x",
+            &imp.left_x_analog,
+            &imp.left_x_analog_bind,
+            &imp.left_x_neg_bind,
+            &imp.left_x_pos_bind,
+        );
+        setup_axis(
+            "left",
+            "y",
+            &imp.left_y_analog,
+            &imp.left_y_analog_bind,
+            &imp.left_y_neg_bind,
+            &imp.left_y_pos_bind,
+        );
+        setup_axis(
+            "right",
+            "x",
+            &imp.right_x_analog,
+            &imp.right_x_analog_bind,
+            &imp.right_x_neg_bind,
+            &imp.right_x_pos_bind,
+        );
+        setup_axis(
+            "right",
+            "y",
+            &imp.right_y_analog,
+            &imp.right_y_analog_bind,
+            &imp.right_y_neg_bind,
+            &imp.right_y_pos_bind,
+        );
     }
 }
 
@@ -278,7 +560,6 @@ impl BindingRow {
         let Some(idx) = idx else { return };
 
         if is_none && idx != last {
-
             let row = row.clone();
             let this = self.clone();
             glib::idle_add_local_once(move || {
@@ -324,7 +605,11 @@ impl BindingRow {
     fn save(&self) {
         self.update_subtitle();
         if let Some(app) = self.app.upgrade() {
-            app.set_binding(&self.group, &self.name, self.keys());
+            let keys = self.keys();
+            let group = self.group.clone();
+            let name = self.name.clone();
+            app.modify_settings(|s| s.set_binding(&group, &name, keys));
         }
     }
 }
+

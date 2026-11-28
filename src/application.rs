@@ -182,14 +182,6 @@ impl ControlApplication {
         self.imp().settings.borrow().get_binding(group, name)
     }
 
-    pub fn set_binding(&self, group: &str, name: &str, keys: Vec<String>) {
-        self.imp()
-            .settings
-            .borrow_mut()
-            .set_binding(group, name, keys);
-        self.apply_settings();
-    }
-
     pub fn apply_settings(&self) {
         let s = self.imp().settings.borrow().clone();
         if let Err(e) = settings::save(&s) {
@@ -210,6 +202,22 @@ impl ControlApplication {
                 Err(e) => eprintln!("autostart: {e}"),
             }
         });
+    }
+
+    pub fn get_stick_config(&self, stick_name: &str) -> crate::settings::StickConfig {
+        let s = self.imp().settings.borrow();
+        if stick_name == "left" {
+            s.sticks.left.clone()
+        } else {
+            s.sticks.right.clone()
+        }
+    }
+
+    pub fn modify_settings(&self, f: impl FnOnce(&mut Settings)) {
+        let mut settings = self.imp().settings.borrow_mut();
+        f(&mut settings);
+        drop(settings);
+        self.apply_settings();
     }
 
     pub fn show_notification(&self, on: bool) {
