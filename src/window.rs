@@ -31,37 +31,42 @@ mod imp {
     #[derive(Default, gtk::CompositeTemplate)]
     #[template(resource = "/me/markoilioski/Control/window.ui")]
     pub struct ControlWindow {
-        // Replaced PreferencesGroups with the specific WrapBoxes
+
         #[template_child]
-        pub wrap_face_south: TemplateChild<adw::WrapBox>,
+        pub face_south: TemplateChild<adw::ExpanderRow>,
         #[template_child]
-        pub wrap_face_east: TemplateChild<adw::WrapBox>,
+        pub face_east: TemplateChild<adw::ExpanderRow>,
         #[template_child]
-        pub wrap_face_west: TemplateChild<adw::WrapBox>,
+        pub face_west: TemplateChild<adw::ExpanderRow>,
         #[template_child]
-        pub wrap_face_north: TemplateChild<adw::WrapBox>,
+        pub face_north: TemplateChild<adw::ExpanderRow>,
+
         #[template_child]
-        pub wrap_bumper_left: TemplateChild<adw::WrapBox>,
+        pub bumper_left: TemplateChild<adw::ExpanderRow>,
         #[template_child]
-        pub wrap_bumper_right: TemplateChild<adw::WrapBox>,
+        pub bumper_right: TemplateChild<adw::ExpanderRow>,
+
         #[template_child]
-        pub wrap_menu_select: TemplateChild<adw::WrapBox>,
+        pub menu_select: TemplateChild<adw::ExpanderRow>,
         #[template_child]
-        pub wrap_menu_start: TemplateChild<adw::WrapBox>,
+        pub menu_start: TemplateChild<adw::ExpanderRow>,
         #[template_child]
-        pub wrap_menu_mode: TemplateChild<adw::WrapBox>,
+        pub menu_mode: TemplateChild<adw::ExpanderRow>,
+
         #[template_child]
-        pub wrap_dpad_up: TemplateChild<adw::WrapBox>,
+        pub dpad_up: TemplateChild<adw::ExpanderRow>,
         #[template_child]
-        pub wrap_dpad_down: TemplateChild<adw::WrapBox>,
+        pub dpad_down: TemplateChild<adw::ExpanderRow>,
         #[template_child]
-        pub wrap_dpad_left: TemplateChild<adw::WrapBox>,
+        pub dpad_left: TemplateChild<adw::ExpanderRow>,
         #[template_child]
-        pub wrap_dpad_right: TemplateChild<adw::WrapBox>,
+        pub dpad_right: TemplateChild<adw::ExpanderRow>,
+
         #[template_child]
-        pub wrap_trigger_left: TemplateChild<adw::WrapBox>,
+        pub trigger_left: TemplateChild<adw::ExpanderRow>,
         #[template_child]
-        pub wrap_trigger_right: TemplateChild<adw::WrapBox>,
+        pub trigger_right: TemplateChild<adw::ExpanderRow>,
+
         #[template_child]
         pub enable_toggle: TemplateChild<gtk::ToggleButton>,
         #[template_child]
@@ -168,42 +173,46 @@ impl ControlWindow {
         let refs: Vec<&str> = names.iter().map(String::as_str).collect();
         let model = gtk::StringList::new(&refs);
 
-        let mut add_row = |group: &str, name: &str, holder: &adw::WrapBox| {
-            let b = BindingRow::new(app, &model, &names, group, name, holder);
+        let mut add_row = |group: &str, name: &str, expander: &adw::ExpanderRow| {
+            let b = BindingRow::new(app, &model, &names, group, name, expander);
             imp.bindings.borrow_mut().push(b);
         };
 
-        add_row("face", "South", &imp.wrap_face_south);
-        add_row("face", "East", &imp.wrap_face_east);
-        add_row("face", "West", &imp.wrap_face_west);
-        add_row("face", "North", &imp.wrap_face_north);
+        // Face
+        add_row("face", "South", &imp.face_south);
+        add_row("face", "East", &imp.face_east);
+        add_row("face", "West", &imp.face_west);
+        add_row("face", "North", &imp.face_north);
 
-        add_row("bumpers", "LeftTrigger", &imp.wrap_bumper_left);
-        add_row("bumpers", "RightTrigger", &imp.wrap_bumper_right);
+        // Bumpers
+        add_row("bumpers", "LeftTrigger", &imp.bumper_left);
+        add_row("bumpers", "RightTrigger", &imp.bumper_right);
 
-        add_row("triggers", "LeftTrigger2", &imp.wrap_trigger_left);
-        add_row("triggers", "RightTrigger2", &imp.wrap_trigger_right);
+        // Menu
+        add_row("menu", "Select", &imp.menu_select);
+        add_row("menu", "Start", &imp.menu_start);
+        add_row("menu", "Mode", &imp.menu_mode);
 
-        add_row("dpad", "DPadUp", &imp.wrap_dpad_up);
-        add_row("dpad", "DPadDown", &imp.wrap_dpad_down);
-        add_row("dpad", "DPadLeft", &imp.wrap_dpad_left);
-        add_row("dpad", "DPadRight", &imp.wrap_dpad_right);
+        // Dpad
+        add_row("dpad", "DPadUp", &imp.dpad_up);
+        add_row("dpad", "DPadDown", &imp.dpad_down);
+        add_row("dpad", "DPadLeft", &imp.dpad_left);
+        add_row("dpad", "DPadRight", &imp.dpad_right);
 
-        add_row("menu", "Select", &imp.wrap_menu_select);
-        add_row("menu", "Start", &imp.wrap_menu_start);
-        add_row("menu", "Mode", &imp.wrap_menu_mode);
+        // Triggers
+        add_row("triggers", "LeftTrigger2", &imp.trigger_left);
+        add_row("triggers", "RightTrigger2", &imp.trigger_right);
     }
 }
 
 struct BindingRow {
     app: glib::WeakRef<ControlApplication>,
-    // Removed `row: adw::ActionRow` since the UI handles it now
-    holder: adw::WrapBox,
+    expander: adw::ExpanderRow,
     model: gtk::StringList,
     names: Rc<Vec<String>>,
     group: String,
     name: String,
-    drops: RefCell<Vec<gtk::DropDown>>,
+    rows: RefCell<Vec<adw::ComboRow>>,
 }
 
 impl BindingRow {
@@ -213,86 +222,109 @@ impl BindingRow {
         names: &Rc<Vec<String>>,
         group: &str,
         name: &str,
-        holder: &adw::WrapBox,
+        expander: &adw::ExpanderRow,
     ) -> Rc<Self> {
         let this = Rc::new(Self {
             app: app.downgrade(),
-            holder: holder.clone(), // Clone the UI element
+            expander: expander.clone(),
             model: model.clone(),
             names: names.clone(),
             group: group.to_owned(),
             name: name.to_owned(),
-            drops: RefCell::new(Vec::new()),
+            rows: RefCell::new(Vec::new()),
         });
 
         for key in app.binding(group, name) {
             let pos = names.iter().position(|n| *n == key).unwrap_or(0) as u32;
-            this.add_drop(pos);
+            this.add_row(pos);
         }
-        this.add_drop(0); // trailing "None"
+        this.add_row(0);
+        this.update_subtitle();
         this
     }
 
-    fn add_drop(self: &Rc<Self>, selected: u32) {
-        let dd = gtk::DropDown::new(Some(self.model.clone()), gtk::Expression::NONE);
-        dd.set_expression(Some(&gtk::PropertyExpression::new(
+    fn add_row(self: &Rc<Self>, selected: u32) {
+        let row = adw::ComboRow::new();
+        row.set_model(Some(&self.model));
+        row.set_enable_search(true);
+        row.set_expression(Some(&gtk::PropertyExpression::new(
             gtk::StringObject::static_type(),
             None::<gtk::Expression>,
             "string",
         )));
-        dd.set_enable_search(true);
-        dd.set_selected(selected);
+        row.set_selected(selected);
 
         let weak = Rc::downgrade(self);
-        dd.connect_selected_notify(move |d| {
+        row.connect_selected_notify(move |r| {
             if let Some(this) = weak.upgrade() {
-                this.changed(d);
+                this.changed(r);
             }
         });
 
-        self.holder.append(&dd);
-        self.drops.borrow_mut().push(dd);
+        self.expander.add_row(&row);
+        self.rows.borrow_mut().push(row);
+        self.renumber();
     }
 
-    fn changed(self: &Rc<Self>, dd: &gtk::DropDown) {
-        let is_none = dd.selected() == 0;
+    fn changed(self: &Rc<Self>, row: &adw::ComboRow) {
+        let is_none = row.selected() == 0;
         let (idx, last) = {
-            let d = self.drops.borrow();
-            (d.iter().position(|x| x == dd), d.len().saturating_sub(1))
+            let rows = self.rows.borrow();
+            (
+                rows.iter().position(|r| r == row),
+                rows.len().saturating_sub(1),
+            )
         };
         let Some(idx) = idx else { return };
 
         if is_none && idx != last {
-            let dd = dd.clone();
+
+            let row = row.clone();
             let this = self.clone();
             glib::idle_add_local_once(move || {
-                this.holder.remove(&dd);
-                this.drops.borrow_mut().retain(|x| x != &dd);
+                this.expander.remove(&row);
+                this.rows.borrow_mut().retain(|r| r != &row);
+                this.renumber();
                 this.save();
             });
             return;
         }
         if !is_none && idx == last {
-            self.add_drop(0);
+            self.add_row(0);
         }
         self.save();
     }
 
+    fn renumber(&self) {
+        for (i, r) in self.rows.borrow().iter().enumerate() {
+            r.set_title(&format!("Key {}", i + 1));
+        }
+    }
+
     fn keys(&self) -> Vec<String> {
-        self.drops
+        self.rows
             .borrow()
             .iter()
-            .filter_map(|d| {
-                let i = d.selected() as usize;
+            .filter_map(|r| {
+                let i = r.selected() as usize;
                 (i != 0).then(|| self.names[i].clone())
             })
             .collect()
     }
 
+    fn update_subtitle(&self) {
+        let keys = self.keys();
+        self.expander.set_subtitle(&if keys.is_empty() {
+            "None".to_string()
+        } else {
+            keys.join(" + ")
+        });
+    }
+
     fn save(&self) {
+        self.update_subtitle();
         if let Some(app) = self.app.upgrade() {
             app.set_binding(&self.group, &self.name, self.keys());
         }
     }
 }
-
