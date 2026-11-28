@@ -303,7 +303,8 @@
                       </object>
                     </child>
 
-                    <!-- PAGE 5: Sticks -->
+
+                                        <!-- PAGE 5: Sticks -->
                     <child>
                       <object class="AdwViewStackPage">
                         <property name="name">sticks</property>
@@ -311,16 +312,264 @@
                         <property name="title" translatable="yes">Sticks</property>
                         <property name="child">
                           <object class="AdwPreferencesPage">
+
+                            <!-- Left Stick -->
                             <child>
-                              <object class="AdwPreferencesGroup" id="stick_group">
-                                <property name="title" translatable="yes">Sticks</property>
-                                <property name="description" translatable="yes">Coming soon</property>
+                              <object class="AdwPreferencesGroup">
+                                <property name="title" translatable="yes">Left Stick</property>
+                                <child>
+                                  <object class="AdwSpinRow" id="left_stick_deadzone">
+                                    <property name="title" translatable="yes">Deadzone</property>
+                                    <property name="digits">2</property>
+                                    <property name="adjustment">
+                                      <object class="GtkAdjustment">
+                                        <property name="lower">0.0</property>
+                                        <property name="upper">1.0</property>
+                                        <property name="step-increment">0.05</property>
+                                      </object>
+                                    </property>
+                                  </object>
+                                </child>
+                                <child>
+                                  <object class="AdwSpinRow" id="left_stick_speed">
+                                    <property name="title" translatable="yes">Speed</property>
+                                    <property name="digits">1</property>
+                                    <property name="adjustment">
+                                      <object class="GtkAdjustment">
+                                        <property name="lower">1.0</property>
+                                        <property name="upper">5000.0</property>
+                                        <property name="step-increment">10.0</property>
+                                      </object>
+                                    </property>
+                                  </object>
+                                </child>
+                                <child>
+                                  <object class="AdwSpinRow" id="left_stick_threshold">
+                                    <property name="title" translatable="yes">Threshold</property>
+                                    <property name="digits">2</property>
+                                    <property name="adjustment">
+                                      <object class="GtkAdjustment">
+                                        <property name="lower">0.0</property>
+                                        <property name="upper">1.0</property>
+                                        <property name="step-increment">0.05</property>
+                                      </object>
+                                    </property>
+                                  </object>
+                                </child>
+
+                                <!-- Left X Axis -->
+                                <child>
+                                  <object class="AdwExpanderRow">
+                                    <property name="title" translatable="yes">X Axis</property>
+                                    <child>
+                                      <object class="AdwSwitchRow" id="left_x_analog">
+                                        <property name="title" translatable="yes">Analog Input</property>
+                                        <property name="subtitle" translatable="yes">Use for mouse movement or scrolling</property>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="AdwActionRow">
+                                        <property name="title" translatable="yes">Analog Binding</property>
+                                        <property name="visible" bind-source="left_x_analog" bind-property="active" bind-flags="sync-create"/>
+                                        <child type="suffix">
+                                          <object class="AdwWrapBox" id="wrap_left_x_analog"><property name="valign">center</property></object>
+                                        </child>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="AdwActionRow">
+                                        <property name="title" translatable="yes">Negative</property>
+                                        <property name="visible" bind-source="left_x_analog" bind-property="active" bind-flags="sync-create|invert-boolean"/>
+                                        <child type="suffix">
+                                          <object class="AdwWrapBox" id="wrap_left_x_neg"><property name="valign">center</property></object>
+                                        </child>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="AdwActionRow">
+                                        <property name="title" translatable="yes">Positive</property>
+                                        <property name="visible" bind-source="left_x_analog" bind-property="active" bind-flags="sync-create|invert-boolean"/>
+                                        <child type="suffix">
+                                          <object class="AdwWrapBox" id="wrap_left_x_pos"><property name="valign">center</property></object>
+                                        </child>
+                                      </object>
+                                    </child>
+                                  </object>
+                                </child>
+
+                                <!-- Left Y Axis -->
+                                <child>
+                                  <object class="AdwExpanderRow">
+                                    <property name="title" translatable="yes">Y Axis</property>
+                                    <child>
+                                      <object class="AdwSwitchRow" id="left_y_analog">
+                                        <property name="title" translatable="yes">Analog Input</property>
+                                        <property name="subtitle" translatable="yes">Use for mouse movement or scrolling</property>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="AdwActionRow">
+                                        <property name="title" translatable="yes">Analog Binding</property>
+                                        <property name="visible" bind-source="left_y_analog" bind-property="active" bind-flags="sync-create"/>
+                                        <child type="suffix">
+                                          <object class="AdwWrapBox" id="wrap_left_y_analog"><property name="valign">center</property></object>
+                                        </child>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="AdwActionRow">
+                                        <property name="title" translatable="yes">Negative</property>
+                                        <property name="visible" bind-source="left_y_analog" bind-property="active" bind-flags="sync-create|invert-boolean"/>
+                                        <child type="suffix">
+                                          <object class="AdwWrapBox" id="wrap_left_y_neg"><property name="valign">center</property></object>
+                                        </child>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="AdwActionRow">
+                                        <property name="title" translatable="yes">Positive</property>
+                                        <property name="visible" bind-source="left_y_analog" bind-property="active" bind-flags="sync-create|invert-boolean"/>
+                                        <child type="suffix">
+                                          <object class="AdwWrapBox" id="wrap_left_y_pos"><property name="valign">center</property></object>
+                                        </child>
+                                      </object>
+                                    </child>
+                                  </object>
+                                </child>
                               </object>
                             </child>
+
+                            <!-- Right Stick -->
+                            <child>
+                              <object class="AdwPreferencesGroup">
+                                <property name="title" translatable="yes">Right Stick</property>
+                                <child>
+                                  <object class="AdwSpinRow" id="right_stick_deadzone">
+                                    <property name="title" translatable="yes">Deadzone</property>
+                                    <property name="digits">2</property>
+                                    <property name="adjustment">
+                                      <object class="GtkAdjustment">
+                                        <property name="lower">0.0</property>
+                                        <property name="upper">1.0</property>
+                                        <property name="step-increment">0.05</property>
+                                      </object>
+                                    </property>
+                                  </object>
+                                </child>
+                                <child>
+                                  <object class="AdwSpinRow" id="right_stick_speed">
+                                    <property name="title" translatable="yes">Speed</property>
+                                    <property name="digits">1</property>
+                                    <property name="adjustment">
+                                      <object class="GtkAdjustment">
+                                        <property name="lower">1.0</property>
+                                        <property name="upper">5000.0</property>
+                                        <property name="step-increment">10.0</property>
+                                      </object>
+                                    </property>
+                                  </object>
+                                </child>
+                                <child>
+                                  <object class="AdwSpinRow" id="right_stick_threshold">
+                                    <property name="title" translatable="yes">Threshold</property>
+                                    <property name="digits">2</property>
+                                    <property name="adjustment">
+                                      <object class="GtkAdjustment">
+                                        <property name="lower">0.0</property>
+                                        <property name="upper">1.0</property>
+                                        <property name="step-increment">0.05</property>
+                                      </object>
+                                    </property>
+                                  </object>
+                                </child>
+
+                                <!-- Right X Axis -->
+                                <child>
+                                  <object class="AdwExpanderRow">
+                                    <property name="title" translatable="yes">X Axis</property>
+                                    <child>
+                                      <object class="AdwSwitchRow" id="right_x_analog">
+                                        <property name="title" translatable="yes">Analog Input</property>
+                                        <property name="subtitle" translatable="yes">Use for mouse movement or scrolling</property>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="AdwActionRow">
+                                        <property name="title" translatable="yes">Analog Binding</property>
+                                        <property name="visible" bind-source="right_x_analog" bind-property="active" bind-flags="sync-create"/>
+                                        <child type="suffix">
+                                          <object class="AdwWrapBox" id="wrap_right_x_analog"><property name="valign">center</property></object>
+                                        </child>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="AdwActionRow">
+                                        <property name="title" translatable="yes">Negative</property>
+                                        <property name="visible" bind-source="right_x_analog" bind-property="active" bind-flags="sync-create|invert-boolean"/>
+                                        <child type="suffix">
+                                          <object class="AdwWrapBox" id="wrap_right_x_neg"><property name="valign">center</property></object>
+                                        </child>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="AdwActionRow">
+                                        <property name="title" translatable="yes">Positive</property>
+                                        <property name="visible" bind-source="right_x_analog" bind-property="active" bind-flags="sync-create|invert-boolean"/>
+                                        <child type="suffix">
+                                          <object class="AdwWrapBox" id="wrap_right_x_pos"><property name="valign">center</property></object>
+                                        </child>
+                                      </object>
+                                    </child>
+                                  </object>
+                                </child>
+
+                                <!-- Right Y Axis -->
+                                <child>
+                                  <object class="AdwExpanderRow">
+                                    <property name="title" translatable="yes">Y Axis</property>
+                                    <child>
+                                      <object class="AdwSwitchRow" id="right_y_analog">
+                                        <property name="title" translatable="yes">Analog Input</property>
+                                        <property name="subtitle" translatable="yes">Use for mouse movement or scrolling</property>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="AdwActionRow">
+                                        <property name="title" translatable="yes">Analog Binding</property>
+                                        <property name="visible" bind-source="right_y_analog" bind-property="active" bind-flags="sync-create"/>
+                                        <child type="suffix">
+                                          <object class="AdwWrapBox" id="wrap_right_y_analog"><property name="valign">center</property></object>
+                                        </child>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="AdwActionRow">
+                                        <property name="title" translatable="yes">Negative</property>
+                                        <property name="visible" bind-source="right_y_analog" bind-property="active" bind-flags="sync-create|invert-boolean"/>
+                                        <child type="suffix">
+                                          <object class="AdwWrapBox" id="wrap_right_y_neg"><property name="valign">center</property></object>
+                                        </child>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="AdwActionRow">
+                                        <property name="title" translatable="yes">Positive</property>
+                                        <property name="visible" bind-source="right_y_analog" bind-property="active" bind-flags="sync-create|invert-boolean"/>
+                                        <child type="suffix">
+                                          <object class="AdwWrapBox" id="wrap_right_y_pos"><property name="valign">center</property></object>
+                                        </child>
+                                      </object>
+                                    </child>
+                                  </object>
+                                </child>
+                              </object>
+                            </child>
+
                           </object>
                         </property>
                       </object>
                     </child>
+
 
                   </object>
                 </property>
