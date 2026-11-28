@@ -373,7 +373,7 @@ impl Mapper {
         let pressed = value > 0.5;
         let was_pressed = self.down.insert(button, pressed).unwrap_or(false);
         if pressed == was_pressed {
-            return; // no change
+            return;
         }
         if list.iter().any(|a| matches!(a, Action::Sprint)) {
             self.sprint = pressed;

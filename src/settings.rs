@@ -99,8 +99,8 @@ pub struct StickConfig {
     pub deadzone: f32,
     pub speed: f32,
     pub threshold: f32,
-    pub once_x: bool,
-    pub once_y: bool,
+    pub analog_x: bool,
+    pub analog_y: bool,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub x: Option<AxisBinding>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -113,8 +113,8 @@ impl Default for StickConfig {
             deadzone: 0.15,
             speed: 4.0,
             threshold: 0.5,
-            once_x: false,
-            once_y: false,
+            analog_x: false,
+            analog_y: false,
             x: None,
             y: None,
         }

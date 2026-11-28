@@ -36,12 +36,17 @@ right = ["KEY_PLAYPAUSE"]
 [sticks.left]
 deadzone = 0.1
 speed = 900.0
+threshold = 0.5
+analog_x=true
 x = ["REL_X"]
+analog_y=true
 y = ["REL_Y"]
 
 [sticks.right]
-x = [["KEY_VOLUMEDOWN"], ["KEY_VOLUMEUP"]]
-y = ["REL_WHEEL"]
 deadzone = 0.15
 speed = 16.0
 threshold = 0.5
+analog_x=false
+x = [["KEY_VOLUMEDOWN"], ["KEY_VOLUMEUP"]]
+analog_y=true
+y = ["REL_WHEEL"]
