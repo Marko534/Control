@@ -20,7 +20,6 @@ pub struct Settings {
 #[derive(Serialize, Deserialize, Clone)]
 #[serde(default)]
 pub struct General {
-    pub repeat_ms: u64,
     pub sprint: f32,
     pub disable: Vec<String>,
     pub autostart: bool,
@@ -29,7 +28,6 @@ pub struct General {
 impl Default for General {
     fn default() -> Self {
         Self {
-            repeat_ms: 60,
             sprint: 2.0,
             disable: Vec::new(),
             autostart: false,
