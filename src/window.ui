@@ -76,22 +76,63 @@
                         <property name="title" translatable="yes">Settings</property>
                         <property name="child">
                           <object class="AdwPreferencesPage">
+                            
+                            <!-- General Group -->
                             <child>
                               <object class="AdwPreferencesGroup" id="settings_group">
-                                <property name="title" translatable="yes">Settings</property>
+                                <property name="title" translatable="yes">General</property>
                                 <child>
                                   <object class="AdwSwitchRow" id="autostart_row">
                                     <property name="title" translatable="yes">Start at login</property>
                                     <property name="subtitle" translatable="yes">Run in the background when you log in</property>
                                   </object>
                                 </child>
+                                <child>
+                                  <object class="AdwSpinRow" id="sprint_row">
+                                    <property name="title" translatable="yes">Sprint Multiplier</property>
+                                    <property name="digits">1</property>
+                                    <property name="adjustment">
+                                      <object class="GtkAdjustment">
+                                        <property name="lower">1.0</property>
+                                        <property name="upper">10.0</property>
+                                        <property name="step-increment">0.1</property>
+                                      </object>
+                                    </property>
+                                  </object>
+                                </child>
                               </object>
                             </child>
+
+                            
+                                                        <!-- Disable Combo Group -->
+                            <child>
+                              <object class="AdwPreferencesGroup" id="disable_group">
+                                <property name="title" translatable="yes">Disable Combo</property>
+                                <property name="description" translatable="yes">Select the buttons that must be held together to toggle the controller.</property>
+                                <child>
+                                  <object class="AdwSwitchRow" id="disable_select">
+                                    <property name="title" translatable="yes">Select</property>
+                                  </object>
+                                </child>
+                                <child>
+                                  <object class="AdwSwitchRow" id="disable_start">
+                                    <property name="title" translatable="yes">Start</property>
+                                  </object>
+                                </child>
+                                <child>
+                                  <object class="AdwSwitchRow" id="disable_mode">
+                                    <property name="title" translatable="yes">Mode</property>
+                                  </object>
+                                </child>
+                              </object>
+                            </child>
+                            
+
                           </object>
                         </property>
                       </object>
                     </child>
-
+                    
                     <!-- PAGE 2: Buttons -->
                     <child>
                       <object class="AdwViewStackPage">

@@ -78,6 +78,15 @@ mod imp {
         pub autostart_row: TemplateChild<adw::SwitchRow>,
 
         #[template_child]
+        pub sprint_row: TemplateChild<adw::SpinRow>,
+        #[template_child]
+        pub disable_select: TemplateChild<adw::SwitchRow>,
+        #[template_child]
+        pub disable_start: TemplateChild<adw::SwitchRow>,
+        #[template_child]
+        pub disable_mode: TemplateChild<adw::SwitchRow>,
+
+        #[template_child]
         pub left_stick_deadzone: TemplateChild<adw::SpinRow>,
         #[template_child]
         pub left_stick_speed: TemplateChild<adw::SpinRow>,
@@ -262,6 +271,43 @@ impl ControlWindow {
         // Thumbs
         add_row("thumbs", "LeftThumb", &imp.left_thumb);
         add_row("thumbs", "RightThumb", &imp.right_thumb);
+
+        // --- Settings: Sprint ---
+        let sprint_val = app.imp().settings.borrow().settings.sprint;
+        imp.sprint_row.set_value(sprint_val as f64);
+        let app_clone = app.clone();
+        imp.sprint_row.connect_value_notify(move |r| {
+            let val = r.value() as f32;
+            app_clone.modify_settings(|s| s.settings.sprint = val);
+        });
+
+        // --- Settings: Disable Combo ---
+        let disable_list = app.imp().settings.borrow().settings.disable.clone();
+
+        let mut setup_disable = |btn_name: &str, row: &adw::SwitchRow| {
+            // Set initial state
+            row.set_active(disable_list.contains(&btn_name.to_string()));
+
+            let name_clone = btn_name.to_string();
+            let app_clone = app.clone();
+            row.connect_active_notify(move |r| {
+                let is_active = r.is_active();
+                let name = name_clone.clone();
+                app_clone.modify_settings(|s| {
+                    if is_active {
+                        if !s.settings.disable.contains(&name) {
+                            s.settings.disable.push(name);
+                        }
+                    } else {
+                        s.settings.disable.retain(|x| x != &name);
+                    }
+                });
+            });
+        };
+
+        setup_disable("Select", &imp.disable_select);
+        setup_disable("Start", &imp.disable_start);
+        setup_disable("Mode", &imp.disable_mode);
 
         let (l_th, r_th) = {
             let s = app.imp().settings.borrow();
