@@ -113,6 +113,7 @@
                                 <child>
                                   <object class="AdwActionRow">
                                     <property name="title" translatable="yes">South</property>
+                                    <property name="icon-name">face-a-button-symbolic</property>
                                     <child type="suffix">
                                       <object class="AdwWrapBox" id="wrap_face_south"><property name="valign">center</property></object>
                                     </child>
@@ -121,6 +122,7 @@
                                 <child>
                                   <object class="AdwActionRow">
                                     <property name="title" translatable="yes">East</property>
+                                    <property name="icon-name">face-b-button-symbolic</property>
                                     <child type="suffix">
                                       <object class="AdwWrapBox" id="wrap_face_east"><property name="valign">center</property></object>
                                     </child>
@@ -129,6 +131,7 @@
                                 <child>
                                   <object class="AdwActionRow">
                                     <property name="title" translatable="yes">West</property>
+                                    <property name="icon-name">face-x-button-symbolic</property>
                                     <child type="suffix">
                                       <object class="AdwWrapBox" id="wrap_face_west"><property name="valign">center</property></object>
                                     </child>
@@ -137,6 +140,7 @@
                                 <child>
                                   <object class="AdwActionRow">
                                     <property name="title" translatable="yes">North</property>
+                                    <property name="icon-name">face-y-button-symbolic</property>
                                     <child type="suffix">
                                       <object class="AdwWrapBox" id="wrap_face_north"><property name="valign">center</property></object>
                                     </child>
@@ -152,6 +156,7 @@
                                 <child>
                                   <object class="AdwActionRow">
                                     <property name="title" translatable="yes">Left</property>
+                                    <property name="icon-name">bumper-left-symbolic</property>
                                     <child type="suffix">
                                       <object class="AdwWrapBox" id="wrap_bumper_left"><property name="valign">center</property></object>
                                     </child>
@@ -160,6 +165,7 @@
                                 <child>
                                   <object class="AdwActionRow">
                                     <property name="title" translatable="yes">Right</property>
+                                    <property name="icon-name">bumper-right-symbolic</property>
                                     <child type="suffix">
                                       <object class="AdwWrapBox" id="wrap_bumper_right"><property name="valign">center</property></object>
                                     </child>
@@ -175,6 +181,7 @@
                                 <child>
                                   <object class="AdwActionRow">
                                     <property name="title" translatable="yes">Select</property>
+                                    <property name="icon-name">menu-select-symbolic</property>
                                     <child type="suffix">
                                       <object class="AdwWrapBox" id="wrap_menu_select"><property name="valign">center</property></object>
                                     </child>
@@ -183,6 +190,7 @@
                                 <child>
                                   <object class="AdwActionRow">
                                     <property name="title" translatable="yes">Start</property>
+                                    <property name="icon-name">menu-start-symbolic</property>
                                     <child type="suffix">
                                       <object class="AdwWrapBox" id="wrap_menu_start"><property name="valign">center</property></object>
                                     </child>
@@ -191,6 +199,7 @@
                                 <child>
                                   <object class="AdwActionRow">
                                     <property name="title" translatable="yes">Mode</property>
+                                    <property name="icon-name">menu-mode-symbolic</property>
                                     <child type="suffix">
                                       <object class="AdwWrapBox" id="wrap_menu_mode"><property name="valign">center</property></object>
                                     </child>
@@ -218,6 +227,7 @@
                                 <child>
                                   <object class="AdwActionRow">
                                     <property name="title" translatable="yes">Up</property>
+                                    <property name="icon-name">dpad-up-symbolic</property>
                                     <child type="suffix">
                                       <object class="AdwWrapBox" id="wrap_dpad_up"><property name="valign">center</property></object>
                                     </child>
@@ -226,6 +236,7 @@
                                 <child>
                                   <object class="AdwActionRow">
                                     <property name="title" translatable="yes">Down</property>
+                                    <property name="icon-name">dpad-down-symbolic</property>
                                     <child type="suffix">
                                       <object class="AdwWrapBox" id="wrap_dpad_down"><property name="valign">center</property></object>
                                     </child>
@@ -234,6 +245,7 @@
                                 <child>
                                   <object class="AdwActionRow">
                                     <property name="title" translatable="yes">Left</property>
+                                    <property name="icon-name">dpad-left-symbolic</property>
                                     <child type="suffix">
                                       <object class="AdwWrapBox" id="wrap_dpad_left"><property name="valign">center</property></object>
                                     </child>
@@ -242,6 +254,7 @@
                                 <child>
                                   <object class="AdwActionRow">
                                     <property name="title" translatable="yes">Right</property>
+                                    <property name="icon-name">dpad-right-symbolic</property>
                                     <child type="suffix">
                                       <object class="AdwWrapBox" id="wrap_dpad_right"><property name="valign">center</property></object>
                                     </child>
@@ -268,6 +281,7 @@
                                 <child>
                                   <object class="AdwActionRow">
                                     <property name="title" translatable="yes">Left</property>
+                                    <property name="icon-name">trigger-left-symbolic</property>
                                     <child type="suffix">
                                       <object class="AdwWrapBox" id="wrap_trigger_left"><property name="valign">center</property></object>
                                     </child>
@@ -276,6 +290,7 @@
                                 <child>
                                   <object class="AdwActionRow">
                                     <property name="title" translatable="yes">Right</property>
+                                    <property name="icon-name">trigger-right-symbolic</property>
                                     <child type="suffix">
                                       <object class="AdwWrapBox" id="wrap_trigger_right"><property name="valign">center</property></object>
                                     </child>

@@ -4,49 +4,409 @@
   <requires lib="Adw" version="1.0"/>
   <template class="ControlWindow" parent="AdwApplicationWindow">
     <property name="title" translatable="yes">Control</property>
-    <property name="default-width">800</property>
-    <property name="default-height">600</property>
+    <property name="default-width">900</property>
+    <property name="default-height">650</property>
     <property name="content">
-      <object class="AdwToolbarView">
-        <child type="top">
-          <object class="AdwHeaderBar">
-            <child type="end">
-              <object class="GtkMenuButton">
-                <property name="primary">True</property>
-                <property name="icon-name">open-menu-symbolic</property>
-                <property name="tooltip-text" translatable="yes">Main Menu</property>
-                <property name="menu-model">primary_menu</property>
+      <object class="AdwNavigationSplitView">
+        <property name="min-sidebar-width">220</property>
+
+        <property name="sidebar">
+          <object class="AdwNavigationPage">
+            <property name="title" translatable="yes">Control</property>
+            <property name="child">
+              <object class="AdwToolbarView">
+                <child type="top">
+                  <object class="AdwHeaderBar">
+                    <child type="end">
+                      <object class="GtkMenuButton">
+                        <property name="primary">True</property>
+                        <property name="icon-name">open-menu-symbolic</property>
+                        <property name="tooltip-text" translatable="yes">Main Menu</property>
+                        <property name="menu-model">primary_menu</property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+                <property name="content">
+                  <!-- Wrapper Box for the sidebar -->
+                  <object class="GtkBox">
+                    <property name="orientation">vertical</property>
+
+                    <!-- The actual page switcher -->
+                    <child>
+                      <object class="AdwViewSwitcherSidebar">
+                        <property name="stack">stack</property>
+                        <property name="vexpand">True</property>
+                      </object>
+                    </child>
+
+                    <!-- The Button at the bottom -->
+                    <child>
+                      <object class="GtkToggleButton" id="enable_toggle">
+                        <property name="margin-top">16</property>
+                        <property name="margin-bottom">16</property>
+                        <property name="margin-start">16</property>
+                        <property name="margin-end">16</property>
+                        <child>
+                          <object class="AdwButtonContent" id="enable_content">
+                            <property name="label" translatable="yes">Waiting...</property>
+                            <property name="icon-name">menu-disabled-symbolic</property>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                  </object>
+                </property>
               </object>
-            </child>
+            </property>
           </object>
-        </child>
+        </property>
+
         <property name="content">
-          <object class="AdwPreferencesPage">
-            <child>
-              <object class="AdwPreferencesGroup" id="face_group">
-                <property name="title" translatable="yes">Face buttons</property>
+          <object class="AdwNavigationPage">
+            <property name="title" translatable="yes">Bindings</property>
+            <property name="child">
+              <object class="AdwToolbarView">
+                <child type="top">
+                  <object class="AdwHeaderBar"/>
+                </child>
+                <property name="content">
+                  <object class="AdwViewStack" id="stack">
+
+                    <!-- PAGE 1: Settings -->
+                    <child>
+                      <object class="AdwViewStackPage">
+                        <property name="name">settings</property>
+                        <property name="icon-name">preferences-system-symbolic</property>
+                        <property name="title" translatable="yes">Settings</property>
+                        <property name="child">
+                          <object class="AdwPreferencesPage">
+                            <child>
+                              <object class="AdwPreferencesGroup" id="settings_group">
+                                <property name="title" translatable="yes">Settings</property>
+                                <child>
+                                  <object class="AdwSwitchRow" id="autostart_row">
+                                    <property name="title" translatable="yes">Start at login</property>
+                                    <property name="subtitle" translatable="yes">Run in the background when you log in</property>
+                                  </object>
+                                </child>
+                              </object>
+                            </child>
+                          </object>
+                        </property>
+                      </object>
+                    </child>
+
+                    <!-- PAGE 2: Buttons -->
+                    <child>
+                      <object class="AdwViewStackPage">
+                        <property name="name">buttons</property>
+                        <property name="icon-name">menu-buttons-symbolic</property>
+                        <property name="title" translatable="yes">Buttons</property>
+                        <property name="child">
+                          <object class="AdwPreferencesPage">
+
+                            <!-- Face buttons -->
+                            <child>
+                              <object class="AdwPreferencesGroup" id="face_group">
+                                <property name="title" translatable="yes">Face buttons</property>
+                                <child>
+                                  <object class="AdwActionRow">
+                                    <property name="title" translatable="yes">South</property>
+                                    <child type="prefix">
+                                      <object class="GtkImage">
+                                        <property name="icon-name">face-a-button-symbolic</property>
+                                        <property name="pixel-size">24</property>
+                                      </object>
+                                    </child>
+                                    <child type="suffix">
+                                      <object class="AdwWrapBox" id="wrap_face_south"><property name="valign">center</property></object>
+                                    </child>
+                                  </object>
+                                </child>
+                                <child>
+                                  <object class="AdwActionRow">
+                                    <property name="title" translatable="yes">East</property>
+                                    <child type="prefix">
+                                      <object class="GtkImage">
+                                        <property name="icon-name">face-b-button-symbolic</property>
+                                        <property name="pixel-size">24</property>
+                                      </object>
+                                    </child>
+                                    <child type="suffix">
+                                      <object class="AdwWrapBox" id="wrap_face_east"><property name="valign">center</property></object>
+                                    </child>
+                                  </object>
+                                </child>
+                                <child>
+                                  <object class="AdwActionRow">
+                                    <property name="title" translatable="yes">West</property>
+                                    <child type="prefix">
+                                      <object class="GtkImage">
+                                        <property name="icon-name">face-x-button-symbolic</property>
+                                        <property name="pixel-size">24</property>
+                                      </object>
+                                    </child>
+                                    <child type="suffix">
+                                      <object class="AdwWrapBox" id="wrap_face_west"><property name="valign">center</property></object>
+                                    </child>
+                                  </object>
+                                </child>
+                                <child>
+                                  <object class="AdwActionRow">
+                                    <property name="title" translatable="yes">North</property>
+                                    <child type="prefix">
+                                      <object class="GtkImage">
+                                        <property name="icon-name">face-y-button-symbolic</property>
+                                        <property name="pixel-size">24</property>
+                                      </object>
+                                    </child>
+                                    <child type="suffix">
+                                      <object class="AdwWrapBox" id="wrap_face_north"><property name="valign">center</property></object>
+                                    </child>
+                                  </object>
+                                </child>
+                              </object>
+                            </child>
+
+                            <!-- Bumpers -->
+                            <child>
+                              <object class="AdwPreferencesGroup" id="bumper_group">
+                                <property name="title" translatable="yes">Bumpers</property>
+                                <child>
+                                  <object class="AdwActionRow">
+                                    <property name="title" translatable="yes">Left</property>
+                                    <child type="prefix">
+                                      <object class="GtkImage">
+                                        <property name="icon-name">bumper-left-symbolic</property>
+                                        <property name="pixel-size">24</property>
+                                      </object>
+                                    </child>
+                                    <child type="suffix">
+                                      <object class="AdwWrapBox" id="wrap_bumper_left"><property name="valign">center</property></object>
+                                    </child>
+                                  </object>
+                                </child>
+                                <child>
+                                  <object class="AdwActionRow">
+                                    <property name="title" translatable="yes">Right</property>
+                                    <child type="prefix">
+                                      <object class="GtkImage">
+                                        <property name="icon-name">bumper-right-symbolic</property>
+                                        <property name="pixel-size">24</property>
+                                      </object>
+                                    </child>
+                                    <child type="suffix">
+                                      <object class="AdwWrapBox" id="wrap_bumper_right"><property name="valign">center</property></object>
+                                    </child>
+                                  </object>
+                                </child>
+                              </object>
+                            </child>
+
+                            <!-- Menu buttons -->
+                            <child>
+                              <object class="AdwPreferencesGroup" id="menu_group">
+                                <property name="title" translatable="yes">Menu buttons</property>
+                                <child>
+                                  <object class="AdwActionRow">
+                                    <property name="title" translatable="yes">Select</property>
+                                    <child type="prefix">
+                                      <object class="GtkImage">
+                                        <property name="icon-name">menu-select-symbolic</property>
+                                        <property name="pixel-size">24</property>
+                                      </object>
+                                    </child>
+                                    <child type="suffix">
+                                      <object class="AdwWrapBox" id="wrap_menu_select"><property name="valign">center</property></object>
+                                    </child>
+                                  </object>
+                                </child>
+                                <child>
+                                  <object class="AdwActionRow">
+                                    <property name="title" translatable="yes">Start</property>
+                                    <child type="prefix">
+                                      <object class="GtkImage">
+                                        <property name="icon-name">menu-start-symbolic</property>
+                                        <property name="pixel-size">24</property>
+                                      </object>
+                                    </child>
+                                    <child type="suffix">
+                                      <object class="AdwWrapBox" id="wrap_menu_start"><property name="valign">center</property></object>
+                                    </child>
+                                  </object>
+                                </child>
+                                <child>
+                                  <object class="AdwActionRow">
+                                    <property name="title" translatable="yes">Mode</property>
+                                    <child type="prefix">
+                                      <object class="GtkImage">
+                                        <property name="icon-name">menu-mode-symbolic</property>
+                                        <property name="pixel-size">24</property>
+                                      </object>
+                                    </child>
+                                    <child type="suffix">
+                                      <object class="AdwWrapBox" id="wrap_menu_mode"><property name="valign">center</property></object>
+                                    </child>
+                                  </object>
+                                </child>
+                              </object>
+                            </child>
+
+                          </object>
+                        </property>
+                      </object>
+                    </child>
+
+                    <!-- PAGE 3: D-pad -->
+                    <child>
+                      <object class="AdwViewStackPage">
+                        <property name="name">dpad</property>
+                        <property name="icon-name">menu-dpad-symbolic</property>
+                        <property name="title" translatable="yes">Dpad</property>
+                        <property name="child">
+                          <object class="AdwPreferencesPage">
+                            <child>
+                              <object class="AdwPreferencesGroup" id="dpad_group">
+                                <property name="title" translatable="yes">Dpad</property>
+                                <child>
+                                  <object class="AdwActionRow">
+                                    <property name="title" translatable="yes">Up</property>
+                                    <child type="prefix">
+                                      <object class="GtkImage">
+                                        <property name="icon-name">dpad-up-symbolic</property>
+                                        <property name="pixel-size">24</property>
+                                      </object>
+                                    </child>
+                                    <child type="suffix">
+                                      <object class="AdwWrapBox" id="wrap_dpad_up"><property name="valign">center</property></object>
+                                    </child>
+                                  </object>
+                                </child>
+                                <child>
+                                  <object class="AdwActionRow">
+                                    <property name="title" translatable="yes">Down</property>
+                                    <child type="prefix">
+                                      <object class="GtkImage">
+                                        <property name="icon-name">dpad-down-symbolic</property>
+                                        <property name="pixel-size">24</property>
+                                      </object>
+                                    </child>
+                                    <child type="suffix">
+                                      <object class="AdwWrapBox" id="wrap_dpad_down"><property name="valign">center</property></object>
+                                    </child>
+                                  </object>
+                                </child>
+                                <child>
+                                  <object class="AdwActionRow">
+                                    <property name="title" translatable="yes">Left</property>
+                                    <child type="prefix">
+                                      <object class="GtkImage">
+                                        <property name="icon-name">dpad-left-symbolic</property>
+                                        <property name="pixel-size">24</property>
+                                      </object>
+                                    </child>
+                                    <child type="suffix">
+                                      <object class="AdwWrapBox" id="wrap_dpad_left"><property name="valign">center</property></object>
+                                    </child>
+                                  </object>
+                                </child>
+                                <child>
+                                  <object class="AdwActionRow">
+                                    <property name="title" translatable="yes">Right</property>
+                                    <child type="prefix">
+                                      <object class="GtkImage">
+                                        <property name="icon-name">dpad-right-symbolic</property>
+                                        <property name="pixel-size">24</property>
+                                      </object>
+                                    </child>
+                                    <child type="suffix">
+                                      <object class="AdwWrapBox" id="wrap_dpad_right"><property name="valign">center</property></object>
+                                    </child>
+                                  </object>
+                                </child>
+                              </object>
+                            </child>
+                          </object>
+                        </property>
+                      </object>
+                    </child>
+
+                    <!-- PAGE 4: Triggers -->
+                    <child>
+                      <object class="AdwViewStackPage">
+                        <property name="name">triggers</property>
+                        <property name="icon-name">menu-triggers-symbolic</property>
+                        <property name="title" translatable="yes">Triggers</property>
+                        <property name="child">
+                          <object class="AdwPreferencesPage">
+                            <child>
+                              <object class="AdwPreferencesGroup" id="trigger_group">
+                                <property name="title" translatable="yes">Triggers</property>
+                                <child>
+                                  <object class="AdwActionRow">
+                                    <property name="title" translatable="yes">Left</property>
+                                    <child type="prefix">
+                                      <object class="GtkImage">
+                                        <property name="icon-name">trigger-left-symbolic</property>
+                                        <property name="pixel-size">24</property>
+                                      </object>
+                                    </child>
+                                    <child type="suffix">
+                                      <object class="AdwWrapBox" id="wrap_trigger_left"><property name="valign">center</property></object>
+                                    </child>
+                                  </object>
+                                </child>
+                                <child>
+                                  <object class="AdwActionRow">
+                                    <property name="title" translatable="yes">Right</property>
+                                    <child type="prefix">
+                                      <object class="GtkImage">
+                                        <property name="icon-name">trigger-right-symbolic</property>
+                                        <property name="pixel-size">24</property>
+                                      </object>
+                                    </child>
+                                    <child type="suffix">
+                                      <object class="AdwWrapBox" id="wrap_trigger_right"><property name="valign">center</property></object>
+                                    </child>
+                                  </object>
+                                </child>
+                              </object>
+                            </child>
+                          </object>
+                        </property>
+                      </object>
+                    </child>
+
+                    <!-- PAGE 5: Sticks -->
+                    <child>
+                      <object class="AdwViewStackPage">
+                        <property name="name">sticks</property>
+                        <property name="icon-name">menu-sticks-symbolic</property>
+                        <property name="title" translatable="yes">Sticks</property>
+                        <property name="child">
+                          <object class="AdwPreferencesPage">
+                            <child>
+                              <object class="AdwPreferencesGroup" id="stick_group">
+                                <property name="title" translatable="yes">Sticks</property>
+                                <property name="description" translatable="yes">Coming soon</property>
+                              </object>
+                            </child>
+                          </object>
+                        </property>
+                      </object>
+                    </child>
+
+                  </object>
+                </property>
               </object>
-            </child>
-            <child>
-              <object class="AdwPreferencesGroup" id="dpad_group">
-                <property name="title" translatable="yes">D-pad</property>
-              </object>
-            </child>
-            <child>
-              <object class="AdwPreferencesGroup" id="triggers_group">
-                <property name="title" translatable="yes">Triggers</property>
-              </object>
-            </child>
-            <child>
-              <object class="AdwPreferencesGroup" id="menu_group">
-                <property name="title" translatable="yes">Menu buttons</property>
-              </object>
-            </child>
+            </property>
           </object>
         </property>
       </object>
     </property>
   </template>
+
   <menu id="primary_menu">
     <section>
       <item>

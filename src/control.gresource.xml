@@ -14,6 +14,34 @@
     <file preprocess="xml-stripblanks">icons/scalable/actions/menu-disabled-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/menu-disconnect-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/menu-enabled-symbolic.svg</file>
+
+    <!-- Face buttons -->
+    <file preprocess="xml-stripblanks">icons/scalable/actions/face-a-button-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/face-b-button-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/face-x-button-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/face-y-button-symbolic.svg</file>
+
+    <!-- Bumper buttons -->
+    <file preprocess="xml-stripblanks">icons/scalable/actions/menu-mode-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/menu-select-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/menu-start-symbolic.svg</file>
+
+    <!-- Bumper buttons -->
+    <file preprocess="xml-stripblanks">icons/scalable/actions/bumper-left-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/bumper-right-symbolic.svg</file>
+
+
+    <!-- Dpad buttons -->
+    <file preprocess="xml-stripblanks">icons/scalable/actions/dpad-up-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/dpad-down-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/dpad-left-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/dpad-right-symbolic.svg</file>
+
+    <!-- Trigger buttons -->
+    <file preprocess="xml-stripblanks">icons/scalable/actions/trigger-left-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/trigger-right-symbolic.svg</file>
+
+
   </gresource>
 </gresources>
 <!-- /home/mare/Projects/cont/Control/src/icons/scalable/actions/menu/draft -->
