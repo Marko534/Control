@@ -1,31 +1,28 @@
 {
-    "id": "me.markoilioski.Control",
-    "runtime": "org.gnome.Platform",
-    "runtime-version": "51",
-    "sdk": "org.gnome.Sdk",
-    "sdk-extensions": [
+    "id" : "me.markoilioski.Control",
+    "runtime" : "org.gnome.Platform",
+    "runtime-version" : "51",
+    "sdk" : "org.gnome.Sdk",
+    "sdk-extensions" : [
         "org.freedesktop.Sdk.Extension.rust-stable"
     ],
-    "command": "control",
-    "finish-args": [
+    "command" : "control",
+    "finish-args" : [
         "--share=ipc",
         "--socket=fallback-x11",
         "--device=all",
         "--socket=wayland",
         "--talk-name=org.kde.StatusNotifierWatcher",
-	"--own-name=org.kde.*"
+        "--own-name=org.kde.*"
     ],
-    "build-options": {
-        "append-path": "/usr/lib/sdk/rust-stable/bin",
-        "build-args": [
+    "build-options" : {
+        "append-path" : "/usr/lib/sdk/rust-stable/bin",
+        "build-args" : [
             "--share=network"
         ],
-        "env": {
-            "RUST_BACKTRACE": "1",
-            "RUST_LOG": "control=debug"
-        }
+        "env" : {        }
     },
-    "cleanup": [
+    "cleanup" : [
         "/include",
         "/lib/pkgconfig",
         "/man",
@@ -36,16 +33,19 @@
         "*.la",
         "*.a"
     ],
-    "modules": [
+    "modules" : [
         {
-            "name": "control",
-            "builddir": true,
-            "buildsystem": "meson",
-            "sources": [
+            "name" : "control",
+            "builddir" : true,
+            "buildsystem" : "meson",
+            "sources" : [
                 {
-                    "type": "git",
-                    "url": "file:///home/mare/Projects/cont"
+                    "type" : "git",
+                    "url" : "file:///home/mare/Projects/cont"
                 }
+            ],
+            "config-opts" : [
+                "--libdir=lib"
             ]
         }
     ]
