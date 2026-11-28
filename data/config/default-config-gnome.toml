@@ -1,6 +1,6 @@
 [settings]
 sprint = 2.5
-disable = []
+disable = ["Select", "Start"]
 autostart = false
 
 [face]
@@ -9,15 +9,15 @@ east = ["KEY_ESC"]
 west = ["KEY_LEFTCTRL"]
 north = ["KEY_LEFTMETA"]
 
+[dpad]
+up = ["KEY_UP"]
+down = ["KEY_DOWN"]
+left = ["KEY_LEFT"]
+right = ["KEY_RIGHT"]
+
 [bumpers]
-left = [
-    "KEY_LEFTMETA",
-    "KEY_PAGEUP",
-]
-right = [
-    "KEY_LEFTMETA",
-    "KEY_PAGEDOWN",
-]
+left = ["KEY_LEFTMETA", "KEY_PAGEUP"]
+right = ["KEY_LEFTMETA", "KEY_PAGEDOWN"]
 
 [triggers]
 left = ["BTN_RIGHT"]
@@ -25,15 +25,9 @@ left_threshold = 0.5
 right = ["BTN_LEFT"]
 right_threshold = 0.5
 
-[dpad]
-up = ["KEY_UP"]
-down = ["KEY_DOWN"]
-left = ["KEY_LEFT"]
-right = ["KEY_RIGHT"]
-
 [menu]
 select = []
-start = ["TOGGLE"]
+start = []
 mode = []
 
 [thumbs]
@@ -41,22 +35,19 @@ left = ["SPRINT"]
 right = ["KEY_PLAYPAUSE"]
 
 [sticks.left]
-deadzone = 0.15
-speed = 1024.0
+deadzone = 0.1
+speed = 900.0
 threshold = 0.5
-analog_x = true
-analog_y = true
+analog_x=true
 x = ["REL_X"]
+analog_y=true
 y = ["REL_Y"]
 
 [sticks.right]
 deadzone = 0.15
 speed = 16.0
 threshold = 0.5
-analog_x = false
-analog_y = true
-x = [
-    ["KEY_VOLUMEDOWN"],
-    ["KEY_VOLUMEUP"],
-]
+analog_x=false
+x = [["KEY_VOLUMEDOWN"], ["KEY_VOLUMEUP"]]
+analog_y=true
 y = ["REL_WHEEL"]

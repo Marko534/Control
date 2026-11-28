@@ -175,11 +175,7 @@ glib::wrapper! {
 }
 
 fn key_names() -> Vec<String> {
-    let mut v = vec![
-        "None".to_string(),
-        "SPRINT".to_string(),
-        "TOGGLE".to_string(),
-    ];
+    let mut v = vec!["None".to_string(), "SPRINT".to_string()];
     for code in 1..=0x2ffu32 {
         if let Some(k) = evdev_rs::enums::int_to_ev_key(code) {
             v.push(format!("{k:?}"));
