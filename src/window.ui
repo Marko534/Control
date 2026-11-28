@@ -104,24 +104,15 @@
                             </child>
 
                             
-                                                        <!-- Disable Combo Group -->
+                            <!-- Disable Combo Group -->
                             <child>
                               <object class="AdwPreferencesGroup" id="disable_group">
                                 <property name="title" translatable="yes">Disable Combo</property>
                                 <property name="description" translatable="yes">Select the buttons that must be held together to toggle the controller.</property>
                                 <child>
-                                  <object class="AdwSwitchRow" id="disable_select">
-                                    <property name="title" translatable="yes">Select</property>
-                                  </object>
-                                </child>
-                                <child>
-                                  <object class="AdwSwitchRow" id="disable_start">
-                                    <property name="title" translatable="yes">Start</property>
-                                  </object>
-                                </child>
-                                <child>
-                                  <object class="AdwSwitchRow" id="disable_mode">
-                                    <property name="title" translatable="yes">Mode</property>
+                                  <object class="AdwExpanderRow" id="disable_combo">
+                                    <property name="title" translatable="yes">Combo Keys</property>
+                                    <property name="icon-name">menu-buttons-symbolic</property>
                                   </object>
                                 </child>
                               </object>

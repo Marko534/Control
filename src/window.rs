@@ -80,11 +80,7 @@ mod imp {
         #[template_child]
         pub sprint_row: TemplateChild<adw::SpinRow>,
         #[template_child]
-        pub disable_select: TemplateChild<adw::SwitchRow>,
-        #[template_child]
-        pub disable_start: TemplateChild<adw::SwitchRow>,
-        #[template_child]
-        pub disable_mode: TemplateChild<adw::SwitchRow>,
+        pub disable_combo: TemplateChild<adw::ExpanderRow>,
 
         #[template_child]
         pub left_stick_deadzone: TemplateChild<adw::SpinRow>,
@@ -182,6 +178,31 @@ fn key_names() -> Vec<String> {
         }
     }
     v
+}
+
+fn button_names() -> Vec<String> {
+    vec![
+        "None".to_string(),
+        "South".to_string(),
+        "East".to_string(),
+        "North".to_string(),
+        "West".to_string(),
+        "C".to_string(),
+        "Z".to_string(),
+        "LeftTrigger".to_string(),
+        "LeftTrigger2".to_string(),
+        "RightTrigger".to_string(),
+        "RightTrigger2".to_string(),
+        "Select".to_string(),
+        "Start".to_string(),
+        "Mode".to_string(),
+        "LeftThumb".to_string(),
+        "RightThumb".to_string(),
+        "DPadUp".to_string(),
+        "DPadDown".to_string(),
+        "DPadLeft".to_string(),
+        "DPadRight".to_string(),
+    ]
 }
 
 const REL_OPTIONS: &[&str] = &["REL_X", "REL_Y", "REL_WHEEL", "REL_HWHEEL"];
@@ -305,10 +326,19 @@ impl ControlWindow {
             });
         };
 
-        setup_disable("Select", &imp.disable_select);
-        setup_disable("Start", &imp.disable_start);
-        setup_disable("Mode", &imp.disable_mode);
+        let btn_names = Rc::new(button_names());
+        let btn_refs: Vec<&str> = btn_names.iter().map(String::as_str).collect();
+        let btn_model = gtk::StringList::new(&btn_refs);
 
+        let disable_row = BindingRow::new(
+            app,
+            &btn_model,
+            &btn_names,
+            "settings",
+            "disable",
+            &imp.disable_combo,
+        );
+        imp.bindings.borrow_mut().push(disable_row);
         let (l_th, r_th) = {
             let s = app.imp().settings.borrow();
             (s.triggers.left_threshold, s.triggers.right_threshold)

@@ -226,6 +226,10 @@ impl Settings {
                 "RightThumb" => self.thumbs.right.clone(),
                 _ => Vec::new(),
             },
+            "settings" => match name {
+                "disable" => self.settings.disable.clone(),
+                _ => Vec::new(),
+            },
             _ => Vec::new(),
         }
     }
@@ -265,6 +269,10 @@ impl Settings {
             "thumbs" => match name {
                 "LeftThumb" => self.thumbs.left = keys,
                 "RightThumb" => self.thumbs.right = keys,
+                _ => {}
+            },
+            "settings" => match name {
+                "disable" => self.settings.disable = keys,
                 _ => {}
             },
             _ => {}
