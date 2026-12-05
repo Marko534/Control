@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg height="128px" viewBox="0 0 128 128" width="128px" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <defs>
+        <filter id="a" height="100%" width="100%" x="0%" y="0%">
+            <feColorMatrix color-interpolation-filters="sRGB" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0"/>
+        </filter>
+        <linearGradient id="b" gradientUnits="userSpaceOnUse" x1="8" x2="120" y1="116.25" y2="116.25">
+            <stop offset="0" stop-color="#c061cb"/>
+            <stop offset="0.0357167" stop-color="#dc8add"/>
+            <stop offset="0.107143" stop-color="#c061cb"/>
+            <stop offset="0.892857" stop-color="#9141ac"/>
+            <stop offset="0.973214" stop-color="#dc8add"/>
+            <stop offset="1" stop-color="#9141ac"/>
+        </linearGradient>
+        <linearGradient id="c" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#c061cb"/>
+            <stop offset="0.5" stop-color="#9141ac"/>
+            <stop offset="1" stop-color="#c061cb"/>
+        </linearGradient>
+        <linearGradient id="d" x1="21" x2="107" xlink:href="#c" y1="80.25" y2="80.25"/>
+        <linearGradient id="e" gradientUnits="userSpaceOnUse" x1="49" x2="79" y1="48.75" y2="48.75">
+            <stop offset="0" stop-color="#deddda"/>
+            <stop offset="0.5" stop-color="#c0bfbc"/>
+            <stop offset="1" stop-color="#deddda"/>
+        </linearGradient>
+        <linearGradient id="f" x1="32" x2="96" xlink:href="#c" y1="24.25" y2="24.25"/>
+        <linearGradient id="g" gradientUnits="userSpaceOnUse" x1="8" x2="120" y1="116" y2="116">
+            <stop offset="0" stop-color="#c061cb"/>
+            <stop offset="0.0357143" stop-color="#dc8add"/>
+            <stop offset="0.107143" stop-color="#c061cb"/>
+            <stop offset="0.892857" stop-color="#c061cb"/>
+            <stop offset="0.964286" stop-color="#dc8add"/>
+            <stop offset="1" stop-color="#c061cb"/>
+        </linearGradient>
+        <linearGradient id="h" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#c061cb"/>
+            <stop offset="0.5" stop-color="#dc8add"/>
+            <stop offset="1" stop-color="#c061cb"/>
+        </linearGradient>
+        <linearGradient id="i" x1="21" x2="107" xlink:href="#h" y1="80.25" y2="80.25"/>
+        <linearGradient id="j" gradientTransform="matrix(1 0 0 0.995455 0 -170.872726)" gradientUnits="userSpaceOnUse" x1="49" x2="79" y1="220.5" y2="220.5">
+            <stop offset="0" stop-color="#c0bfbc"/>
+            <stop offset="0.5" stop-color="#f6f5f4"/>
+            <stop offset="1" stop-color="#c0bfbc"/>
+        </linearGradient>
+        <linearGradient id="k" x1="32" x2="96" xlink:href="#h" y1="24.25" y2="24.25"/>
+        <mask id="l">
+            <g filter="url(#a)">
+                <rect fill-opacity="0.33" height="153.6" width="153.6" x="-12.8" y="-12.8"/>
+            </g>
+        </mask>
+        <clipPath id="m">
+            <path d="m 0 0 h 128 v 128 h -128 z m 0 0"/>
+        </clipPath>
+        <mask id="n">
+            <g filter="url(#a)">
+                <rect fill-opacity="0.33" height="221.184" width="221.184" x="-46.592" y="-46.592"/>
+            </g>
+        </mask>
+        <clipPath id="o">
+            <rect height="152" width="192"/>
+        </clipPath>
+        <g id="p" clip-path="url(#o)">
+            <path d="m 170 24 h 12 c 1.105469 0 2 0.894531 2 2 v 4 c 0 1.105469 -0.894531 2 -2 2 h -12 c -1.105469 0 -2 -0.894531 -2 -2 v -4 c 0 -1.105469 0.894531 -2 2 -2 z m 0 0" fill-rule="evenodd"/>
+        </g>
+        <clipPath id="q">
+            <rect height="128" width="128"/>
+        </clipPath>
+        <clipPath id="r">
+            <rect height="128" width="128"/>
+        </clipPath>
+        <mask id="s">
+            <g filter="url(#a)">
+                <g clip-path="url(#r)" filter="url(#a)">
+                    <g clip-path="url(#q)">
+                        <path d="m 16 80.25 h 96 c 4.417969 0 8 3.582031 8 8 v 28 c 0 4.417969 -3.582031 8 -8 8 h -96 c -4.417969 0 -8 -3.582031 -8 -8 v -28 c 0 -4.417969 3.582031 -8 8 -8 z m 0 0" fill="url(#b)" fill-rule="evenodd"/>
+                        <path d="m 16 64.25 h 96 c 4.417969 0 8 3.582031 8 8 v 28 c 0 4.417969 -3.582031 8 -8 8 h -96 c -4.417969 0 -8 -3.582031 -8 -8 v -28 c 0 -4.417969 3.582031 -8 8 -8 z m 0 0" fill="#dc8add" fill-rule="evenodd"/>
+                        <path d="m 107 80.25 c 0 11.046875 -19.25 20 -43 20 s -43 -8.953125 -43 -20 s 19.25 -20 43 -20 s 43 8.953125 43 20 z m 0 0" fill="url(#d)" fill-rule="evenodd"/>
+                        <path d="m 96 74.25 c 0 5.523438 -14.328125 10 -32 10 s -32 -4.476562 -32 -10 s 14.328125 -10 32 -10 s 32 4.476562 32 10 z m 0 0" fill="#813d9c" fill-rule="evenodd"/>
+                        <path d="m 61 21.25 h 6 c 6.628906 0 12 5.371094 12 12 v 31 c 0 6.628906 -5.371094 12 -12 12 h -6 c -6.628906 0 -12 -5.371094 -12 -12 v -31 c 0 -6.628906 5.371094 -12 12 -12 z m 0 0" fill="url(#e)" fill-rule="evenodd"/>
+                        <path d="m 96 24.25 c 0 8.835938 -14.328125 16 -32 16 s -32 -7.164062 -32 -16 s 14.328125 -16 32 -16 s 32 7.164062 32 16 z m 0 0" fill="url(#f)" fill-rule="evenodd"/>
+                        <path d="m 88 20.25 c 0 4.417969 -10.746094 8 -24 8 s -24 -3.582031 -24 -8 s 10.746094 -8 24 -8 s 24 3.582031 24 8 z m 0 0" fill="#813d9c" fill-rule="evenodd"/>
+                        <path d="m 16 80.25 h 96 c 4.417969 0 8 3.582031 8 8 v 28 c 0 4.417969 -3.582031 8 -8 8 h -96 c -4.417969 0 -8 -3.582031 -8 -8 v -28 c 0 -4.417969 3.582031 -8 8 -8 z m 0 0" fill="url(#g)" fill-rule="evenodd"/>
+                        <path d="m 16 64.25 h 96 c 4.417969 0 8 3.582031 8 8 v 28 c 0 4.417969 -3.582031 8 -8 8 h -96 c -4.417969 0 -8 -3.582031 -8 -8 v -28 c 0 -4.417969 3.582031 -8 8 -8 z m 0 0" fill="#dc8add" fill-rule="evenodd"/>
+                        <path d="m 107 80.25 c 0 11.046875 -19.25 20 -43 20 s -43 -8.953125 -43 -20 s 19.25 -20 43 -20 s 43 8.953125 43 20 z m 0 0" fill="url(#i)" fill-rule="evenodd"/>
+                        <path d="m 96 74.25 c 0 5.523438 -14.328125 10 -32 10 s -32 -4.476562 -32 -10 s 14.328125 -10 32 -10 s 32 4.476562 32 10 z m 0 0" fill="#9141ac" fill-rule="evenodd"/>
+                        <path d="m 60.945312 21.25 h 6.109376 c 6.597656 0 11.945312 5.347656 11.945312 11.945312 v 30.859376 c 0 6.597656 -5.347656 11.945312 -11.945312 11.945312 h -6.109376 c -6.597656 0 -11.945312 -5.347656 -11.945312 -11.945312 v -30.859376 c 0 -6.597656 5.347656 -11.945312 11.945312 -11.945312 z m 0 0" fill="url(#j)" fill-rule="evenodd"/>
+                        <path d="m 96 24.25 c 0 8.835938 -14.328125 16 -32 16 s -32 -7.164062 -32 -16 s 14.328125 -16 32 -16 s 32 7.164062 32 16 z m 0 0" fill="url(#k)" fill-rule="evenodd"/>
+                        <path d="m 88 20.25 c 0 4.417969 -10.746094 8 -24 8 s -24 -3.582031 -24 -8 s 10.746094 -8 24 -8 s 24 3.582031 24 8 z m 0 0" fill="#9141ac" fill-rule="evenodd"/>
+                        <g clip-path="url(#m)">
+                            <g mask="url(#n)">
+                                <use transform="matrix(1 0 0 1 -8 -16)" xlink:href="#p"/>
+                            </g>
+                        </g>
+                    </g>
+                </g>
+            </g>
+        </mask>
+        <mask id="t">
+            <g filter="url(#a)">
+                <rect fill-opacity="0.8" height="184.32" width="184.32" x="-28.16" y="-28.16"/>
+            </g>
+        </mask>
+        <linearGradient id="u" gradientTransform="matrix(0 0.37 -0.98462 0 295.38501 -30.360001)" gradientUnits="userSpaceOnUse" x1="300" x2="428" y1="235" y2="235">
+            <stop offset="0" stop-color="#f9f06b"/>
+            <stop offset="1" stop-color="#f5c211"/>
+        </linearGradient>
+        <clipPath id="v">
+            <rect height="128" width="128"/>
+        </clipPath>
+        <clipPath id="w">
+            <rect height="128" width="128"/>
+        </clipPath>
+    </defs>
+    <g fill-rule="evenodd">
+        <path d="m 16 80.25 h 96 c 4.417969 0 8 3.582031 8 8 v 28 c 0 4.417969 -3.582031 8 -8 8 h -96 c -4.417969 0 -8 -3.582031 -8 -8 v -28 c 0 -4.417969 3.582031 -8 8 -8 z m 0 0" fill="url(#b)"/>
+        <path d="m 16 64.25 h 96 c 4.417969 0 8 3.582031 8 8 v 28 c 0 4.417969 -3.582031 8 -8 8 h -96 c -4.417969 0 -8 -3.582031 -8 -8 v -28 c 0 -4.417969 3.582031 -8 8 -8 z m 0 0" fill="#dc8add"/>
+        <path d="m 107 80.25 c 0 11.046875 -19.25 20 -43 20 s -43 -8.953125 -43 -20 s 19.25 -20 43 -20 s 43 8.953125 43 20 z m 0 0" fill="url(#d)"/>
+        <path d="m 96 74.25 c 0 5.523438 -14.328125 10 -32 10 s -32 -4.476562 -32 -10 s 14.328125 -10 32 -10 s 32 4.476562 32 10 z m 0 0" fill="#813d9c"/>
+        <path d="m 61 21.25 h 6 c 6.628906 0 12 5.371094 12 12 v 31 c 0 6.628906 -5.371094 12 -12 12 h -6 c -6.628906 0 -12 -5.371094 -12 -12 v -31 c 0 -6.628906 5.371094 -12 12 -12 z m 0 0" fill="url(#e)"/>
+        <path d="m 96 24.25 c 0 8.835938 -14.328125 16 -32 16 s -32 -7.164062 -32 -16 s 14.328125 -16 32 -16 s 32 7.164062 32 16 z m 0 0" fill="url(#f)"/>
+        <path d="m 88 20.25 c 0 4.417969 -10.746094 8 -24 8 s -24 -3.582031 -24 -8 s 10.746094 -8 24 -8 s 24 3.582031 24 8 z m 0 0" fill="#813d9c"/>
+        <path d="m 16 80.25 h 96 c 4.417969 0 8 3.582031 8 8 v 28 c 0 4.417969 -3.582031 8 -8 8 h -96 c -4.417969 0 -8 -3.582031 -8 -8 v -28 c 0 -4.417969 3.582031 -8 8 -8 z m 0 0" fill="url(#g)"/>
+        <path d="m 16 64.25 h 96 c 4.417969 0 8 3.582031 8 8 v 28 c 0 4.417969 -3.582031 8 -8 8 h -96 c -4.417969 0 -8 -3.582031 -8 -8 v -28 c 0 -4.417969 3.582031 -8 8 -8 z m 0 0" fill="#dc8add"/>
+        <path d="m 107 80.25 c 0 11.046875 -19.25 20 -43 20 s -43 -8.953125 -43 -20 s 19.25 -20 43 -20 s 43 8.953125 43 20 z m 0 0" fill="url(#i)"/>
+        <path d="m 96 74.25 c 0 5.523438 -14.328125 10 -32 10 s -32 -4.476562 -32 -10 s 14.328125 -10 32 -10 s 32 4.476562 32 10 z m 0 0" fill="#9141ac"/>
+        <path d="m 60.945312 21.25 h 6.109376 c 6.597656 0 11.945312 5.347656 11.945312 11.945312 v 30.859376 c 0 6.597656 -5.347656 11.945312 -11.945312 11.945312 h -6.109376 c -6.597656 0 -11.945312 -5.347656 -11.945312 -11.945312 v -30.859376 c 0 -6.597656 5.347656 -11.945312 11.945312 -11.945312 z m 0 0" fill="url(#j)"/>
+        <path d="m 96 24.25 c 0 8.835938 -14.328125 16 -32 16 s -32 -7.164062 -32 -16 s 14.328125 -16 32 -16 s 32 7.164062 32 16 z m 0 0" fill="url(#k)"/>
+        <path d="m 88 20.25 c 0 4.417969 -10.746094 8 -24 8 s -24 -3.582031 -24 -8 s 10.746094 -8 24 -8 s 24 3.582031 24 8 z m 0 0" fill="#9141ac"/>
+    </g>
+    <g mask="url(#l)">
+        <use transform="matrix(1 0 0 1 -8 -16)" xlink:href="#p"/>
+    </g>
+    <g mask="url(#s)">
+        <g clip-path="url(#w)">
+            <g mask="url(#t)">
+                <g clip-path="url(#v)">
+                    <path d="m 128 80.640625 v 47.359375 h -128 v -47.359375 z m 0 0" fill="url(#u)"/>
+                    <path d="m 13.308594 80.640625 l 47.355468 47.359375 h 21.214844 l -47.359375 -47.359375 z m 42.421875 0 l 47.363281 47.359375 h 21.214844 l -47.363282 -47.359375 z m 42.429687 0 l 29.839844 29.839844 v -21.210938 l -8.628906 -8.628906 z m -98.160156 7.90625 v 21.214844 l 18.238281 18.238281 h 21.214844 z m 0 0"/>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>
