@@ -36,7 +36,7 @@ right = ["KEY_PLAYPAUSE"]
 
 [sticks.left]
 deadzone = 0.1
-speed = 900.0
+speed = 1024.0
 threshold = 0.5
 analog_x=true
 x = ["REL_X"]

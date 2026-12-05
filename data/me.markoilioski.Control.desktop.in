@@ -1,10 +1,12 @@
 [Desktop Entry]
 Name=Control
+Comment=Use a gamepad to control a desktop as a remote
 Exec=control
 Icon=me.markoilioski.Control
 Terminal=false
 Type=Application
-Categories=Utility;
-Keywords=GTK;
+Categories=Game;Utility;GTK;
+Keywords=game;gamepad;controller;keyboard;joystick;mouse;
 StartupNotify=true
 DBusActivatable=true
+X-GNOME-UsesNotifications=true
