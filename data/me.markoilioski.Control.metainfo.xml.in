@@ -57,7 +57,7 @@
   </screenshots>
 
   <releases>
-    <release version="0.1.2" date="2026-12-06">
+    <release version="0.1.3" date="2026-12-06">
       <url type="details">https://example.org/changelog.html#version_1.0.1</url>
       <description translate="no">
         <p>First public release.</p>

@@ -45,8 +45,8 @@
 		    {
 			"type": "git",
 			"url": "https://github.com/Marko534/Control.git",
-			"tag": "v0.1.2",
-			"commit": "1418ad04c157d7ed65daf84a70b7ed1d7c5c1097"
+			"tag": "v0.1.3",
+			"commit": "d53a6f397fda9e76f15804d9eda3a589c1e16486"
 		    }
 		],
             "config-opts" : [
