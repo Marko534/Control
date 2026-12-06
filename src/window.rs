@@ -259,7 +259,7 @@ impl ControlWindow {
         let refs: Vec<&str> = names.iter().map(String::as_str).collect();
         let model = gtk::StringList::new(&refs);
 
-        let mut add_row = |group: &str, name: &str, expander: &adw::ExpanderRow| {
+        let add_row = |group: &str, name: &str, expander: &adw::ExpanderRow| {
             let b = BindingRow::new(app, &model, &names, group, name, expander);
             imp.bindings.borrow_mut().push(b);
         };
@@ -305,7 +305,7 @@ impl ControlWindow {
         // --- Settings: Disable Combo ---
         let disable_list = app.imp().settings.borrow().settings.disable.clone();
 
-        let mut setup_disable = |btn_name: &str, row: &adw::SwitchRow| {
+        let _setup_disable = |btn_name: &str, row: &adw::SwitchRow| {
             // Set initial state
             row.set_active(disable_list.contains(&btn_name.to_string()));
 
@@ -359,7 +359,7 @@ impl ControlWindow {
         });
 
         // --- Inline Sticks Setup ---
-        let mut setup_stick_spin = |stick_name: &str,
+        let setup_stick_spin = |stick_name: &str,
                                     spin: &adw::SpinRow,
                                     getter: fn(&mut crate::settings::StickConfig) -> &mut f32,
                                     init_val: f32| {
@@ -418,7 +418,7 @@ impl ControlWindow {
         let rel_model = gtk::StringList::new(REL_OPTIONS);
         let key_model = gtk::StringList::new(&refs);
 
-        let mut setup_axis = |stick_name: &str,
+        let setup_axis = |stick_name: &str,
                               axis_name: &str,
                               sw: &adw::SwitchRow,
                               ab: &adw::ComboRow,
