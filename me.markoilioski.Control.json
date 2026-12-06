@@ -41,12 +41,14 @@
             "name" : "control",
             "builddir" : true,
             "buildsystem" : "meson",
-            "sources" : [
-                {
-                    "type" : "git",
-                    "url" : "file:///home/mare/Projects/"
-                }
-            ],
+            "sources": [
+		    {
+			"type": "git",
+			"url": "https://github.com/Marko534/Control.git",
+			"tag": "v0.1.2",
+			"commit": "<the full commit hash of the tag>"
+		    }
+		]
             "config-opts" : [
                 "--libdir=lib",
                 "--buildtype=release"
