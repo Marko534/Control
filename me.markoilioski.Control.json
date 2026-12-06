@@ -3,12 +3,8 @@
     "runtime" : "org.gnome.Platform",
     "runtime-version" : "51",
     "sdk" : "org.gnome.Sdk",
-    "sdk-extensions" : [
-        "org.freedesktop.Sdk.Extension.rust-stable"
-    ],
     "command" : "control",
     "finish-args" : [
-        "--share=ipc",
         "--socket=fallback-x11",
         "--device=all",
         "--socket=wayland",
@@ -16,7 +12,9 @@
         "--own-name=org.kde.*"
     ],
     "build-options" : {
-        "append-path" : "/usr/lib/sdk/rust-stable/bin",
+	"append-path" : "/usr/lib/sdk/rust-stable/bin",
+        "strip": true,
+        "no-debuginfo": true,
         "build-args" : [
             "--share=network"
         ],
@@ -41,7 +39,7 @@
             "sources" : [
                 {
                     "type" : "git",
-                    "url" : "file:///home/mare/Projects/cont"
+                    "url" : "file:///home/mare/Projects/"
                 }
             ],
             "config-opts" : [
