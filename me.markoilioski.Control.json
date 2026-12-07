@@ -3,6 +3,9 @@
     "runtime" : "org.gnome.Platform",
     "runtime-version" : "51",
     "sdk" : "org.gnome.Sdk",
+    "sdk-extensions": [
+    	"org.freedesktop.Sdk.Extension.rust-stable"
+ 	],
     "command" : "control",
     "finish-args" : [
         "--socket=fallback-x11",
@@ -13,17 +16,18 @@
     ],
     "build-options" : {
 	"append-path" : "/usr/lib/sdk/rust-stable/bin",
+	"env": {
+	    	"CARGO_HOME": "/run/build/control/cargo",
+	    	"CARGO_NET_OFFLINE": "true"
+	},
         "strip": true,
         "no-debuginfo": true,
-        "build-args" : [
-            "--share=network"
-        ],
 	"env": {
 	    "CARGO_PROFILE_RELEASE_LTO": "true",
 	    "CARGO_PROFILE_RELEASE_CODEGEN_UNITS": "1",
 	    "CARGO_PROFILE_RELEASE_STRIP": "true",
 	    "CARGO_PROFILE_RELEASE_PANIC": "abort"
-	}
+		}
     },
     "cleanup" : [
         "/include",
@@ -47,7 +51,8 @@
 			"url": "https://github.com/Marko534/Control.git",
 			"tag": "v0.1.3",
 			"commit": "d53a6f397fda9e76f15804d9eda3a589c1e16486"
-		    }
+		    },
+		"cargo-sources.json"
 		],
             "config-opts" : [
                 "--libdir=lib",
