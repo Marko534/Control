@@ -1,35 +1,34 @@
 {
-    "id" : "me.markoilioski.Control",
-    "runtime" : "org.gnome.Platform",
-    "runtime-version" : "51",
-    "sdk" : "org.gnome.Sdk",
+    "id": "me.markoilioski.Control",
+    "runtime": "org.gnome.Platform",
+    "runtime-version": "51",
+    "sdk": "org.gnome.Sdk",
     "sdk-extensions": [
-    	"org.freedesktop.Sdk.Extension.rust-stable"
- 	],
-    "command" : "control",
-    "finish-args" : [
+        "org.freedesktop.Sdk.Extension.rust-stable"
+    ],
+    "command": "control",
+    "finish-args": [
         "--socket=fallback-x11",
+        "--share=ipc",
         "--device=all",
         "--socket=wayland",
         "--talk-name=org.kde.StatusNotifierWatcher",
         "--own-name=org.kde.*"
     ],
-    "build-options" : {
-	"append-path" : "/usr/lib/sdk/rust-stable/bin",
-	"env": {
-	    	"CARGO_HOME": "/run/build/control/cargo",
-	    	"CARGO_NET_OFFLINE": "true"
-	},
+    "build-options": {
+        "append-path": "/usr/lib/sdk/rust-stable/bin",
         "strip": true,
         "no-debuginfo": true,
-	"env": {
-	    "CARGO_PROFILE_RELEASE_LTO": "true",
-	    "CARGO_PROFILE_RELEASE_CODEGEN_UNITS": "1",
-	    "CARGO_PROFILE_RELEASE_STRIP": "true",
-	    "CARGO_PROFILE_RELEASE_PANIC": "abort"
-		}
+        "env": {
+            "CARGO_HOME": "/run/build/control/cargo",
+            "CARGO_NET_OFFLINE": "true",
+            "CARGO_PROFILE_RELEASE_LTO": "true",
+            "CARGO_PROFILE_RELEASE_CODEGEN_UNITS": "1",
+            "CARGO_PROFILE_RELEASE_STRIP": "true",
+            "CARGO_PROFILE_RELEASE_PANIC": "abort"
+        }
     },
-    "cleanup" : [
+    "cleanup": [
         "/include",
         "/lib/pkgconfig",
         "/man",
@@ -40,21 +39,21 @@
         "*.la",
         "*.a"
     ],
-    "modules" : [
+    "modules": [
         {
-            "name" : "control",
-            "builddir" : true,
-            "buildsystem" : "meson",
+            "name": "control",
+            "builddir": true,
+            "buildsystem": "meson",
             "sources": [
-		    {
-			"type": "git",
-			"url": "https://github.com/Marko534/Control.git",
-			"tag": "v0.1.3",
-			"commit": "d53a6f397fda9e76f15804d9eda3a589c1e16486"
-		    },
-		"cargo-sources.json"
-		],
-            "config-opts" : [
+                {
+                    "type": "git",
+                    "url": "https://github.com/Marko534/Control.git",
+                    "tag": "v0.1.4",
+                    "commit": "1675c06bb5a644fca5f57794a2cb72ce739ad3cd"
+                },
+                "cargo-sources.json"
+            ],
+            "config-opts": [
                 "--libdir=lib",
                 "--buildtype=release"
             ]
