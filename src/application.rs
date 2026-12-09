@@ -248,8 +248,13 @@ impl ControlApplication {
             .developers(vec!["Marko Ilioski"])
             // Translators: Replace "translator-credits" with your name/username, and optionally an email or URL.
             .translator_credits(&gettext("translator-credits"))
+            .website("https://github.com/Marko534/Control")
             .copyright("© 2026 Marko Ilioski")
             .build();
+
+        about.add_link("Donate with Patreon", "https://www.patreon.com/markoIlioski");
+        about.add_link("Donate with Ko-fi", "https://ko-fi.com/markoilioski");
+        // about.add_link("Donate with PayPal", "https://paypal.me/yourlink");
 
         about.present(Some(&window));
     }
