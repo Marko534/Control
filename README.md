@@ -20,9 +20,14 @@ Download the latest release and install with flatpak.
 ## Build and Contribute
 I like to use [Builder](https://apps.gnome.org/Builder/).
 
-You can also build it and install it from terminal.
+You can also build it and install it from terminal:
 ```bash
 flatpak run --command=flathub-build org.flatpak.Builder --install me.markoilioski.Control.json
+```
+
+If you change Carg.toml run:
+```bash
+python flatpak-cargo-generator.py Cargo.lock -o cargo-sources.json
 ```
 
 ## Translation
